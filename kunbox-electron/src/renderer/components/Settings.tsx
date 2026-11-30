@@ -6,6 +6,7 @@ import type { AppSettings } from '../../shared/types'
 import { KernelSettings } from './KernelSettings'
 import { AppSelect } from './ui/Select'
 import { useToast } from './ui/Toast'
+import { RestartNotice } from './RestartNotice'
 
 type SettingsTab = 'proxy' | 'tun' | 'dns' | 'kernel' | 'system'
 
@@ -146,6 +147,8 @@ export default function Settings() {
         </div>
         {saving && <span className="text-xs text-[var(--text-faint)]">保存中...</span>}
       </div>
+
+      <RestartNotice />
 
       <div className="flex justify-center mb-8">
         <div className="relative inline-flex p-1.5 bg-[var(--glass-bg)]/60 backdrop-blur-2xl rounded-2xl border border-[var(--glass-border)]">

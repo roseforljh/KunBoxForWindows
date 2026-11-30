@@ -25,7 +25,6 @@ import {
 import { Modal, ModalButton } from './ui/Modal'
 import { AppSelect } from './ui/Select'
 import { useNodesStore } from '../stores/nodesStore'
-import { useConnectionStore } from '../stores/connectionStore'
 import {
   buildHubRuleSets,
   isHubFormatAvailable,
@@ -37,6 +36,7 @@ import { useToast } from './ui/Toast'
 import { useProfiles } from '../lib/useProfiles'
 import { getRuleNodeValue, resolveRuleNode } from '../lib/ruleNodes'
 import { RoutingModeNotice } from './RoutingModeNotice'
+import { RestartNotice } from './RestartNotice'
 
 const fastTransition = { duration: 0.15, ease: [0.4, 0, 0.2, 1] as const }
 
@@ -350,8 +350,6 @@ export default function RuleSets() {
   const [updateResult, setUpdateResult] = useState<string | null>(null)
   const operationRef = useRef(false)
   const savedRuleSetsRef = useRef<RuleSetItem[]>([])
-  const needsRestart = useConnectionStore(s => s.needsRestart)
-  const vpnState = useConnectionStore(s => s.state)
   const busy = isSaving || downloadingTags.size > 0
   const normalizedListSearch = listSearchQuery.trim().toLowerCase()
   const visibleRuleSets = useMemo(() => {
@@ -786,11 +784,7 @@ export default function RuleSets() {
       </div>
 
       <RoutingModeNotice />
-      {needsRestart && vpnState === 'connected' && (
-        <div role="status" className="mb-4 p-3 rounded-xl bg-amber-500/15 text-amber-500">
-          <p className="text-sm">分流配置已保存，重启内核后生效。如需立即生效，请在首页重启内核（会短暂断线）。</p>
-        </div>
-      )}
+      <RestartNotice message="分流配置已保存，重启内核后生效（会短暂断线）。" />
       {updateResult && (
         <p role="status" className="mb-4 text-sm text-[var(--text-muted)] whitespace-pre-wrap break-words">{updateResult}</p>
       )}

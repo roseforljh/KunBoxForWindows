@@ -1,6 +1,16 @@
 import { describe, it, beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
-import { useConnectionStore } from './connectionStore'
+
+Object.defineProperty(globalThis, 'localStorage', {
+  configurable: true,
+  value: {
+    getItem: () => null,
+    setItem: () => {},
+    removeItem: () => {}
+  }
+})
+
+const { useConnectionStore } = await import('./connectionStore')
 
 describe('useConnectionStore trafficHistory', () => {
   beforeEach(() => {
@@ -38,5 +48,54 @@ describe('useConnectionStore trafficHistory', () => {
     useConnectionStore.getState().setState('idle')
     assert.equal(useConnectionStore.getState().trafficHistory.length, 0)
     assert.equal(useConnectionStore.getState().traffic, null)
+  })
+})
+
+describe('useConnectionStore restart', () => {
+  beforeEach(() => {
+    useConnectionStore.setState({
+      state: 'idle',
+      traffic: null,
+      trafficHistory: [],
+      lastError: null,
+      needsRestart: false
+    })
+  })
+
+  it('clears needsRestart after successful restart and blocks re-entry while connecting', async () => {
+    let restartCalls = 0
+    let resolveRestart: (v: { success: boolean; warning?: string }) => void = () => {}
+    const restartPromise = new Promise<{ success: boolean; warning?: string }>((resolve) => {
+      resolveRestart = resolve
+    })
+    ;(globalThis as unknown as { window: unknown }).window = {
+      api: {
+        node: {
+          cancelLatencyTests: () => Promise.resolve()
+        },
+        singbox: {
+          restart: () => {
+            restartCalls += 1
+            return restartPromise
+          }
+        }
+      }
+    }
+
+    useConnectionStore.setState({ state: 'connected', needsRestart: true })
+
+    const first = useConnectionStore.getState().restart()
+    assert.equal(useConnectionStore.getState().state, 'connecting')
+
+    // 重启进行中再次触发时拒绝重入
+    const second = await useConnectionStore.getState().restart()
+    assert.equal(second.success, false)
+    assert.equal(restartCalls, 1)
+
+    resolveRestart({ success: true })
+    const firstResult = await first
+    assert.equal(firstResult.success, true)
+    assert.equal(useConnectionStore.getState().state, 'connected')
+    assert.equal(useConnectionStore.getState().needsRestart, false)
   })
 })

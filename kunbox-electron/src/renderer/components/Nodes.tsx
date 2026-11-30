@@ -9,6 +9,7 @@ import { NodeDetailModal } from './ui/NodeDetailModal'
 import { NodeFilterModal } from './ui/NodeFilterModal'
 import { AddNodeModal } from './ui/AddNodeModal'
 import { useToast } from './ui/Toast'
+import { RestartNotice } from './RestartNotice'
 import type { NodeLatencyStatus, SingBoxOutbound } from '@shared/types'
 import { useProfiles } from '../lib/useProfiles'
 
@@ -305,6 +306,8 @@ export default function Nodes() {
           </button>
         </div>
       </div>
+
+      <RestartNotice />
 
       <div className="relative inline-flex p-1.5 bg-[var(--glass-bg)]/60 backdrop-blur-2xl rounded-2xl border border-[var(--glass-border)] mb-6">
         {SORT_OPTIONS.map((option) => (

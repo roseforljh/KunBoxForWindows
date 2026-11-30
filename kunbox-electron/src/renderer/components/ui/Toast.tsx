@@ -111,9 +111,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               </p>
               {toast.action && (
                 <button
+                  type="button"
                   onClick={() => {
-                    toast.action?.onClick()
+                    const action = toast.action
                     removeToast(toast.id)
+                    action?.onClick()
                   }}
                   className="ml-2 shrink-0 whitespace-nowrap px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--accent-primary)] text-white hover:bg-[var(--accent-primary)]/90 transition-colors inline-flex items-center gap-1"
                 >
@@ -127,6 +129,31 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       </div>
     </ToastProviderInner>
   )
+}
+
+// 统一通过连接状态机重启内核，避免绕过 store 导致状态不同步或并发重入
+export async function restartKernelWithFeedback(
+  toast: Pick<ToastContextValue, 'success' | 'warning' | 'error'>
+): Promise<boolean> {
+  const { state, restart } = useConnectionStore.getState()
+  if (state === 'connecting') return false
+
+  try {
+    const result = await restart()
+    if (result.success) {
+      if (result.warning) {
+        toast.warning(result.warning)
+      } else {
+        toast.success('内核已重启')
+      }
+      return true
+    }
+    toast.error(result.error ? `重启失败: ${result.error}` : '重启失败')
+    return false
+  } catch (err) {
+    toast.error(`重启失败: ${err instanceof Error ? err.message : String(err)}`)
+    return false
+  }
 }
 
 function ToastProviderInner({ 
@@ -145,20 +172,25 @@ function ToastProviderInner({
     }))
   )
 
-  const showRestartToast = useCallback((message: string) => {
-    if (vpnState === 'connected' || vpnState === 'connecting') {
-      setNeedsRestart(true)
-      showToast(`${message}，重启内核后生效；如需立即生效，请在首页重启内核`, 'info')
-    } else {
-      showToast(message, 'success')
-    }
-  }, [vpnState, setNeedsRestart, showToast])
-
   const success = useCallback((message: string) => showToast(message, 'success'), [showToast])
   const error = useCallback((message: string) => showToast(message, 'error'), [showToast])
   const warning = useCallback((message: string) => showToast(message, 'warning'), [showToast])
   const info = useCallback((message: string) => showToast(message, 'info'), [showToast])
   const clear = useCallback(() => clearToasts(), [clearToasts])
+
+  const showRestartToast = useCallback((message: string) => {
+    if (vpnState === 'connected' || vpnState === 'connecting') {
+      setNeedsRestart(true)
+      showToast(`${message}，重启内核后生效`, 'info', {
+        label: '重启内核',
+        onClick: () => {
+          void restartKernelWithFeedback({ success, warning, error })
+        }
+      })
+    } else {
+      showToast(message, 'success')
+    }
+  }, [vpnState, setNeedsRestart, showToast, success, warning, error])
 
   const contextValue = useMemo(
     () => ({ showToast, showRestartToast, clear, success, error, warning, info }),

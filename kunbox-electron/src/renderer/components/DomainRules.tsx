@@ -24,6 +24,7 @@ import { useProfiles } from '../lib/useProfiles'
 import { getRuleNodeValue, resolveRuleNode } from '../lib/ruleNodes'
 import { useToast } from './ui/Toast'
 import { RoutingModeNotice } from './RoutingModeNotice'
+import { RestartNotice } from './RestartNotice'
 
 const DOMAIN_TYPE_OPTIONS = [
   { value: 'domain', label: '精确匹配' },
@@ -444,6 +445,7 @@ export default function DomainRules() {
       </div>
 
       <RoutingModeNotice />
+      <RestartNotice message="分流配置已保存，重启内核后生效（会短暂断线）。" />
       {/* Rules List */}
       <div className="glass-card p-4 rounded-2xl border border-[var(--glass-border)]">
         <div className="flex items-center gap-2 mb-4">

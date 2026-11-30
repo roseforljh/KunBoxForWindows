@@ -6,6 +6,7 @@ import { ConfirmModal } from './ui/ConfirmModal'
 import { EditProfileModal } from './ui/EditProfileModal'
 import { AddProfileModal } from './ui/AddProfileModal'
 import { useToast } from './ui/Toast'
+import { RestartNotice } from './RestartNotice'
 import { useNodesStore } from '../stores/nodesStore'
 import { useConnectionStore } from '../stores/connectionStore'
 
@@ -282,6 +283,8 @@ export default function Profiles() {
           </button>
         </div>
       </div>
+
+      <RestartNotice />
 
       <div className="flex-1 overflow-auto">
         {profiles.length === 0 ? (
