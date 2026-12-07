@@ -217,6 +217,7 @@ export const mockApi = {
         supportsIcmpProxy: true,
         supportsBypassAction: true,
       }),
+    getOperation: async () => null,
     getRemoteReleases: async (_includePrerelease?: boolean) => [
       {
         version: '0.0.2',

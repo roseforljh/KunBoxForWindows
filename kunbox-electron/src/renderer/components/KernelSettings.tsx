@@ -41,13 +41,28 @@ export function KernelSettings() {
 
   useEffect(() => {
     loadVersions()
+    // 更新在主进程里进行，切换页面再回来时接上正在进行的下载，不再显示可点击的“更新”按钮。
+    window.api.kernel.getOperation().then(current => {
+      if (current?.type !== 'download' || operationRef.current) return
+      setOperation('download')
+      setPhase(current.phase)
+      setProgress(current.percent)
+    }).catch(() => {})
     const unsubProgress = window.api.kernel.onDownloadProgress(value => {
-      if (!operationRef.current) return
       const event = value as typeof value & { phase?: 'downloading' | 'verifying' | 'installing' }
+      setOperation(current => current ?? 'download')
       setPhase(event.phase || 'downloading')
       setProgress(event.percent)
     })
-    return () => { unsubProgress() }
+    // 发起下载的那次挂载由 download() 自己收尾；这里只处理重新挂载后接上的下载。
+    const settle = (reload: boolean) => {
+      if (operationRef.current) return
+      setOperation(null)
+      if (reload) loadVersions()
+    }
+    const unsubComplete = window.api.kernel.onDownloadComplete(() => settle(true))
+    const unsubError = window.api.kernel.onDownloadError(() => settle(false))
+    return () => { unsubProgress(); unsubComplete(); unsubError() }
   }, [loadVersions])
 
   const download = async () => {
@@ -109,7 +124,7 @@ export function KernelSettings() {
           </div>}
           {loadError ? <div className="flex items-center gap-2 text-amber-400"><AlertCircle className="w-5 h-5" />{loadError}</div> :
             updateAvailable ? <button onClick={download} disabled={!!operation} className="w-full flex justify-center items-center gap-2 py-3 rounded-xl bg-emerald-600 text-white disabled:opacity-70">
-              {operation === 'download' ? <><Loader2 className="w-5 h-5 animate-spin" />{phase === 'downloading' ? `正在下载 ${progress.toFixed(0)}%` : phase === 'verifying' ? '正在校验' : '正在安装'}</> : <><Download className="w-5 h-5" />{local ? '更新到' : '安装'} {remote?.version}</>}
+              {operation === 'download' ? <><Loader2 className="w-5 h-5 animate-spin" />{phase === 'downloading' ? `正在下载 ${progress.toFixed(1)}%` : phase === 'verifying' ? '正在校验' : '正在安装'}</> : <><Download className="w-5 h-5" />{local ? '更新到' : '安装'} {remote?.version}</>}
             </button> : local && remote ? <div className="flex justify-center items-center gap-2 py-3 text-[var(--text-muted)]"><Check className="w-5 h-5" />已是最新正式版本</div> : null}
           {local?.versionDetail && <div className="mt-4 p-3 rounded-lg bg-[var(--bg-tertiary)]/30 text-xs font-mono text-[var(--text-faint)] whitespace-pre-wrap max-h-24 overflow-y-auto">{local.versionDetail}</div>}
         </>}

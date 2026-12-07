@@ -135,6 +135,11 @@ const api = {
       ipcRenderer.invoke('kernel:get-installed-versions'),
     getCapabilities: () =>
       ipcRenderer.invoke('kernel:get-capabilities'),
+    getOperation: (): Promise<
+      | { type: 'download'; phase: 'downloading' | 'verifying' | 'installing'; percent: number }
+      | { type: 'rollback' }
+      | null
+    > => ipcRenderer.invoke('kernel:get-operation'),
     getRemoteReleases: async (includePrerelease?: boolean) =>
       ipcRenderer.invoke('kernel:get-remote-releases', includePrerelease),
     download: (tagName: string) =>

@@ -1,4 +1,4 @@
-import { ipcMain, shell } from 'electron'
+import { ipcMain, session, shell } from 'electron'
 import { join } from 'path'
 import { existsSync, mkdirSync } from 'fs'
 import log from 'electron-log'
@@ -25,6 +25,7 @@ export function getKernelManager(): KernelManager {
       cacheDir,
       isDev: is.dev,
       logger: (msg) => log.info(msg),
+      resolveProxy: (url) => session.defaultSession.resolveProxy(url),
       lifecycleHooks: {
         cleanupTempProcesses: () => {
           stopTempSingbox()
@@ -85,6 +86,10 @@ export function initKernelHandlers(): void {
 
   ipcMain.handle('kernel:get-remote-releases', async (_, includePrerelease = false) => {
     return manager.getRemoteReleases(includePrerelease)
+  })
+
+  ipcMain.handle('kernel:get-operation', async () => {
+    return manager.getOperationState()
   })
 
   ipcMain.handle('kernel:download', async (event, tagName: string, isAlpha = false) => {

@@ -22,6 +22,8 @@ import { join, dirname } from 'path'
 import { EventEmitter } from 'events'
 import * as https from 'https'
 import * as http from 'http'
+import * as tls from 'tls'
+import type { Duplex } from 'stream'
 
 const execFileAsync = promisify(execFile)
 
@@ -119,6 +121,8 @@ export interface KernelManagerOptions {
   downloadBaseUrl?: string
   logger?: (msg: string) => void
   lifecycleHooks?: KernelLifecycleHooks
+  /** PAC-style proxy for a URL ("PROXY host:port" / "DIRECT"); the app passes Electron's resolver so GitHub downloads use KunBox's own proxy. */
+  resolveProxy?: (url: string) => Promise<string>
 }
 
 interface GithubReleaseAsset {
@@ -650,6 +654,10 @@ async function runWithTimeout(
   })
 }
 
+export type KernelOperationState =
+  | { type: 'download'; phase: 'downloading' | 'verifying' | 'installing'; percent: number }
+  | { type: 'rollback' }
+
 export class KernelManager extends EventEmitter {
   private dataKernelDir: string
   private bundleKernelDir: string
@@ -661,10 +669,17 @@ export class KernelManager extends EventEmitter {
   private allowedTestOrigin?: string
   private logger: (msg: string) => void
   private lifecycleHooks: KernelLifecycleHooks
-  private operationBusy = false
+  private resolveProxy?: (url: string) => Promise<string>
+  /** The running update or rollback, so a remounted settings page can show it instead of offering a second one. */
+  private operation: KernelOperationState | null = null
 
   constructor(options: KernelManagerOptions) {
     super()
+    this.on('downloadProgress', (progress: { phase?: 'downloading' | 'verifying' | 'installing'; percent: number }) => {
+      if (this.operation?.type === 'download') {
+        this.operation = { type: 'download', phase: progress.phase || 'downloading', percent: progress.percent }
+      }
+    })
     this.dataKernelDir = options.dataKernelDir
     this.bundleKernelDir = options.bundleKernelDir
     this.cacheDir = options.cacheDir
@@ -680,6 +695,7 @@ export class KernelManager extends EventEmitter {
     }
     this.logger = options.logger || console.log
     this.lifecycleHooks = options.lifecycleHooks || {}
+    this.resolveProxy = options.resolveProxy
 
     mkdirSync(this.dataKernelDir, { recursive: true })
     mkdirSync(this.cacheDir, { recursive: true })
@@ -1259,11 +1275,15 @@ export class KernelManager extends EventEmitter {
     }
   }
 
+  getOperationState(): KernelOperationState | null {
+    return this.operation
+  }
+
   async downloadKernel(tagNameOrRelease: string | RemoteRelease, _isAlpha = false): Promise<boolean> {
-    if (this.operationBusy) {
+    if (this.operation) {
       throw new Error('另一个内核更新或回滚正在进行')
     }
-    this.operationBusy = true
+    this.operation = { type: 'download', phase: 'downloading', percent: 0 }
 
     const tagName =
       typeof tagNameOrRelease === 'string' ? tagNameOrRelease : tagNameOrRelease.tagName
@@ -1370,7 +1390,7 @@ export class KernelManager extends EventEmitter {
       this.emit('downloadError', msg)
       throw err instanceof Error ? err : new Error(msg)
     } finally {
-      this.operationBusy = false
+      this.operation = null
       if (existsSync(stagedDir)) {
         try {
           rmSync(stagedDir, { recursive: true, force: true })
@@ -1382,10 +1402,10 @@ export class KernelManager extends EventEmitter {
   }
 
   async rollback(_isAlpha = false): Promise<boolean> {
-    if (this.operationBusy) {
+    if (this.operation) {
       throw new Error('另一个内核更新或回滚正在进行')
     }
-    this.operationBusy = true
+    this.operation = { type: 'rollback' }
 
     try {
       await this.lifecycleHooks.cleanupTempProcesses?.()
@@ -1403,7 +1423,7 @@ export class KernelManager extends EventEmitter {
       await this.rollbackRayboxDirectory()
       return true
     } finally {
-      this.operationBusy = false
+      this.operation = null
     }
   }
 
@@ -1460,6 +1480,37 @@ export class KernelManager extends EventEmitter {
     }
   }
 
+  /** Node's https ignores the system proxy; tunnel through it so downloads take the same route as the rest of the system. */
+  private async proxyAgentFor(url: string): Promise<https.Agent | undefined> {
+    if (!url.startsWith('https://') || !this.resolveProxy) return undefined
+    const rule = (await this.resolveProxy(url).catch(() => 'DIRECT')).split(';')[0].trim()
+    const match = /^(?:PROXY|HTTPS?)\s+(\[[^\]]+\]|[^:\s]+):(\d+)$/i.exec(rule)
+    if (!match) return undefined
+    const proxyHost = match[1].replace(/^\[|\]$/g, '')
+    const proxyPort = Number(match[2])
+    const agent = new https.Agent({ keepAlive: false })
+    ;(agent as any).createConnection = (
+      options: { host?: string; hostname?: string; port?: number | string; servername?: string },
+      callback: (err: Error | null, socket?: Duplex) => void
+    ) => {
+      const host = options.hostname || options.host || ''
+      const port = Number(options.port) || 443
+      http
+        .request({ host: proxyHost, port: proxyPort, method: 'CONNECT', path: `${host}:${port}`, headers: { Host: `${host}:${port}` } })
+        .once('connect', (res, socket) => {
+          if (res.statusCode !== 200) {
+            socket.destroy()
+            callback(new Error(`代理连接 GitHub 失败（HTTP ${res.statusCode}）`))
+            return
+          }
+          callback(null, tls.connect({ socket, servername: options.servername || host }))
+        })
+        .once('error', err => callback(err))
+        .end()
+    }
+    return agent
+  }
+
   private async requestWithRedirects(
     url: string,
     acceptHeader: string,
@@ -1472,6 +1523,7 @@ export class KernelManager extends EventEmitter {
     if (redirectCount > MAX_REDIRECTS) {
       throw new Error('RayBox 下载重定向次数过多')
     }
+    const agent = await this.proxyAgentFor(url)
 
     return new Promise((resolve, reject) => {
       const client = url.startsWith('https://') ? https : http
@@ -1482,7 +1534,8 @@ export class KernelManager extends EventEmitter {
             'User-Agent': 'KunBox-RayBox-Updater',
             Accept: acceptHeader
           },
-          timeout: timeoutMs
+          timeout: timeoutMs,
+          ...(agent ? { agent } : {})
         },
         res => {
           const status = res.statusCode || 0
@@ -1590,7 +1643,7 @@ export class KernelManager extends EventEmitter {
             phase: 'downloading',
             downloaded,
             total: expectedSize,
-            percent: Math.min(100, Math.round((downloaded * 100) / Math.max(1, expectedSize)))
+            percent: Math.min(100, Math.round((downloaded * 1000) / Math.max(1, expectedSize)) / 10)
           })
         }
       })
