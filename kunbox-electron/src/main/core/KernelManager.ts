@@ -223,8 +223,10 @@ export function compareSemverDesc(a: string, b: string): number {
 export function parseWindowsReleaseTag(
   tag: string
 ): { version: string; triplet: [number, number, number] } | null {
-  if (!tag.startsWith('windows-v')) return null
-  const version = tag.slice('windows-v'.length)
+  // 旧格式 windows-vX.Y.Z；统一发布格式 vX.Y.Z（Windows 资产带 windows- 前缀）
+  const match = /^(?:windows-)?v(.*)$/.exec(tag)
+  if (!match) return null
+  const version = match[1]
   const triplet = strictSemverTriplet(version)
   if (!triplet) return null
   return { version, triplet }
@@ -273,22 +275,35 @@ export function releaseAssetDigest(asset: GithubReleaseAsset): string {
 }
 
 export function validateReleaseAssets(release: GithubRelease): Map<string, GithubReleaseAsset> {
-  if (!Array.isArray(release.assets) || release.assets.length > MAX_KERNEL_RELEASE_ASSETS) {
+  if (!Array.isArray(release.assets)) {
+    throw new Error('RayBox release 资产数量异常')
+  }
+  // 统一发布只取 Windows 资产，并去掉 windows- 前缀映射为本地文件名
+  const entries: [string, GithubReleaseAsset][] = release.tag_name.startsWith('windows-')
+    ? release.assets.map(a => [a.name, a])
+    : release.assets.flatMap((a): [string, GithubReleaseAsset][] =>
+        a.name === RAYBOX_ASSET_NAME
+          ? [[a.name, a]]
+          : a.name?.startsWith('windows-')
+            ? [[a.name.slice('windows-'.length), a]]
+            : []
+      )
+  if (entries.length > MAX_KERNEL_RELEASE_ASSETS) {
     throw new Error('RayBox release 资产数量异常')
   }
   const assets = new Map<string, GithubReleaseAsset>()
   const namesLower = new Set<string>()
   let total = 0
 
-  for (const asset of release.assets) {
-    const lower = asset.name?.toLowerCase() || ''
+  for (const [name, asset] of entries) {
+    const lower = name?.toLowerCase() || ''
     if (
-      !isSafeAssetName(asset.name) ||
+      !isSafeAssetName(name) ||
       namesLower.has(lower) ||
       typeof asset.size !== 'number' ||
       asset.size <= 0 ||
       asset.size > MAX_KERNEL_DOWNLOAD_SIZE_BYTES ||
-      (asset.name === 'manifest.json' && asset.size > MAX_METADATA_BYTES)
+      (name === 'manifest.json' && asset.size > MAX_METADATA_BYTES)
     ) {
       throw new Error(`RayBox release 资产名称、大小或重复文件无效: ${asset.name}`)
     }
@@ -298,7 +313,7 @@ export function validateReleaseAssets(release: GithubRelease): Map<string, Githu
     if (total > MAX_RELEASE_BYTES) {
       throw new Error('RayBox release 总大小超过限制')
     }
-    assets.set(asset.name, asset)
+    assets.set(name, asset)
   }
 
   for (const required of REQUIRED_RELEASE_ASSETS) {
@@ -323,7 +338,7 @@ function validRayboxIdentity(
     return (tag === null || tag === undefined) && (legacy || semantic)
   }
   return (
-    (legacy && tag === `windows-${commit}`) || (semantic && tag === `windows-v${version}`)
+    (legacy && tag === `windows-${commit}`) || (semantic && (tag === `windows-v${version}` || tag === `v${version}`))
   )
 }
 
@@ -900,8 +915,8 @@ export class KernelManager extends EventEmitter {
         const parsed = parseWindowsReleaseTag(release.tag_name || '')
         if (!parsed || release.draft || release.prerelease) continue
         validateReleaseAssets(release)
-        if (!seenTags.has(release.tag_name)) {
-          seenTags.add(release.tag_name)
+        if (!seenTags.has(parsed.version)) {
+          seenTags.add(parsed.version)
           collected.push({
             version: parsed.version,
             tagName: release.tag_name,
@@ -1071,7 +1086,7 @@ export class KernelManager extends EventEmitter {
     const manifestDest = join(stagedDir, RAYBOX_MANIFEST_FILENAME)
     const manifestUrl =
       manifestAsset.browser_download_url ||
-      `${this.downloadBaseUrl}/releases/download/${target.tag}/manifest.json`
+      `${this.downloadBaseUrl}/releases/download/${target.tag}/${manifestAsset.name}`
 
     await this.downloadVerifiedAsset(
       manifestUrl,
@@ -1088,7 +1103,7 @@ export class KernelManager extends EventEmitter {
       const remoteAsset = target.assets.get(name)!
       const url =
         remoteAsset.browser_download_url ||
-        `${this.downloadBaseUrl}/releases/download/${target.tag}/${name}`
+        `${this.downloadBaseUrl}/releases/download/${target.tag}/${remoteAsset.name}`
       const reportProgress = name === RAYBOX_ASSET_NAME
       await this.downloadVerifiedAsset(url, join(stagedDir, name), entry.size, entry.sha256, reportProgress)
     }

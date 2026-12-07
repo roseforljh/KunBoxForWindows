@@ -1,14 +1,8 @@
 {
   "build.ps1": {
-    "mtime": 1794188969.0437202,
-    "seen": 1794207583.0915785,
-    "ast_hash": "2dbef9c3814fc4cb796b93b88ed8fc71",
-    "semantic_hash": ""
-  },
-  "kunbox-electron/postcss.config.js": {
-    "mtime": 1774526459.9084105,
-    "seen": 1793921493.6731508,
-    "ast_hash": "5a9b0168bf3d6a68d8dde87404d2b046",
+    "mtime": 1794215099.5314047,
+    "seen": 1796609042.901567,
+    "ast_hash": "61373871c33d881883dd6ffa5cef006b",
     "semantic_hash": ""
   },
   "kunbox-electron/tailwind.config.js": {
@@ -17,22 +11,16 @@
     "ast_hash": "87c81addeaac35626c5f8b4f14437e48",
     "semantic_hash": ""
   },
-  "kunbox-electron/vite.config.ts": {
-    "mtime": 1774526459.922578,
-    "seen": 1793921493.6731508,
-    "ast_hash": "769b853b1e189b1b45fd8ece8db37a7f",
-    "semantic_hash": ""
-  },
   "kunbox-electron/src/renderer/App.tsx": {
-    "mtime": 1794188969.0524192,
-    "seen": 1794207583.0915785,
-    "ast_hash": "2ccc595900d8af49edd63a17bf4b4562",
+    "mtime": 1795601700.3368914,
+    "seen": 1796609042.901567,
+    "ast_hash": "821741cb08ada0caedd6d8d34066cf75",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/main.tsx": {
-    "mtime": 1774526459.917579,
-    "seen": 1793921493.6731508,
-    "ast_hash": "2967adf019b74dd430947801fcf75820",
+    "mtime": 1794215355.7839441,
+    "seen": 1796609042.901567,
+    "ast_hash": "cad360454fdade8030ba0c31abf65f17",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/About.tsx": {
@@ -42,15 +30,15 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/Dashboard.tsx": {
-    "mtime": 1792534032.8697124,
-    "seen": 1793921493.6731508,
-    "ast_hash": "74b704cd89c3da58d2a274f14fabb471",
+    "mtime": 1795601700.3368914,
+    "seen": 1796609042.901567,
+    "ast_hash": "a9da706a4ccc602ff64bd1a2b3e5f255",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/DomainRules.tsx": {
-    "mtime": 1793550962.666679,
-    "seen": 1793921493.6731508,
-    "ast_hash": "3e8e45c254dd8a556e53817dcd1f9562",
+    "mtime": 1796045806.1321447,
+    "seen": 1796609042.901567,
+    "ast_hash": "ee53378905cf2173f06510c2155d01d2",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/ErrorBoundary.tsx": {
@@ -60,9 +48,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/KernelSettings.tsx": {
-    "mtime": 1794207654.7903774,
-    "seen": 1794207695.8979878,
-    "ast_hash": "5633b71dcccbf85b93cd6d07794fe81a",
+    "mtime": 1794796780.4573424,
+    "seen": 1796609042.901567,
+    "ast_hash": "34b9a3dd22918b5c7d7c7e9ba66242ad",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/Logo.tsx": {
@@ -72,51 +60,51 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/Logs.tsx": {
-    "mtime": 1793221460.971161,
-    "seen": 1793921493.6731508,
-    "ast_hash": "bb5488ecddbe425bdc8fc7117c5eadd1",
+    "mtime": 1795375326.7089002,
+    "seen": 1796609042.901567,
+    "ast_hash": "3c8cedab1910947013aa4e0e9e2d488e",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/Nodes.tsx": {
-    "mtime": 1792518769.3169634,
-    "seen": 1793921493.6731508,
-    "ast_hash": "3cf1c32d5715d19e24952838c637e8fe",
+    "mtime": 1796045806.1381207,
+    "seen": 1796609042.901567,
+    "ast_hash": "7f9e8e141df3ca4ee886e84fbfb416f2",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/Profiles.tsx": {
-    "mtime": 1786220773.2346528,
-    "seen": 1793921493.6731508,
-    "ast_hash": "765d90b072d3a012c167b92fd5b78aa8",
+    "mtime": 1796045806.1381207,
+    "seen": 1796609042.901567,
+    "ast_hash": "2a775a5ce3ab54ff38c9d7f570aa3975",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/RuleSets.tsx": {
-    "mtime": 1793550962.668697,
-    "seen": 1793921493.6731508,
-    "ast_hash": "e699ec4e4124ce182e74c10d0eb51308",
+    "mtime": 1796045806.1321447,
+    "seen": 1796609042.901567,
+    "ast_hash": "ccee59fb178386cb02f0921556d1eb13",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/Settings.tsx": {
-    "mtime": 1792518139.7330892,
-    "seen": 1793921493.6731508,
-    "ast_hash": "95a2ad68fe5f822687f4d3b178d7c919",
+    "mtime": 1796045806.1381207,
+    "seen": 1796609042.901567,
+    "ast_hash": "a6d4425235bf0f02929987e18c293095",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/ui/AddNodeModal.tsx": {
-    "mtime": 1786209599.8054452,
-    "seen": 1793921493.6731508,
-    "ast_hash": "26a9d8f2cf2822583915dfaaf7865969",
+    "mtime": 1795378403.489547,
+    "seen": 1796609042.901567,
+    "ast_hash": "d32529d25a38e048a713f82eb349622e",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/ui/AddProfileModal.tsx": {
-    "mtime": 1786216930.763688,
-    "seen": 1793921493.6731508,
-    "ast_hash": "a72e0c4a7426fe7b6072836f701acc33",
+    "mtime": 1795378403.4905474,
+    "seen": 1796609042.901567,
+    "ast_hash": "b78b5e6ec3dff33480dbe83acfffcf4a",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/ui/ConfirmModal.tsx": {
-    "mtime": 1774526459.9146888,
-    "seen": 1793921493.6731508,
-    "ast_hash": "f138d56e5469a2a43f2ad6ed1ba32139",
+    "mtime": 1795378403.4885426,
+    "seen": 1796609042.901567,
+    "ast_hash": "bb5a9730a35af5d737bc2ec0460d6f6d",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/ui/EditProfileModal.tsx": {
@@ -126,15 +114,15 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/ui/Modal.tsx": {
-    "mtime": 1774526459.9146888,
-    "seen": 1793921493.6731508,
-    "ast_hash": "4df90bdb8536ad9daa309bcdabb23609",
+    "mtime": 1795378403.4885426,
+    "seen": 1796609042.901567,
+    "ast_hash": "f26537ddeef896e0f8114bfc482dc2c4",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/ui/NodeDetailModal.tsx": {
-    "mtime": 1792522634.1391523,
-    "seen": 1793921493.6731508,
-    "ast_hash": "392d2bfc4864e6e9793757520847d06a",
+    "mtime": 1795591814.8540552,
+    "seen": 1796609042.901567,
+    "ast_hash": "280c7e797f0978e65821df6b057e71ca",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/ui/NodeFilterModal.tsx": {
@@ -144,9 +132,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/ui/Toast.tsx": {
-    "mtime": 1792534032.868713,
-    "seen": 1793921493.6731508,
-    "ast_hash": "710c0cab52b934b1e4be79e305ba890c",
+    "mtime": 1796045806.1321447,
+    "seen": 1796609042.901567,
+    "ast_hash": "899df0a314d4676820a13b9096a4b18e",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/lib/useManagedTimeouts.ts": {
@@ -156,9 +144,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/lib/useProfiles.ts": {
-    "mtime": 1774526459.917579,
-    "seen": 1793921493.6731508,
-    "ast_hash": "8360edb549ccbd0092bf87079a6ebe63",
+    "mtime": 1795533320.6779876,
+    "seen": 1796609042.901567,
+    "ast_hash": "8d5859ea26ff2fa5a92d84933046bfed",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/lib/utils.ts": {
@@ -168,147 +156,51 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/stores/connectionStore.ts": {
-    "mtime": 1787716900.1593697,
-    "seen": 1793921493.6731508,
-    "ast_hash": "38b3bda5e90d4e2dbfdb534aebc4693a",
+    "mtime": 1795601700.3368914,
+    "seen": 1796609042.901567,
+    "ast_hash": "495f1992fabe2212f8170313a9a82e06",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/stores/nodesStore.ts": {
-    "mtime": 1787717079.88496,
-    "seen": 1793921493.6731508,
-    "ast_hash": "f3d17b61b96f72bc6c4a2d15b7e4d92d",
+    "mtime": 1795606648.3855498,
+    "seen": 1796609042.901567,
+    "ast_hash": "76146809f713da531278e87db433acf4",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/types/global.d.ts": {
-    "mtime": 1774526459.920513,
-    "seen": 1793921493.6731508,
-    "ast_hash": "5aefd836c1c682aa5e96d732c6ad9afa",
+    "mtime": 1795273893.8745325,
+    "seen": 1796609042.901567,
+    "ast_hash": "087298f5133af7b2d350762c22997426",
     "semantic_hash": ""
   },
   "kunbox-electron/src/shared/constants.ts": {
-    "mtime": 1774526459.920513,
-    "seen": 1793921493.6731508,
-    "ast_hash": "7a7e3570ae0ea89b93ace952ff43e2f7",
+    "mtime": 1795333708.9846778,
+    "seen": 1796609042.901567,
+    "ast_hash": "3539082852ae803030a6d1ecc2a48ef8",
     "semantic_hash": ""
   },
   "kunbox-electron/src/shared/mock-api.ts": {
-    "mtime": 1794206624.6027284,
-    "seen": 1794207583.0997646,
-    "ast_hash": "6be5d38c6448d86a784a006efabe0c7a",
-    "semantic_hash": ""
-  },
-  "kunbox-electron/src/shared/tauri-api.ts": {
-    "mtime": 1794188969.0603144,
-    "seen": 1794207583.0997646,
-    "ast_hash": "67df3ac506d9396b228b83d14c0cd506",
+    "mtime": 1795606613.3024101,
+    "seen": 1796609042.901567,
+    "ast_hash": "0d92a8bc2daad8fdd16bff67d10f7b7a",
     "semantic_hash": ""
   },
   "kunbox-electron/src/shared/types.ts": {
-    "mtime": 1792522599.5492733,
-    "seen": 1793921493.6731508,
-    "ast_hash": "9081fe3c7ed3ec1964a587eb32e604db",
-    "semantic_hash": ""
-  },
-  "src-tauri/build.rs": {
-    "mtime": 1793904394.574674,
-    "seen": 1793921493.6731508,
-    "ast_hash": "1be34a5c61c2c35365de3dab14298f0b",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/lib.rs": {
-    "mtime": 1794188969.0641682,
-    "seen": 1794207583.1058147,
-    "ast_hash": "27a37dba4c3134d1eec4b913c586dab0",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/main.rs": {
-    "mtime": 1793904394.7892833,
-    "seen": 1793921493.6731508,
-    "ast_hash": "ca779f6881b7af272195ca6782516ac8",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/state.rs": {
-    "mtime": 1794191405.6256201,
-    "seen": 1794207583.1058147,
-    "ast_hash": "4d3ef251a9aeb40668b99676901a4a49",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/types.rs": {
-    "mtime": 1793219482.4364572,
-    "seen": 1793921493.6731508,
-    "ast_hash": "7fd1e90762bf6feea358838fd5a767d9",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/kernel.rs": {
-    "mtime": 1794207285.6827624,
-    "seen": 1794207583.1058147,
-    "ast_hash": "9a00ba86419bb838179e5b3ee58bb259",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/mod.rs": {
-    "mtime": 1794188969.0603144,
-    "seen": 1794207583.1058147,
-    "ast_hash": "872dd94d1f62972be599282a71d3f60f",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/profiles.rs": {
-    "mtime": 1784156860.3005419,
-    "seen": 1793921493.6731508,
-    "ast_hash": "0a0a3ee991e9b401bf80ee072624b6cb",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/rules.rs": {
-    "mtime": 1786212679.631131,
-    "seen": 1793921493.6731508,
-    "ast_hash": "adaf95a3c318fa8841cb62397624d8be",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/rulesets.rs": {
-    "mtime": 1792521119.2174685,
-    "seen": 1793921493.6731508,
-    "ast_hash": "85f2c1b078134b51cf94a51f8bb16149",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/settings.rs": {
-    "mtime": 1792517887.7561088,
-    "seen": 1793921493.6731508,
-    "ast_hash": "af1d475c11e96511a3fb86cf12594cbc",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/singbox.rs": {
-    "mtime": 1794205871.2854443,
-    "seen": 1794207583.1058147,
-    "ast_hash": "2e38e471387a5c104927321f5b290ae3",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/updater.rs": {
-    "mtime": 1782915014.0264273,
-    "seen": 1793921493.6731508,
-    "ast_hash": "394d90d4cc9b561ca222ada8f9ee5efb",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/window.rs": {
-    "mtime": 1786212679.706131,
-    "seen": 1793921493.6731508,
-    "ast_hash": "4dcd67459094c341ca5f1f6712573efe",
+    "mtime": 1795591814.8514102,
+    "seen": 1796609042.901567,
+    "ast_hash": "390836f26f9714f76f62f3610f6548f6",
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1774526459.9023676,
-    "seen": 1793921493.6731508,
-    "ast_hash": "5e8a0ec20b75ef5b026b2252bb0ce614",
-    "semantic_hash": ""
-  },
-  "AUDIT_REPORT.md": {
-    "mtime": 1774759848.455458,
-    "seen": 1793921493.6731508,
-    "ast_hash": "a57ac42fc21733af2d1c67921c747a15",
+    "mtime": 1795592302.2858179,
+    "seen": 1796609042.901567,
+    "ast_hash": "9152fb6938b73a14e920098af7735447",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1774526459.9023676,
-    "seen": 1793921493.6731508,
-    "ast_hash": "ca60a76cbd3f0a8509b57ed25a176586",
+    "mtime": 1795274819.1322281,
+    "seen": 1796609042.901567,
+    "ast_hash": "c1e7ae4856f3179a6c7432e48e1ecf7a",
     "semantic_hash": ""
   },
   "app-icon.svg": {
@@ -317,310 +209,16 @@
     "ast_hash": "17f6b9922c99b17575ebf3c932d6b8e9",
     "semantic_hash": ""
   },
-  "src-tauri/icons/128x128.png": {
-    "mtime": 1775275022.8343422,
-    "seen": 1793921493.6731508,
-    "ast_hash": "4c82062878fc4fc2d684e0e694749e03",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/128x128@2x.png": {
-    "mtime": 1775275022.8348584,
-    "seen": 1793921493.6731508,
-    "ast_hash": "ecd7d86b519c9832f69f8bfe6f9ef237",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/32x32.png": {
-    "mtime": 1775275022.835383,
-    "seen": 1793921493.6731508,
-    "ast_hash": "d79489a96502d12d8a0b024eec273a13",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/64x64.png": {
-    "mtime": 1775275022.835907,
-    "seen": 1793921493.6731508,
-    "ast_hash": "03a846a48d29d68b4b1a14a2098b8aad",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/icon.png": {
-    "mtime": 1775275022.8435187,
-    "seen": 1793921493.6741822,
-    "ast_hash": "cee0526acf3a67685512333daf51a661",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/Square107x107Logo.png": {
-    "mtime": 1775275022.835907,
-    "seen": 1793921493.6731508,
-    "ast_hash": "6d1a0d8cd80e9ac7b4e00e37ba52873e",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/Square142x142Logo.png": {
-    "mtime": 1775275022.835907,
-    "seen": 1793921493.6731508,
-    "ast_hash": "7ab8868fd0dff84f94c8cb48dd2ebcb4",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/Square150x150Logo.png": {
-    "mtime": 1775275022.8366296,
-    "seen": 1793921493.6731508,
-    "ast_hash": "069436a34b485a85c22a0885db87a462",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/Square284x284Logo.png": {
-    "mtime": 1775275022.837149,
-    "seen": 1793921493.6731508,
-    "ast_hash": "d3bf85440ce02c82b904a7a3b5493db6",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/Square30x30Logo.png": {
-    "mtime": 1775275022.837149,
-    "seen": 1793921493.6731508,
-    "ast_hash": "41f93f04d90cba157074a4f117e548ab",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/Square310x310Logo.png": {
-    "mtime": 1775275022.8376756,
-    "seen": 1793921493.6741822,
-    "ast_hash": "256a86b07c49edc210071436c95fc46c",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/Square44x44Logo.png": {
-    "mtime": 1775275022.8376756,
-    "seen": 1793921493.6741822,
-    "ast_hash": "f2348b1e83205dd46dee90a571447215",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/Square71x71Logo.png": {
-    "mtime": 1775275022.8381953,
-    "seen": 1793921493.6741822,
-    "ast_hash": "4f7dd55d6af56c854dd39f387f367073",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/Square89x89Logo.png": {
-    "mtime": 1775275022.8381953,
-    "seen": 1793921493.6741822,
-    "ast_hash": "a4947b3a918be28faa69f35689ca09d5",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/StoreLogo.png": {
-    "mtime": 1775275022.838719,
-    "seen": 1793921493.6741822,
-    "ast_hash": "8387681c4a7f1f5392bad5e2f2c1c6eb",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/android/mipmap-hdpi/ic_launcher.png": {
-    "mtime": 1775275022.8398058,
-    "seen": 1793921493.6741822,
-    "ast_hash": "b7698df4257b5e488eae9f66e6dff515",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/android/mipmap-hdpi/ic_launcher_foreground.png": {
-    "mtime": 1775275022.8398058,
-    "seen": 1793921493.6741822,
-    "ast_hash": "3bc9b0cfeed93e470b58824b447d2c47",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/android/mipmap-hdpi/ic_launcher_round.png": {
-    "mtime": 1775275022.8403213,
-    "seen": 1793921493.6741822,
-    "ast_hash": "dfe9d30828cea52c44b0bf3c910bf3bc",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/android/mipmap-mdpi/ic_launcher.png": {
-    "mtime": 1775275022.8403213,
-    "seen": 1793921493.6741822,
-    "ast_hash": "346efaae4c3ad4675664003b01977f36",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/android/mipmap-mdpi/ic_launcher_foreground.png": {
-    "mtime": 1775275022.8408806,
-    "seen": 1793921493.6741822,
-    "ast_hash": "4e32482b832a4f5f8c394facf29fb9fd",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/android/mipmap-mdpi/ic_launcher_round.png": {
-    "mtime": 1775275022.8408806,
-    "seen": 1793921493.6741822,
-    "ast_hash": "fe3930a95ce5277ad05ed9da45ff8b36",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/android/mipmap-xhdpi/ic_launcher.png": {
-    "mtime": 1775275022.8414679,
-    "seen": 1793921493.6741822,
-    "ast_hash": "6a334efb0c81c80ec9553e78b4da1d2f",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/android/mipmap-xhdpi/ic_launcher_foreground.png": {
-    "mtime": 1775275022.8414679,
-    "seen": 1793921493.6741822,
-    "ast_hash": "d200cc643f481754befe9d540c1be15a",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/android/mipmap-xhdpi/ic_launcher_round.png": {
-    "mtime": 1775275022.8414679,
-    "seen": 1793921493.6741822,
-    "ast_hash": "616793a82830e601eeff6cd5b426f943",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/android/mipmap-xxhdpi/ic_launcher.png": {
-    "mtime": 1775275022.8414679,
-    "seen": 1793921493.6741822,
-    "ast_hash": "eb34fa3dd82af4de23be797f903b1ce5",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_foreground.png": {
-    "mtime": 1775275022.8414679,
-    "seen": 1793921493.6741822,
-    "ast_hash": "552ddf6e24b48ed76104372010967f76",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_round.png": {
-    "mtime": 1775275022.8414679,
-    "seen": 1793921493.6741822,
-    "ast_hash": "e5b3c0aaca026ab92594fb4c5acc4e1b",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher.png": {
-    "mtime": 1775275022.8435187,
-    "seen": 1793921493.6741822,
-    "ast_hash": "ceb9f3368ae91f46eac3e0fd278e3450",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_foreground.png": {
-    "mtime": 1775275022.8435187,
-    "seen": 1793921493.6741822,
-    "ast_hash": "6cdfaf6f1a2ae68e8bbc7ccbd1e1855c",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_round.png": {
-    "mtime": 1775275022.8435187,
-    "seen": 1793921493.6741822,
-    "ast_hash": "e15616a1f9880e50c34767308a943eb9",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-20x20@1x.png": {
-    "mtime": 1775275022.8470001,
-    "seen": 1793921493.6741822,
-    "ast_hash": "75164f584e84160e9f58ee66fb1da63e",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-20x20@2x-1.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "4f339b98cd9a520626b3d59836571e31",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-20x20@2x.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "4f339b98cd9a520626b3d59836571e31",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-20x20@3x.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "0462ed42352d90436f337c0d6f4d9815",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-29x29@1x.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "90abc4097702938cd658f8af9c242a8c",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-29x29@2x-1.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "a2eaba790c9e33772b3c9065e886b77f",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-29x29@2x.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "a2eaba790c9e33772b3c9065e886b77f",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-29x29@3x.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "a1bd15907a859c56db382de523ad9823",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-40x40@1x.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "4f339b98cd9a520626b3d59836571e31",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-40x40@2x-1.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "9163dbb5a2f1c2533f2af5d4345c03cd",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-40x40@2x.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "9163dbb5a2f1c2533f2af5d4345c03cd",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-40x40@3x.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "504bcf4bbce80b3c7ce106ab1b5cc485",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-512@2x.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "88ac5b01f23991c15b8f97907b4dcda7",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-60x60@2x.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "504bcf4bbce80b3c7ce106ab1b5cc485",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-60x60@3x.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "09eeb481029cfeea5f1c9a6330664fbc",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-76x76@1x.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "1924ae22b121fd79f4632af581efeff6",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-76x76@2x.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "ae8b1a1195a5728e7c39d1241e0f8c53",
-    "semantic_hash": ""
-  },
-  "src-tauri/icons/ios/AppIcon-83.5x83.5@2x.png": {
-    "mtime": 1775275022.8474402,
-    "seen": 1793921493.6741822,
-    "ast_hash": "76d47b5ec682574f4aa8739f40b461a9",
-    "semantic_hash": ""
-  },
-  "kunbox-electron/.eslintrc.cjs": {
-    "mtime": 1774526459.9023676,
-    "seen": 1793921493.6731508,
-    "ast_hash": "81271dce42ae265d362fdee720de48e8",
-    "semantic_hash": ""
-  },
   "kunbox-electron/package.json": {
-    "mtime": 1794188969.0524192,
-    "seen": 1794207583.0915785,
-    "ast_hash": "d95268d4addfd7eb401d5ec74b96fda3",
+    "mtime": 1795378275.8589883,
+    "seen": 1796609042.901567,
+    "ast_hash": "d704e414dbeee6e7ff714763ef4f1b54",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/RoutingModeNotice.tsx": {
-    "mtime": 1792514646.383607,
-    "seen": 1793921493.6731508,
-    "ast_hash": "0519a4b534f591eb4893ac69c915bdd9",
+    "mtime": 1795601700.339239,
+    "seen": 1796609042.901567,
+    "ast_hash": "f2a8b52c0f476488ca8f40df2182a2f9",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/Settings.health-contract.test.ts": {
@@ -648,9 +246,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/ui/Select.tsx": {
-    "mtime": 1786246510.2743483,
-    "seen": 1793921493.6731508,
-    "ast_hash": "d177686f29aac11554f469e0c247e2d3",
+    "mtime": 1795529256.4148903,
+    "seen": 1796609042.901567,
+    "ast_hash": "dbec587475408dd6e29ceadcf9340229",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/ui/manual-node.test.ts": {
@@ -672,9 +270,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/ui/node-editor.ts": {
-    "mtime": 1792522599.5492733,
-    "seen": 1793921493.6731508,
-    "ast_hash": "d377992612e3bd608e83ddf9955ae1aa",
+    "mtime": 1795375326.7066586,
+    "seen": 1796609042.901567,
+    "ast_hash": "16e8b017599d34c3b1f992ca786eec8a",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/lib/ruleNodes.test.ts": {
@@ -702,15 +300,15 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/stores/nodesStore.concurrent.test.ts": {
-    "mtime": 1787717924.464891,
-    "seen": 1793921493.6731508,
-    "ast_hash": "bf0c55c705cd28c8ad3d183c3bde9bb1",
+    "mtime": 1795606719.753638,
+    "seen": 1796609042.901567,
+    "ast_hash": "8726dac040138a6bfb9ccba10f75abd7",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/stores/nodesStore.health-contract.test.ts": {
-    "mtime": 1782742921.5047548,
-    "seen": 1793921493.6731508,
-    "ast_hash": "5cd2fae39e8db7be06c4a9e0b50e4fa1",
+    "mtime": 1795272499.9588494,
+    "seen": 1796609042.901567,
+    "ast_hash": "bd84992586440287e16006d49dcae6d6",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/stores/nodesStore.latency-cache.test.ts": {
@@ -720,129 +318,21 @@
     "semantic_hash": ""
   },
   "kunbox-electron/tsconfig.json": {
-    "mtime": 1774526459.922578,
-    "seen": 1793921493.6731508,
-    "ast_hash": "1194bf3d9ef71611a66ced3eeb06d917",
+    "mtime": 1794215035.3947968,
+    "seen": 1796609042.901567,
+    "ast_hash": "1147250209e2820a446af1668e61f625",
     "semantic_hash": ""
   },
   "kunbox-electron/tsconfig.node.json": {
-    "mtime": 1774526459.922578,
-    "seen": 1793921493.6731508,
-    "ast_hash": "1b9d83e27fae726e66ba0661575c7f15",
-    "semantic_hash": ""
-  },
-  "manual_test.rs": {
-    "mtime": 1778314353.8594024,
-    "seen": 1793921493.6731508,
-    "ast_hash": "6c59371102ca6743ff98efe3ea7ea4fd",
-    "semantic_hash": ""
-  },
-  "src-tauri/Cargo.toml": {
-    "mtime": 1794188969.0603144,
-    "seen": 1794207583.1058147,
-    "ast_hash": "68572da8efbd07d2b648eedc8f09941e",
-    "semantic_hash": ""
-  },
-  "src-tauri/capabilities/default.json": {
-    "mtime": 1775275022.833798,
-    "seen": 1793921493.6731508,
-    "ast_hash": "dcc896286d4c8d8fe9df24827d50d027",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/git_proxy.rs": {
-    "mtime": 1792517887.0340245,
-    "seen": 1793921493.6731508,
-    "ast_hash": "81bfd83806ed91b9dc7b83af33e6e662",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/profiles/catalog.rs": {
-    "mtime": 1793904394.635524,
-    "seen": 1793921493.6731508,
-    "ast_hash": "78855666794bf9beaa7b1bdccfa65fb8",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/profiles/latency.rs": {
-    "mtime": 1787717335.8845212,
-    "seen": 1793921493.6731508,
-    "ast_hash": "21a0a870b36ea500df22f8ff070c7a72",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/profiles/latency/config.rs": {
-    "mtime": 1794188969.0603144,
-    "seen": 1794207583.1058147,
-    "ast_hash": "12110a96ed9c1170900b77eb32ee77c1",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/profiles/latency/probe.rs": {
-    "mtime": 1786450301.5572028,
-    "seen": 1793921493.6731508,
-    "ast_hash": "895002f929e630028780667fcb943d2c",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/profiles/latency/runtime.rs": {
-    "mtime": 1794188969.0641682,
-    "seen": 1794207583.1058147,
-    "ast_hash": "280f27793a353f5f53ca087204e68630",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/profiles/latency/tests.rs": {
-    "mtime": 1794188969.0641682,
-    "seen": 1794207583.1058147,
-    "ast_hash": "387e874cc6f3ce496eb6c059e2efcbc1",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/profiles/subscription.rs": {
-    "mtime": 1793904394.6980555,
-    "seen": 1793921493.6731508,
-    "ast_hash": "f139f185e06dfc91dfb618a2666378f3",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/profiles/subscription/export.rs": {
-    "mtime": 1793219702.9899304,
-    "seen": 1793921493.6731508,
-    "ast_hash": "b4df8be507f7209aacee7decc74ca82f",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/profiles/subscription/links.rs": {
-    "mtime": 1792519353.2689147,
-    "seen": 1793921493.6731508,
-    "ast_hash": "bc1893ed55ce9cf401ff9e71945812a5",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/profiles/subscription/quic.rs": {
-    "mtime": 1792522634.1391523,
-    "seen": 1793921493.6731508,
-    "ast_hash": "718635abad00752773947bbe8ee0c9e4",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/profiles/subscription/tests.rs": {
-    "mtime": 1793904394.6826599,
-    "seen": 1793921493.6731508,
-    "ast_hash": "072291182f39898cf69c6d2f0898d158",
-    "semantic_hash": ""
-  },
-  "src-tauri/src/commands/profiles/subscription/vless.rs": {
-    "mtime": 1792519223.8320918,
-    "seen": 1793921493.6731508,
-    "ast_hash": "3ffd765e3b0363bc190f95de182ae349",
-    "semantic_hash": ""
-  },
-  "src-tauri/tauri.conf.json": {
-    "mtime": 1794188969.0641682,
-    "seen": 1794207583.1058147,
-    "ast_hash": "a85f220310c6920cd786f2c5c29c1d18",
+    "mtime": 1795273833.9529512,
+    "seen": 1796609042.901567,
+    "ast_hash": "b445bc0ed4b7a876c189f7aaa097693c",
     "semantic_hash": ""
   },
   ".github/workflows/release.yml": {
-    "mtime": 1794188969.0437202,
-    "seen": 1794207583.1058147,
-    "ast_hash": "292b4ce80b84df54a8b5902cb6cbf986",
-    "semantic_hash": ""
-  },
-  ".playwright-mcp/page-2026-11-05T19-26-53-476Z.yml": {
-    "mtime": 1793906813.4791327,
-    "seen": 1793921493.6731508,
-    "ast_hash": "97a193a4a033bc678d5bfc66c0fc4b56",
+    "mtime": 1795273787.8683078,
+    "seen": 1796609042.901567,
+    "ast_hash": "f98df0d8a879f9cf9cbbf08c4705ea29",
     "semantic_hash": ""
   },
   "docs/plans/2026-06-29-health-failover-monitor.md": {
@@ -918,9 +408,9 @@
     "semantic_hash": ""
   },
   "scripts/fetch-raybox.ps1": {
-    "mtime": 1794188969.0603144,
-    "seen": 1794207583.1058147,
-    "ast_hash": "630ef694661635f5cc68d16d0d841949",
+    "mtime": 1795272482.2431984,
+    "seen": 1796609042.901567,
+    "ast_hash": "03e0ba9ed40f2946f204837ebf37f2c9",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/kernel-version.test.ts": {
@@ -935,10 +425,280 @@
     "ast_hash": "3e41a007094514e640665949ec64c1d9",
     "semantic_hash": ""
   },
-  "src-tauri/src/commands/kernel/update.rs": {
-    "mtime": 1794207285.6677537,
-    "seen": 1794207583.1058147,
-    "ast_hash": "045365ca87d0f3b42d98cea087c9ea63",
+  "kunbox-electron/electron-builder.checksums.mjs": {
+    "mtime": 1795276187.3168082,
+    "seen": 1796609042.901567,
+    "ast_hash": "8cead18121becaf2c9ac61056e2d98a2",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/electron.vite.config.ts": {
+    "mtime": 1795273782.3645062,
+    "seen": 1796609042.901567,
+    "ast_hash": "275210c2c95b704799a7b9124ed7c2e1",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/eslint.config.mjs": {
+    "mtime": 1795273909.4521275,
+    "seen": 1796609042.901567,
+    "ast_hash": "b762ea68ede60a91b12faf1cf7ca1c6c",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/core/GitProxy.test.ts": {
+    "mtime": 1796564879.7422752,
+    "seen": 1796609042.901567,
+    "ast_hash": "410cc7cc4f0517b0f4a5c2a31746fa86",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/core/GitProxy.ts": {
+    "mtime": 1796564861.834899,
+    "seen": 1796609042.901567,
+    "ast_hash": "f530958b891756831a266f480706e9c1",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/core/KernelManager.test.ts": {
+    "mtime": 1796608824.7170272,
+    "seen": 1796609042.901567,
+    "ast_hash": "c784b4023615280b9b313b1135a27628",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/core/KernelManager.ts": {
+    "mtime": 1796608811.1575568,
+    "seen": 1796609042.901567,
+    "ast_hash": "e7c9a6714366c26c75672256a23ea66d",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/core/SingBoxManager.ts": {
+    "mtime": 1795606613.2903845,
+    "seen": 1796609042.901567,
+    "ast_hash": "1de6d353c2a27373b802ac9e02efe0f6",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/core/SystemProxy.ts": {
+    "mtime": 1796564979.174395,
+    "seen": 1796609042.901567,
+    "ast_hash": "f0fe25ec371879b50c6b883919774a5b",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/core/TrafficMonitor.ts": {
+    "mtime": 1795533320.6809912,
+    "seen": 1796609042.901567,
+    "ast_hash": "b347357235631d8d4fa9c12143ec96b1",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/core/VpnService.ts": {
+    "mtime": 1795606536.5627625,
+    "seen": 1796609042.901567,
+    "ast_hash": "64b9a40778b11460e49f05f9e1c6b95d",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/core/index.ts": {
+    "mtime": 1794214786.3115013,
+    "seen": 1796609042.901567,
+    "ast_hash": "860b0e33bb7aba643bc6546ae7ccf76e",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/core/types.ts": {
+    "mtime": 1795606536.5565865,
+    "seen": 1796609042.901567,
+    "ast_hash": "04810d7fe327d7e7e112e8bd256c5622",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/index.ts": {
+    "mtime": 1795377358.1915877,
+    "seen": 1796609042.901567,
+    "ast_hash": "1bb5f17c3e8d74207be54b7175c337cb",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/ipc/kernel.ts": {
+    "mtime": 1795333251.724363,
+    "seen": 1796609042.901567,
+    "ast_hash": "5fcc2cff6172a872934596c16a809d1a",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/ipc/profiles.ts": {
+    "mtime": 1795606613.2903845,
+    "seen": 1796609042.901567,
+    "ast_hash": "7a2c1da00185d79d09fe07dde9ca4b98",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/ipc/rules.ts": {
+    "mtime": 1795601819.7090888,
+    "seen": 1796609042.901567,
+    "ast_hash": "4b1630d706a4d5e230dc04336f2c666a",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/ipc/rulesets.ts": {
+    "mtime": 1795601819.7090888,
+    "seen": 1796609042.901567,
+    "ast_hash": "d03754865c12ad72498eabe49c84b49e",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/ipc/settings.ts": {
+    "mtime": 1795601641.858469,
+    "seen": 1796609042.901567,
+    "ast_hash": "7672700983ddea3a3585c3acaf5e21db",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/ipc/shareLink.test.ts": {
+    "mtime": 1795591840.8709867,
+    "seen": 1796609042.901567,
+    "ast_hash": "bed0953f9ee561ac1f9c1298f5ef4f67",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/ipc/shareLink.ts": {
+    "mtime": 1795591867.8494508,
+    "seen": 1796609042.901567,
+    "ast_hash": "883b01fc5b72652f3c7aefcd4140f17a",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/ipc/singbox.ts": {
+    "mtime": 1795606613.3024101,
+    "seen": 1796609042.901567,
+    "ast_hash": "3a9597cf0d2e1cbb59231115d8dc4207",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/ipc/subscription.test.ts": {
+    "mtime": 1795606687.900881,
+    "seen": 1796609042.901567,
+    "ast_hash": "f8c21d91e1d17f2eb2abf7ac5ce50e1f",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/ipc/subscription.ts": {
+    "mtime": 1795606613.2903845,
+    "seen": 1796609042.901567,
+    "ast_hash": "b2e14a62ef04dff683b524c55aa86861",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/ipc/updater.test.ts": {
+    "mtime": 1795283703.4323506,
+    "seen": 1796609042.901567,
+    "ast_hash": "16939ba30da855a8e214473330cae1cd",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/ipc/updater.ts": {
+    "mtime": 1795283702.10739,
+    "seen": 1796609042.901567,
+    "ast_hash": "50876e727cd8eeda7ee9ceb576f4e57a",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/ipc/updaterUtils.ts": {
+    "mtime": 1795283700.687623,
+    "seen": 1796609042.901567,
+    "ast_hash": "22e6906d0cdd9392cbaa56ae650637d5",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/ipc/window.ts": {
+    "mtime": 1795333513.4233358,
+    "seen": 1796609042.901567,
+    "ast_hash": "bd6c4201f4b9afaee49056d8bf6e3fec",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/tray.ts": {
+    "mtime": 1795377358.1915877,
+    "seen": 1796609042.901567,
+    "ast_hash": "f8c9512484250d013fb9d766a068f377",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/utils/configGenerator.test.ts": {
+    "mtime": 1795606687.900881,
+    "seen": 1796609042.901567,
+    "ast_hash": "614460de83f6ba5631f36f534677c308",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/utils/configGenerator.ts": {
+    "mtime": 1795602090.256703,
+    "seen": 1796609042.901567,
+    "ast_hash": "b5805807326d37277672f7819b4a9c29",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/utils/paths.ts": {
+    "mtime": 1795274914.129325,
+    "seen": 1796609042.901567,
+    "ast_hash": "4627bdf3ee3ccedc941ddc05aa44af9f",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/utils/proxyPorts.test.ts": {
+    "mtime": 1795333288.50959,
+    "seen": 1796609042.901567,
+    "ast_hash": "7d248f33916516a71e505f4c723698dc",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/utils/proxyPorts.ts": {
+    "mtime": 1795602090.256703,
+    "seen": 1796609042.901567,
+    "ast_hash": "54bfdf84a9ea387fd87d9d305aea2917",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/utils/ruleSetManager.ts": {
+    "mtime": 1795601819.7090888,
+    "seen": 1796609042.901567,
+    "ast_hash": "243b2fac8c0c7db5e767933747909315",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/utils/windowsAdmin.test.ts": {
+    "mtime": 1795376697.4873095,
+    "seen": 1796609042.901567,
+    "ast_hash": "ec64db2490eb7baa9ea92530f89f2e0d",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/utils/windowsAdmin.ts": {
+    "mtime": 1795376685.3060522,
+    "seen": 1796609042.901567,
+    "ast_hash": "2eea46ca9637d89f773a77cfca00c730",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/preload/index.ts": {
+    "mtime": 1795606613.3024101,
+    "seen": 1796609042.901567,
+    "ast_hash": "2a8ee370505699bc33078df7925be444",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/renderer/components/RestartNotice.tsx": {
+    "mtime": 1796045806.1321447,
+    "seen": 1796609042.901567,
+    "ast_hash": "baf9f66c8bdc884fb285fbbedf0fecf7",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/renderer/lib/useProfiles.test.ts": {
+    "mtime": 1795533348.3336923,
+    "seen": 1796609042.901567,
+    "ast_hash": "a0c97dfcb36d517ced25636f38930581",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/renderer/stores/connectionStore.test.ts": {
+    "mtime": 1796045907.7934813,
+    "seen": 1796609042.901567,
+    "ast_hash": "912d243acc047e136f7f636401ab033b",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/shared/settings-change.test.ts": {
+    "mtime": 1795333898.5655923,
+    "seen": 1796609042.901567,
+    "ast_hash": "9af74d72d52ac199a8ac0d092a465685",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/tsconfig.web.json": {
+    "mtime": 1795273835.7250533,
+    "seen": 1796609042.901567,
+    "ast_hash": "f43f772bbf852c157d5209d5e9b05923",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1795272964.7111094,
+    "seen": 1796609042.901567,
+    "ast_hash": "f72a27aa4422fa22c4319eddb40dc96e",
+    "semantic_hash": ""
+  },
+  "scripts/build-release.mjs": {
+    "mtime": 1795378638.9811363,
+    "seen": 1796609042.901567,
+    "ast_hash": "5b75739b86180fc36ad367dd4dcbb269",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/electron-builder.yml": {
+    "mtime": 1795378638.9816556,
+    "seen": 1796609042.9058557,
+    "ast_hash": "79abb39474fa3a32a80577840d8cabd6",
     "semantic_hash": ""
   }
 }

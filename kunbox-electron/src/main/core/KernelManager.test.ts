@@ -131,6 +131,17 @@ describe('KernelManager', () => {
     r3.assets.push({ ...r3.assets[1] })
     assert.throws(() => validateReleaseAssets(r3), /重复/)
 
+    // 统一发布：v0.0.4 带 windows- 前缀资产，忽略 android/server 大文件
+    assert.equal(parseWindowsReleaseTag('v0.0.4')?.version, '0.0.4')
+    const unified = makeFakeRelease('0.0.4', { tagName: 'v0.0.4' })
+    unified.assets = [
+      'manifest.json', RAYBOX_ASSET_NAME, 'windows-manifest.json', 'windows-LICENSE',
+      'windows-RayBox-Protocol-LICENSE', 'windows-SOURCE.txt', 'raybox-android-0.0.4-integrated.zip'
+    ].map(name => ({ name, size: name.endsWith('.zip') ? 462 * 1024 * 1024 : 16, digest: `sha256:${'a'.repeat(64)}` }))
+    const mapped = validateReleaseAssets(unified)
+    assert.deepEqual([...mapped.keys()].sort(), ['LICENSE', 'RayBox-Protocol-LICENSE', 'SOURCE.txt', 'manifest.json', RAYBOX_ASSET_NAME].sort())
+    assert.equal(mapped.get('manifest.json')?.name, 'windows-manifest.json')
+
     for (const ok of ['https://github.com/roseforljh/RayBox-rx', 'https://release-assets.githubusercontent.com/x']) {
       assert.equal(isOfficialHttpsUrl(ok), true)
     }
