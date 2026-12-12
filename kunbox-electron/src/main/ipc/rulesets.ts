@@ -1,8 +1,7 @@
-import { ipcMain } from 'electron'
+import { ipcMain, net } from 'electron'
 import { join } from 'path'
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'fs'
 import log from 'electron-log'
-import https from 'https'
 import { IPC_CHANNELS } from '../../shared/constants'
 import { downloadRuleSet, isRuleSetLocal, ruleSetsNeedRestart, type RuleSetItem } from '../utils/ruleSetManager'
 import { getServiceInstance } from './singbox'
@@ -115,21 +114,16 @@ export function initRuleSetsHandlers(): void {
     return isRuleSetLocal(tag)
   })
 
+  // 仓库列表与 rulesets-model 生成的下载地址一致：SagerNet sing-geosite / sing-geoip 的 rule-set 分支。
+  // net.fetch 走 Chromium 网络栈，跟随系统代理。
   ipcMain.handle('ruleset:fetch-hub', async () => {
-    return new Promise((resolve) => {
-      https.get('https://api.github.com/repos/MetaCubeX/meta-rules-dat/git/trees/meta?recursive=1', {
-        headers: { 'User-Agent': 'KunBox/0.0.24' }
-      }, (res) => {
-        let body = ''
-        res.on('data', chunk => body += chunk)
-        res.on('end', () => {
-          try {
-            resolve(JSON.parse(body))
-          } catch {
-            resolve({ tree: [] })
-          }
-        })
-      }).on('error', () => resolve({ tree: [] }))
-    })
+    const trees = await Promise.all(['sing-geosite', 'sing-geoip'].map(async (repo) => {
+      const res = await net.fetch(`https://api.github.com/repos/SagerNet/${repo}/git/trees/rule-set`, {
+        headers: { 'User-Agent': 'KunBox', Accept: 'application/vnd.github+json' }
+      })
+      if (!res.ok) throw new Error(`${repo}: HTTP ${res.status}`)
+      return ((await res.json()) as { tree: { type: string; path: string }[] }).tree
+    }))
+    return { tree: trees.flat() }
   })
 }

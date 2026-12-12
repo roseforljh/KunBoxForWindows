@@ -1,24 +1,24 @@
-# Graph Report - KunBoxForWindows  (2026-12-06)
+# Graph Report - KunBoxForWindows  (2026-12-11)
 
 ## Corpus Check
-- 117 files · ~79,827 words
+- 117 files · ~80,261 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1169 nodes · 2145 edges · 86 communities (53 shown, 33 thin omitted)
+- 1172 nodes · 2149 edges · 96 communities (57 shown, 39 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 20 edges (avg confidence: 0.81)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7c8d15fb`
+- Built from commit: `5d795dbf`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - KernelManager.ts
 - SingBoxManager
-- profiles.ts
-- singbox.ts
+- subscription.ts
+- VpnService
 - ruleSetManager.ts
 - compilerOptions
 - mock-api.ts
@@ -35,7 +35,7 @@
 - VPN 与测速并发协调计划
 - manual-node.ts
 - scripts
-- rules.ts
+- KernelManager
 - Issue #1 规则集仓库下载修复计划
 - App.tsx
 - build-release.mjs
@@ -44,11 +44,11 @@
 - 节点运行态污染修复计划
 - proxyPorts.ts
 - compilerOptions
-- nodesStore.health-contract.test.ts
-- ruleNodes.ts
+- core/types.ts
+- profiles.ts
 - Nodes.tsx
-- class-variance-authority
-- Profiles.tsx
+- singbox.ts
+- EditProfileModal.tsx
 - devDependencies
 - electron
 - eslint-plugin-react-hooks
@@ -96,9 +96,19 @@
 - react
 - typescript-eslint
 - zustand
+- KernelManager.test.ts
+- SystemProxy
+- TrafficMonitor
+- rulesets.ts
+- KernelSettings.tsx
+- isLowerHex
+- validateRayboxManifest
+- useProfiles.ts
+- .requestWithRedirects
+- clsx
 
 ## God Nodes (most connected - your core abstractions)
-1. `KernelManager` - 33 edges
+1. `KernelManager` - 35 edges
 2. `VpnService` - 33 edges
 3. `SingBoxManager` - 30 edges
 4. `Issue #1 规则集仓库下载修复计划` - 23 edges
@@ -112,39 +122,31 @@
 ## Surprising Connections (you probably didn't know these)
 - `SystemProxy` --references--> `GitProxy`  [EXTRACTED]
   kunbox-electron/src/main/core/SystemProxy.ts → kunbox-electron/src/main/core/GitProxy.ts
+- `SingBoxManager` --references--> `CoreConfig`  [EXTRACTED]
+  kunbox-electron/src/main/core/SingBoxManager.ts → kunbox-electron/src/main/core/types.ts
+- `SingBoxManager` --references--> `ProxyMode`  [EXTRACTED]
+  kunbox-electron/src/main/core/SingBoxManager.ts → kunbox-electron/src/main/core/types.ts
+- `SingBoxManager` --references--> `StartOptions`  [EXTRACTED]
+  kunbox-electron/src/main/core/SingBoxManager.ts → kunbox-electron/src/main/core/types.ts
 - `VpnService` --references--> `SingBoxManager`  [EXTRACTED]
   kunbox-electron/src/main/core/VpnService.ts → kunbox-electron/src/main/core/SingBoxManager.ts
-- `VpnService` --references--> `SystemProxy`  [EXTRACTED]
-  kunbox-electron/src/main/core/VpnService.ts → kunbox-electron/src/main/core/SystemProxy.ts
-- `VpnService` --references--> `TrafficMonitor`  [EXTRACTED]
-  kunbox-electron/src/main/core/VpnService.ts → kunbox-electron/src/main/core/TrafficMonitor.ts
-- `getKernelManager()` --calls--> `stopTempSingbox()`  [EXTRACTED]
-  kunbox-electron/src/main/ipc/kernel.ts → kunbox-electron/src/main/ipc/profiles.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (86 total, 33 thin omitted)
+## Communities (96 total, 39 thin omitted)
 
 ### Community 0 - "KernelManager.ts"
-Cohesion: 0.05
-Nodes (47): ALLOWED_GITHUB_HOSTS, buildCompatibilityConfig(), compareSemverDesc(), DownloadProgress, execFileAsync, GithubRelease, GithubReleaseAsset, InstalledKernel (+39 more)
+Cohesion: 0.08
+Nodes (25): ALLOWED_GITHUB_HOSTS, buildCompatibilityConfig(), DownloadProgress, GithubRelease, GithubReleaseAsset, InstalledKernel, KernelCapabilities, KernelLifecycleHooks (+17 more)
 
-### Community 1 - "SingBoxManager"
-Cohesion: 0.06
-Nodes (20): formatCoreError(), SingBoxManager, stripAnsi(), execAsync, SystemProxy, TrafficMonitor, ConnectionInfo, CoreConfig (+12 more)
-
-### Community 2 - "profiles.ts"
-Cohesion: 0.10
-Nodes (42): CONFIGS_DIR, data, DATA_DIR, ensureTempSingbox(), fetchSubscription(), initProfileHandlers(), load(), loadProfileNodes() (+34 more)
-
-### Community 3 - "singbox.ts"
-Cohesion: 0.09
-Nodes (14): VpnService, getActiveProfileState(), DATA_DIR, enqueueNodeOp(), getSingBoxPath(), getVpnService(), initSingBoxHandlers(), mapState() (+6 more)
+### Community 2 - "subscription.ts"
+Cohesion: 0.18
+Nodes (19): buildQuery(), buildTransportQuery(), buildUserInfo(), extractTransportHost(), formatHost(), parseShareLink(), parseTransport(), serializeShareLink() (+11 more)
 
 ### Community 4 - "ruleSetManager.ts"
-Cohesion: 0.12
-Nodes (28): DATA_DIR, defaultRuleSets, initRuleSetsHandlers(), loadRuleSets(), RULESETS_FILE, saveRuleSets(), buildRouteConfig(), buildRuleSets() (+20 more)
+Cohesion: 0.13
+Nodes (24): applyDomainRulesUpdate(), CUSTOM_RULES_FILE, DATA_DIR, initRulesHandlers(), loadCustomRules(), saveCustomRules(), RAYBOX_EXE, buildDomainRuleEntries() (+16 more)
 
 ### Community 5 - "compilerOptions"
 Cohesion: 0.09
@@ -159,16 +161,16 @@ Cohesion: 0.09
 Nodes (38): applyNodePolicies(), DEFAULT_MULTIPLEX, durationMilliseconds(), enableMultiplex(), makeNodeReference(), NODE_POLICY_KEYS, NODE_RUNTIME_KEYS, nodePolicyState() (+30 more)
 
 ### Community 8 - "main/index.ts"
-Cohesion: 0.20
-Nodes (18): RAYBOX_REPO_URL, activationPortFile, createWindow(), getIconPath(), gotTheLock, getKernelManager(), initKernelHandlers(), applyAutoStartSetting() (+10 more)
+Cohesion: 0.22
+Nodes (16): activationPortFile, createWindow(), getIconPath(), gotTheLock, initKernelHandlers(), applyAutoStartSetting(), initSettingsHandlers(), store (+8 more)
 
 ### Community 9 - "RuleSets.tsx"
 Cohesion: 0.12
 Nodes (20): RoutingModeNotice(), builtInHubRules, defaultRuleSets, fastTransition, buildHubRuleSets(), HubRuleSet, HubTreeEntry, isHubFormatAvailable() (+12 more)
 
 ### Community 10 - "configGenerator.ts"
-Cohesion: 0.17
-Nodes (21): buildDnsConfig(), buildDnsServer(), buildExperimentalConfig(), buildInbounds(), buildLogConfig(), buildNativeXrayOutbound(), buildOutboundsWithRules(), buildXrayStreamSettings() (+13 more)
+Cohesion: 0.14
+Nodes (27): buildDnsConfig(), buildDnsServer(), buildExperimentalConfig(), buildInbounds(), buildLogConfig(), buildNativeXrayOutbound(), buildOutboundsWithRules(), buildRouteConfig() (+19 more)
 
 ### Community 11 - "windowsAdmin.ts"
 Cohesion: 0.22
@@ -176,23 +178,23 @@ Nodes (16): initWindowHandlers(), launchCurrentAppAsAdmin(), AUTOSTART_ARG, AUTO
 
 ### Community 12 - "Toast.tsx"
 Cohesion: 0.16
-Nodes (14): RestartNotice(), RestartNoticeProps, restartKernelWithFeedback(), ToastAction, ToastContext, ToastContextValue, ToastMessage, ToastProvider() (+6 more)
+Nodes (17): Profiles(), RestartNotice(), RestartNoticeProps, Settings(), restartKernelWithFeedback(), ToastAction, ToastContext, ToastContextValue (+9 more)
 
 ### Community 14 - "shared/types.ts"
 Cohesion: 0.16
-Nodes (15): ProfilesData, GeneratorInput, CustomProfileNodeSelection, CustomRules, DomainRule, DomainRuleType, LogLevel, NodeLatencyResult (+7 more)
+Nodes (18): GeneratorInput, AppSettings, CustomProfileNodeSelection, CustomRules, DomainRule, DomainRuleType, LogEntry, LogLevel (+10 more)
 
 ### Community 15 - "GitProxy"
 Cohesion: 0.28
 Nodes (5): execFileAsync, GitProxy, isLoopbackProxy(), Snapshot, setup()
 
 ### Community 16 - "DomainRules.tsx"
-Cohesion: 0.24
-Nodes (13): DOMAIN_TYPE_OPTIONS, DomainRules(), isBuiltInDomainRule(), OUTBOUND_MODE_OPTIONS, Nodes(), RuleSets(), useToast(), getRuleNodeValue() (+5 more)
+Cohesion: 0.21
+Nodes (14): DOMAIN_TYPE_OPTIONS, DomainRules(), isBuiltInDomainRule(), OUTBOUND_MODE_OPTIONS, RuleSets(), getMissingRuleNodeWarning(), getRuleNodeValue(), NodeRule (+6 more)
 
 ### Community 17 - "logsStore.test.ts"
-Cohesion: 0.21
-Nodes (9): Logs(), LogsState, subscribeRuntimeLogs(), emit(), entry(), originalWindow, start(), useLogsStore (+1 more)
+Cohesion: 0.23
+Nodes (8): Logs(), LogsState, subscribeRuntimeLogs(), emit(), entry(), originalWindow, start(), useLogsStore
 
 ### Community 18 - "VPN 与测速并发协调计划"
 Cohesion: 0.06
@@ -206,17 +208,13 @@ Nodes (39): AddProfileModal(), AddProfileModalProps, DNS_SERVERS, IMPORT_TYPES, 
 Cohesion: 0.17
 Nodes (11): name, private, scripts, build, build:portable, build:release, build:win, dev (+3 more)
 
-### Community 21 - "rules.ts"
-Cohesion: 0.29
-Nodes (10): applyDomainRulesUpdate(), CUSTOM_RULES_FILE, DATA_DIR, initRulesHandlers(), loadCustomRules(), saveCustomRules(), buildDomainRuleEntries(), domainRulesNeedRestart() (+2 more)
-
 ### Community 22 - "Issue #1 规则集仓库下载修复计划"
 Cohesion: 0.06
 Nodes (33): 1. 真实格式驱动, 2. 官方地址优先，备用地址受控, 3. TUN 和系统代理分流, 4. Source 旧地址明确拒绝, 5. 错误透传, 6. 仓库弹窗体验, 7. 下载文件安全写入, Failure mode review (+25 more)
 
 ### Community 23 - "App.tsx"
 Cohesion: 0.09
-Nodes (22): AboutIcon, AnimatedIconProps, AppContent(), defaultTransition, FileTextIcon, FolderIcon, footerItems, GaugeIcon (+14 more)
+Nodes (21): AboutIcon, AnimatedIconProps, AppContent(), defaultTransition, FileTextIcon, FolderIcon, footerItems, GaugeIcon (+13 more)
 
 ### Community 24 - "build-release.mjs"
 Cohesion: 0.18
@@ -227,44 +225,48 @@ Cohesion: 0.06
 Nodes (32): Health Failover Monitor Implementation Plan, Task 1: 增加健康监控类型和设置, Task 2: 增加 Health Monitor 状态容器, Task 3: 抽取 selector 和固定节点监控目标, Task 4: 实现低开销探针引擎, Task 5: 实现 selector 备用池和切换决策, Task 6: 接入 sing-box 生命周期, Task 7: 添加前端事件和提示 (+24 more)
 
 ### Community 26 - "Dashboard.tsx"
-Cohesion: 0.13
-Nodes (15): About(), DownloadProgress, UpdateInfo, Dashboard(), formatHealthStatus(), formatSelectorNodeName(), HEALTH_STATUS_LABELS, HealthToastType (+7 more)
+Cohesion: 0.11
+Nodes (17): API, About(), DownloadProgress, UpdateInfo, Dashboard(), formatHealthStatus(), formatSelectorNodeName(), HEALTH_EVENT_TOAST_TYPES (+9 more)
 
 ### Community 27 - "节点运行态污染修复计划"
 Cohesion: 0.06
 Nodes (31): 1. 建立唯一的运行态字段表, 2. 后端读取边界清洗, 3. 后端保存边界清洗, 4. 启动迁移历史数据, 5. 前端编辑器隔离, GSTACK REVIEW REPORT, Rust, TODO 处理 (+23 more)
 
 ### Community 28 - "proxyPorts.ts"
-Cohesion: 0.50
-Nodes (7): canListen(), findAvailablePort(), probePort(), proxyListenHost(), resolveApiPort(), resolveProxyPorts(), AppSettings
+Cohesion: 0.61
+Nodes (6): canListen(), findAvailablePort(), probePort(), proxyListenHost(), resolveApiPort(), resolveProxyPorts()
 
 ### Community 29 - "compilerOptions"
 Cohesion: 0.15
 Nodes (12): compilerOptions, allowSyntheticDefaultImports, composite, esModuleInterop, jsx, module, moduleResolution, resolveJsonModule (+4 more)
 
-### Community 30 - "nodesStore.health-contract.test.ts"
-Cohesion: 0.22
-Nodes (6): API, HEALTH_EVENT_TOAST_TYPES, HealthToastType, HealthEvent, HealthEventKind, HealthStatus
+### Community 30 - "core/types.ts"
+Cohesion: 0.19
+Nodes (14): formatCoreError(), stripAnsi(), ConnectionInfo, CoreConfig, DEFAULT_BYPASS_LIST, DEFAULT_CORE_CONFIG, LogEntry, ProxyMode (+6 more)
 
-### Community 31 - "ruleNodes.ts"
-Cohesion: 0.50
-Nodes (3): NodeRule, RuleNode, NodeWithProfile
+### Community 31 - "profiles.ts"
+Cohesion: 0.19
+Nodes (21): CONFIGS_DIR, data, DATA_DIR, ensureTempSingbox(), fetchSubscription(), initProfileHandlers(), load(), loadProfileNodes() (+13 more)
 
 ### Community 32 - "Nodes.tsx"
-Cohesion: 0.11
-Nodes (20): NodeItem, SORT_OPTIONS, AddNodeModal(), AddNodeModalProps, AddNodeTarget, SUPPORTED_PROTOCOLS, FILTER_MODES, NodeFilterModal() (+12 more)
+Cohesion: 0.10
+Nodes (23): ProxyToggle(), NodeItem, Nodes(), SORT_OPTIONS, AddNodeModal(), AddNodeModalProps, AddNodeTarget, SUPPORTED_PROTOCOLS (+15 more)
 
-### Community 34 - "Profiles.tsx"
-Cohesion: 0.17
-Nodes (12): Profiles(), ConfirmModal(), ConfirmModalProps, DNS_SERVERS, EditProfileModal(), EditProfileModalProps, ProfileSettings, Modal (+4 more)
+### Community 33 - "singbox.ts"
+Cohesion: 0.23
+Nodes (15): getKernelManager(), getActiveProfileState(), loadRuleSets(), DATA_DIR, enqueueNodeOp(), getSingBoxPath(), getVpnService(), initSingBoxHandlers() (+7 more)
+
+### Community 34 - "EditProfileModal.tsx"
+Cohesion: 0.18
+Nodes (11): ConfirmModal(), ConfirmModalProps, DNS_SERVERS, EditProfileModal(), EditProfileModalProps, ProfileSettings, Modal, ModalButton() (+3 more)
 
 ### Community 35 - "devDependencies"
 Cohesion: 0.22
-Nodes (9): clsx, devDependencies, clsx, @radix-ui/react-dropdown-menu, @radix-ui/react-select, @vitejs/plugin-react, @radix-ui/react-dropdown-menu, @radix-ui/react-select (+1 more)
+Nodes (9): class-variance-authority, devDependencies, class-variance-authority, @radix-ui/react-dropdown-menu, @radix-ui/react-select, @vitejs/plugin-react, @radix-ui/react-dropdown-menu, @radix-ui/react-select (+1 more)
 
 ### Community 38 - "Settings.tsx"
-Cohesion: 0.10
-Nodes (13): isNewerRelease(), off, phases, KernelCapabilities, KernelSettings(), KernelVersion, RemoteRelease, FIXED_NODE_HEALTH_NOTE (+5 more)
+Cohesion: 0.18
+Nodes (5): FIXED_NODE_HEALTH_NOTE, healthSettingsPatch, HEALTH_SETTING_KEYS, SettingsTab, TAB_ITEMS
 
 ### Community 44 - "阶段与依赖"
 Cohesion: 0.13
@@ -307,8 +309,8 @@ Cohesion: 0.29
 Nodes (6): API, *.css, *.jpg, *.png, *.svg, Window
 
 ### Community 63 - "updater.ts"
-Cohesion: 0.17
-Nodes (17): cleanupBeforeQuit(), broadcast(), checkLatestUpdate(), downloadInstaller(), fetchLatestRelease(), GitHubRelease, initUpdaterHandlers(), UpdateCheckResult (+9 more)
+Cohesion: 0.27
+Nodes (12): cleanupBeforeQuit(), broadcast(), checkLatestUpdate(), downloadInstaller(), fetchLatestRelease(), GitHubRelease, initUpdaterHandlers(), UpdateCheckResult (+4 more)
 
 ### Community 64 - "RayBox 统一迁移总计划"
 Cohesion: 0.40
@@ -318,25 +320,49 @@ Nodes (4): RayBox 统一迁移总计划, 不得丢失的现有行为, 必须建�
 Cohesion: 0.20
 Nodes (9): 2026-11-05, 2026-11-05 的历史阻塞, 2026-11-08 HK 全协议真机巡检（Windows）, 2026-11-08 Windows UI 与 RayBox 语义版本更新, Windows 独立内核更新补齐（2026-11-08）, 下一阶段, 当前交付状态（2026-11-08）, 最新验证（2026-11-05） (+1 more)
 
+### Community 86 - "KernelManager.test.ts"
+Cohesion: 0.14
+Nodes (8): RAYBOX_ASSET_NAME, RAYBOX_BACKUP_DIR, RAYBOX_INSTALL_DIR, RAYBOX_MANIFEST_FILENAME, RAYBOX_RECEIPT_FILENAME, BUNDLED_LOCK_PATH, BUNDLED_RAYBOX_DIR, REPO_ELECTRON_ROOT
+
+### Community 89 - "rulesets.ts"
+Cohesion: 0.18
+Nodes (12): DATA_DIR, defaultRuleSets, initRuleSetsHandlers(), RULESETS_FILE, saveRuleSets(), RuleSetItem, ruleSetsNeedRestart(), APP_NAME (+4 more)
+
+### Community 90 - "KernelSettings.tsx"
+Cohesion: 0.24
+Nodes (7): isNewerRelease(), off, phases, KernelCapabilities, KernelSettings(), KernelVersion, RemoteRelease
+
+### Community 91 - "isLowerHex"
+Cohesion: 0.31
+Nodes (7): compareSemverDesc(), isLowerHex(), parseWindowsReleaseTag(), releaseAssetDigest(), strictSemverTriplet(), validateReleaseAssets(), validRayboxIdentity()
+
+### Community 92 - "validateRayboxManifest"
+Cohesion: 0.36
+Nodes (6): isSafeAssetName(), rayboxRepositoryMatches(), sha256Buffer(), sha256File(), validatePeAmd64(), validateRayboxManifest()
+
+### Community 93 - "useProfiles.ts"
+Cohesion: 0.40
+Nodes (4): ProfilesData, resolveActiveProfile(), profiles, Profile
+
 ## Knowledge Gaps
-- **484 isolated node(s):** `define`, `name`, `version`, `type`, `description` (+479 more)
+- **485 isolated node(s):** `define`, `name`, `version`, `type`, `description` (+480 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **33 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **39 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `KernelManager` connect `KernelManager.ts` to `main/index.ts`?**
-  _High betweenness centrality (0.048) - this node is a cross-community bridge._
-- **Why does `VpnService` connect `singbox.ts` to `SingBoxManager`?**
-  _High betweenness centrality (0.037) - this node is a cross-community bridge._
-- **Why does `AppSelect()` connect `manual-node.ts` to `Profiles.tsx`, `Settings.tsx`, `NodeDetailModal.tsx`, `RuleSets.tsx`, `DomainRules.tsx`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
+- **Why does `KernelManager` connect `KernelManager` to `KernelManager.ts`, `main/index.ts`, `KernelManager.test.ts`, `isLowerHex`, `validateRayboxManifest`, `.requestWithRedirects`?**
+  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+- **Why does `AppSelect()` connect `manual-node.ts` to `EditProfileModal.tsx`, `Settings.tsx`, `NodeDetailModal.tsx`, `RuleSets.tsx`, `DomainRules.tsx`?**
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+- **Why does `VpnService` connect `VpnService` to `SingBoxManager`, `singbox.ts`, `SystemProxy`, `TrafficMonitor`, `core/types.ts`?**
+  _High betweenness centrality (0.027) - this node is a cross-community bridge._
 - **What connects `define`, `name`, `version` to the rest of the system?**
-  _484 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _485 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `KernelManager.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.05048766494549627 - nodes in this community are weakly interconnected._
-- **Should `SingBoxManager` be split into smaller, more focused modules?**
-  _Cohesion score 0.05980861244019139 - nodes in this community are weakly interconnected._
-- **Should `profiles.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.10083256244218317 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07692307692307693 - nodes in this community are weakly interconnected._
+- **Should `VpnService` be split into smaller, more focused modules?**
+  _Cohesion score 0.09 - nodes in this community are weakly interconnected._
+- **Should `ruleSetManager.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.1349206349206349 - nodes in this community are weakly interconnected._

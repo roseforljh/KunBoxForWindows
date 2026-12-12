@@ -48,9 +48,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/KernelSettings.tsx": {
-    "mtime": 1794796780.4573424,
-    "seen": 1796609042.901567,
-    "ast_hash": "34b9a3dd22918b5c7d7c7e9ba66242ad",
+    "mtime": 1796609834.414897,
+    "seen": 1797032098.5752082,
+    "ast_hash": "6252c7fa465822411531016f8889552c",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/Logo.tsx": {
@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/shared/mock-api.ts": {
-    "mtime": 1795606613.3024101,
-    "seen": 1796609042.901567,
-    "ast_hash": "0d92a8bc2daad8fdd16bff67d10f7b7a",
+    "mtime": 1796609806.7109427,
+    "seen": 1797032098.5942047,
+    "ast_hash": "66557f636c3db0e055605a52355d75a0",
     "semantic_hash": ""
   },
   "kunbox-electron/src/shared/types.ts": {
@@ -462,9 +462,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/main/core/KernelManager.ts": {
-    "mtime": 1796608811.1575568,
-    "seen": 1796609042.901567,
-    "ast_hash": "e7c9a6714366c26c75672256a23ea66d",
+    "mtime": 1796609987.549539,
+    "seen": 1797032098.5626278,
+    "ast_hash": "a6cf71dbe8c23b3331da76a75244ef6c",
     "semantic_hash": ""
   },
   "kunbox-electron/src/main/core/SingBoxManager.ts": {
@@ -510,9 +510,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/main/ipc/kernel.ts": {
-    "mtime": 1795333251.724363,
-    "seen": 1796609042.901567,
-    "ast_hash": "5fcc2cff6172a872934596c16a809d1a",
+    "mtime": 1796609967.741111,
+    "seen": 1797032098.5646265,
+    "ast_hash": "4b527ca56deee0be96cf89c8e3d1dbc2",
     "semantic_hash": ""
   },
   "kunbox-electron/src/main/ipc/profiles.ts": {
@@ -528,9 +528,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/main/ipc/rulesets.ts": {
-    "mtime": 1795601819.7090888,
-    "seen": 1796609042.901567,
-    "ast_hash": "d03754865c12ad72498eabe49c84b49e",
+    "mtime": 1797032069.994604,
+    "seen": 1797032098.5656261,
+    "ast_hash": "1ca5bc12bc5ec4970ac35530006fc363",
     "semantic_hash": ""
   },
   "kunbox-electron/src/main/ipc/settings.ts": {
@@ -648,9 +648,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/preload/index.ts": {
-    "mtime": 1795606613.3024101,
-    "seen": 1796609042.901567,
-    "ast_hash": "2a8ee370505699bc33078df7925be444",
+    "mtime": 1796609796.2041924,
+    "seen": 1797032098.573207,
+    "ast_hash": "550ecdf2234148661a29498c55ad1463",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/RestartNotice.tsx": {
