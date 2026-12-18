@@ -192,15 +192,15 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1795592302.2858179,
-    "seen": 1796609042.901567,
-    "ast_hash": "9152fb6938b73a14e920098af7735447",
+    "mtime": 1797573620.199416,
+    "seen": 1797573625.3036828,
+    "ast_hash": "e390efaccf93fb55ec1b100de26462c9",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795274819.1322281,
-    "seen": 1796609042.901567,
-    "ast_hash": "c1e7ae4856f3179a6c7432e48e1ecf7a",
+    "mtime": 1797573620.199416,
+    "seen": 1797573625.3036828,
+    "ast_hash": "82c475932a1ebc7f1102a93928438588",
     "semantic_hash": ""
   },
   "app-icon.svg": {
@@ -210,9 +210,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/package.json": {
-    "mtime": 1795378275.8589883,
-    "seen": 1796609042.901567,
-    "ast_hash": "d704e414dbeee6e7ff714763ef4f1b54",
+    "mtime": 1797573485.799639,
+    "seen": 1797573625.2922482,
+    "ast_hash": "629fb2aaab758b867b90effbb6ebccbc",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/RoutingModeNotice.tsx": {
@@ -234,9 +234,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/rulesets-model.ts": {
-    "mtime": 1787719887.2486906,
-    "seen": 1793921493.6731508,
-    "ast_hash": "b4899d073362bf49c807be6fdb62f30b",
+    "mtime": 1797573517.780388,
+    "seen": 1797573625.2979114,
+    "ast_hash": "df47a08efc10c23ae787a18aed911d3b",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/ui/ManualNodeEditor.tsx": {
@@ -258,9 +258,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/ui/manual-node.ts": {
-    "mtime": 1792522599.5462718,
-    "seen": 1793921493.6731508,
-    "ast_hash": "303d40423194733c2c59ea1f507266db",
+    "mtime": 1797573517.780388,
+    "seen": 1797573625.2979114,
+    "ast_hash": "dd4dae6dfdf21f10927101c368d31a13",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/ui/node-editor.test.ts": {
@@ -324,9 +324,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/tsconfig.node.json": {
-    "mtime": 1795273833.9529512,
-    "seen": 1796609042.901567,
-    "ast_hash": "b445bc0ed4b7a876c189f7aaa097693c",
+    "mtime": 1797573510.1510482,
+    "seen": 1797573625.3036828,
+    "ast_hash": "9d459d396f71e484e346fcf2c9c2c2a9",
     "semantic_hash": ""
   },
   ".github/workflows/release.yml": {
@@ -678,9 +678,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/tsconfig.web.json": {
-    "mtime": 1795273835.7250533,
-    "seen": 1796609042.901567,
-    "ast_hash": "f43f772bbf852c157d5209d5e9b05923",
+    "mtime": 1797573510.1520333,
+    "seen": 1797573625.3036828,
+    "ast_hash": "d7375d0d59841e75d0d7caa0584356cb",
     "semantic_hash": ""
   },
   "package.json": {

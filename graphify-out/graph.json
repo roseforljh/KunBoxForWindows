@@ -212,6 +212,97 @@
       "source_location": "L59"
     },
     {
+      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy",
+      "label": "SystemProxy",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "systemproxy",
+      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
+      "source_location": "L14"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor",
+      "label": "TrafficMonitor",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "trafficmonitor",
+      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
+      "source_location": "L5"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_types_connectioninfo",
+      "label": "ConnectionInfo",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "connectioninfo",
+      "source_file": "kunbox-electron/src/main/core/types.ts",
+      "source_location": "L27"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_types_coreconfig",
+      "label": "CoreConfig",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "coreconfig",
+      "source_file": "kunbox-electron/src/main/core/types.ts",
+      "source_location": "L51"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_types_logentry",
+      "label": "LogEntry",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "logentry",
+      "source_file": "kunbox-electron/src/main/core/types.ts",
+      "source_location": "L76"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_types_proxymode",
+      "label": "ProxyMode",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "proxymode",
+      "source_file": "kunbox-electron/src/main/core/types.ts",
+      "source_location": "L5"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_types_serviceevents",
+      "label": "ServiceEvents",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "serviceevents",
+      "source_file": "kunbox-electron/src/main/core/types.ts",
+      "source_location": "L84"
+    },
+    {
       "id": "kunbox_electron_src_main_core_types_servicestate",
       "label": "ServiceState",
       "_callable": true,
@@ -225,17 +316,147 @@
       "source_location": "L2"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_ruleoutboundresolver",
-      "label": "RuleOutboundResolver",
+      "id": "kunbox_electron_src_main_core_types_servicestatus",
+      "label": "ServiceStatus",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "servicestatus",
+      "source_file": "kunbox-electron/src/main/core/types.ts",
+      "source_location": "L8"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_types_startoptions",
+      "label": "StartOptions",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "startoptions",
+      "source_file": "kunbox-electron/src/main/core/types.ts",
+      "source_location": "L61"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_types_stopoptions",
+      "label": "StopOptions",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "stopoptions",
+      "source_file": "kunbox-electron/src/main/core/types.ts",
+      "source_location": "L69"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_types_systemproxyconfig",
+      "label": "SystemProxyConfig",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "systemproxyconfig",
+      "source_file": "kunbox-electron/src/main/core/types.ts",
+      "source_location": "L43"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_types_trafficsnapshot",
+      "label": "TrafficSnapshot",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "trafficsnapshot",
+      "source_file": "kunbox-electron/src/main/core/types.ts",
+      "source_location": "L18"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_vpnservice_vpnserviceconfig",
+      "label": "VpnServiceConfig",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "vpnserviceconfig",
+      "source_file": "kunbox-electron/src/main/core/VpnService.ts",
+      "source_location": "L16"
+    },
+    {
+      "id": "kunbox_electron_src_preload_index_api",
+      "label": "API",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 10,
-      "community_name": "configGenerator.ts",
+      "community_name": "nodesStore.health-contract.test.ts",
       "file_type": "code",
-      "norm_label": "ruleoutboundresolver",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L498"
+      "norm_label": "api",
+      "source_file": "kunbox-electron/src/preload/index.ts",
+      "source_location": "L207"
+    },
+    {
+      "id": "kunbox_electron_src_renderer_stores_nodesstore_health_contract_test_healthtoasttype",
+      "label": "HealthToastType",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "nodesStore.health-contract.test.ts",
+      "file_type": "code",
+      "norm_label": "healthtoasttype",
+      "source_file": "kunbox-electron/src/renderer/stores/nodesStore.health-contract.test.ts",
+      "source_location": "L6"
+    },
+    {
+      "id": "kunbox_electron_src_shared_types_healthevent",
+      "label": "HealthEvent",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "nodesStore.health-contract.test.ts",
+      "file_type": "code",
+      "norm_label": "healthevent",
+      "source_file": "kunbox-electron/src/shared/types.ts",
+      "source_location": "L28"
+    },
+    {
+      "id": "kunbox_electron_src_shared_types_healtheventkind",
+      "label": "HealthEventKind",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "nodesStore.health-contract.test.ts",
+      "file_type": "code",
+      "norm_label": "healtheventkind",
+      "source_file": "kunbox-electron/src/shared/types.ts",
+      "source_location": "L22"
+    },
+    {
+      "id": "kunbox_electron_src_shared_types_healthstatus",
+      "label": "HealthStatus",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "nodesStore.health-contract.test.ts",
+      "file_type": "code",
+      "norm_label": "healthstatus",
+      "source_file": "kunbox-electron/src/shared/types.ts",
+      "source_location": "L20"
     },
     {
       "id": "kunbox_electron_src_main_utils_windowsadmin_autostartstrategy",
@@ -257,11 +478,24 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "restartnoticeprops",
       "source_file": "kunbox-electron/src/renderer/components/RestartNotice.tsx",
       "source_location": "L6"
+    },
+    {
+      "id": "kunbox_electron_src_renderer_components_settings_settingstab",
+      "label": "SettingsTab",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "Settings.tsx",
+      "file_type": "code",
+      "norm_label": "settingstab",
+      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
+      "source_location": "L11"
     },
     {
       "id": "kunbox_electron_src_renderer_components_ui_toast_toastaction",
@@ -270,7 +504,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "toastaction",
       "source_file": "kunbox-electron/src/renderer/components/ui/Toast.tsx",
@@ -283,7 +517,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "toastcontextvalue",
       "source_file": "kunbox-electron/src/renderer/components/ui/Toast.tsx",
@@ -296,7 +530,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "toastmessage",
       "source_file": "kunbox-electron/src/renderer/components/ui/Toast.tsx",
@@ -309,7 +543,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "toasttype",
       "source_file": "kunbox-electron/src/renderer/components/ui/Toast.tsx",
@@ -322,7 +556,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "connectionstate",
       "source_file": "kunbox-electron/src/renderer/stores/connectionStore.ts",
@@ -335,11 +569,24 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "trafficpoint",
       "source_file": "kunbox-electron/src/renderer/stores/connectionStore.ts",
       "source_location": "L5"
+    },
+    {
+      "id": "kunbox_electron_src_main_ipc_profiles_profilesdata",
+      "label": "ProfilesData",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "shared/types.ts",
+      "file_type": "code",
+      "norm_label": "profilesdata",
+      "source_file": "kunbox-electron/src/main/ipc/profiles.ts",
+      "source_location": "L63"
     },
     {
       "id": "kunbox_electron_src_main_utils_configgenerator_generatorinput",
@@ -381,19 +628,6 @@
       "source_location": "L171"
     },
     {
-      "id": "kunbox_electron_src_shared_types_customrules",
-      "label": "CustomRules",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "shared/types.ts",
-      "file_type": "code",
-      "norm_label": "customrules",
-      "source_file": "kunbox-electron/src/shared/types.ts",
-      "source_location": "L240"
-    },
-    {
       "id": "kunbox_electron_src_shared_types_domainrule",
       "label": "DomainRule",
       "_callable": true,
@@ -418,19 +652,6 @@
       "norm_label": "domainruletype",
       "source_file": "kunbox-electron/src/shared/types.ts",
       "source_location": "L227"
-    },
-    {
-      "id": "kunbox_electron_src_shared_types_logentry",
-      "label": "LogEntry",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "shared/types.ts",
-      "file_type": "code",
-      "norm_label": "logentry",
-      "source_file": "kunbox-electron/src/shared/types.ts",
-      "source_location": "L5"
     },
     {
       "id": "kunbox_electron_src_shared_types_loglevel",
@@ -524,6 +745,19 @@
       "source_location": "L50"
     },
     {
+      "id": "kunbox_electron_src_shared_types_profile",
+      "label": "Profile",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "shared/types.ts",
+      "file_type": "code",
+      "norm_label": "profile",
+      "source_file": "kunbox-electron/src/shared/types.ts",
+      "source_location": "L38"
+    },
+    {
       "id": "kunbox_electron_src_shared_types_proxystate",
       "label": "ProxyState",
       "_callable": true,
@@ -535,19 +769,6 @@
       "norm_label": "proxystate",
       "source_file": "kunbox-electron/src/shared/types.ts",
       "source_location": "L1"
-    },
-    {
-      "id": "kunbox_electron_src_shared_types_ruleset",
-      "label": "RuleSet",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "shared/types.ts",
-      "file_type": "code",
-      "norm_label": "ruleset",
-      "source_file": "kunbox-electron/src/shared/types.ts",
-      "source_location": "L213"
     },
     {
       "id": "kunbox_electron_src_shared_types_singboxoutbound",
@@ -639,6 +860,19 @@
       "norm_label": "logsstate",
       "source_file": "kunbox-electron/src/renderer/stores/logsStore.ts",
       "source_location": "L7"
+    },
+    {
+      "id": "kunbox_electron_src_shared_types_logentry",
+      "label": "LogEntry",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "logsStore.test.ts",
+      "file_type": "code",
+      "norm_label": "logentry",
+      "source_file": "kunbox-electron/src/shared/types.ts",
+      "source_location": "L5"
     },
     {
       "id": "kunbox_electron_src_renderer_components_ui_addprofilemodal_addprofilemodalprops",
@@ -888,19 +1122,6 @@
       "source_location": "L4"
     },
     {
-      "id": "kunbox_electron_src_preload_index_api",
-      "label": "API",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Dashboard.tsx",
-      "file_type": "code",
-      "norm_label": "api",
-      "source_file": "kunbox-electron/src/preload/index.ts",
-      "source_location": "L207"
-    },
-    {
       "id": "kunbox_electron_src_renderer_components_about_downloadprogress",
       "label": "DownloadProgress",
       "_callable": true,
@@ -940,71 +1161,6 @@
       "source_location": "L13"
     },
     {
-      "id": "kunbox_electron_src_renderer_stores_nodesstore_health_contract_test_healthtoasttype",
-      "label": "HealthToastType",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Dashboard.tsx",
-      "file_type": "code",
-      "norm_label": "healthtoasttype",
-      "source_file": "kunbox-electron/src/renderer/stores/nodesStore.health-contract.test.ts",
-      "source_location": "L6"
-    },
-    {
-      "id": "kunbox_electron_src_shared_types_healthevent",
-      "label": "HealthEvent",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Dashboard.tsx",
-      "file_type": "code",
-      "norm_label": "healthevent",
-      "source_file": "kunbox-electron/src/shared/types.ts",
-      "source_location": "L28"
-    },
-    {
-      "id": "kunbox_electron_src_shared_types_healtheventkind",
-      "label": "HealthEventKind",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Dashboard.tsx",
-      "file_type": "code",
-      "norm_label": "healtheventkind",
-      "source_file": "kunbox-electron/src/shared/types.ts",
-      "source_location": "L22"
-    },
-    {
-      "id": "kunbox_electron_src_shared_types_healthstatus",
-      "label": "HealthStatus",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Dashboard.tsx",
-      "file_type": "code",
-      "norm_label": "healthstatus",
-      "source_file": "kunbox-electron/src/shared/types.ts",
-      "source_location": "L20"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_types_startoptions",
-      "label": "StartOptions",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 3,
-      "community_name": "VpnService",
-      "file_type": "code",
-      "norm_label": "startoptions",
-      "source_file": "kunbox-electron/src/main/core/types.ts",
-      "source_location": "L61"
-    },
-    {
       "id": "kunbox_electron_src_main_core_vpnservice_vpnservice",
       "label": "VpnService",
       "_callable": true,
@@ -1016,136 +1172,6 @@
       "norm_label": "vpnservice",
       "source_file": "kunbox-electron/src/main/core/VpnService.ts",
       "source_location": "L22"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_types_connectioninfo",
-      "label": "ConnectionInfo",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "connectioninfo",
-      "source_file": "kunbox-electron/src/main/core/types.ts",
-      "source_location": "L27"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_types_coreconfig",
-      "label": "CoreConfig",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "coreconfig",
-      "source_file": "kunbox-electron/src/main/core/types.ts",
-      "source_location": "L51"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_types_logentry",
-      "label": "LogEntry",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "logentry",
-      "source_file": "kunbox-electron/src/main/core/types.ts",
-      "source_location": "L76"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_types_proxymode",
-      "label": "ProxyMode",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "proxymode",
-      "source_file": "kunbox-electron/src/main/core/types.ts",
-      "source_location": "L5"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_types_serviceevents",
-      "label": "ServiceEvents",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "serviceevents",
-      "source_file": "kunbox-electron/src/main/core/types.ts",
-      "source_location": "L84"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_types_servicestatus",
-      "label": "ServiceStatus",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "servicestatus",
-      "source_file": "kunbox-electron/src/main/core/types.ts",
-      "source_location": "L8"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_types_stopoptions",
-      "label": "StopOptions",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "stopoptions",
-      "source_file": "kunbox-electron/src/main/core/types.ts",
-      "source_location": "L69"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_types_systemproxyconfig",
-      "label": "SystemProxyConfig",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "systemproxyconfig",
-      "source_file": "kunbox-electron/src/main/core/types.ts",
-      "source_location": "L43"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_types_trafficsnapshot",
-      "label": "TrafficSnapshot",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "trafficsnapshot",
-      "source_file": "kunbox-electron/src/main/core/types.ts",
-      "source_location": "L18"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_vpnservice_vpnserviceconfig",
-      "label": "VpnServiceConfig",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "vpnserviceconfig",
-      "source_file": "kunbox-electron/src/main/core/VpnService.ts",
-      "source_location": "L16"
     },
     {
       "id": "kunbox_electron_src_renderer_components_nodes_nodeitem",
@@ -1343,17 +1369,56 @@
       "source_location": "L6"
     },
     {
-      "id": "kunbox_electron_src_renderer_components_settings_settingstab",
-      "label": "SettingsTab",
+      "id": "kunbox_electron_src_main_utils_configgenerator_ruleoutboundresolver",
+      "label": "RuleOutboundResolver",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 38,
-      "community_name": "Settings.tsx",
+      "community": 4,
+      "community_name": "configGenerator.ts",
       "file_type": "code",
-      "norm_label": "settingstab",
-      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
-      "source_location": "L11"
+      "norm_label": "ruleoutboundresolver",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L498"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_rulesetmanager_rulesetitem",
+      "label": "RuleSetItem",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "rulesetitem",
+      "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
+      "source_location": "L37"
+    },
+    {
+      "id": "kunbox_electron_src_shared_types_customrules",
+      "label": "CustomRules",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "customrules",
+      "source_file": "kunbox-electron/src/shared/types.ts",
+      "source_location": "L240"
+    },
+    {
+      "id": "kunbox_electron_src_shared_types_ruleset",
+      "label": "RuleSet",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "ruleset",
+      "source_file": "kunbox-electron/src/shared/types.ts",
+      "source_location": "L213"
     },
     {
       "id": "kunbox_electron_src_renderer_components_errorboundary_errorboundary",
@@ -1486,45 +1551,6 @@
       "source_location": "L24"
     },
     {
-      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy",
-      "label": "SystemProxy",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 87,
-      "community_name": "SystemProxy",
-      "file_type": "code",
-      "norm_label": "systemproxy",
-      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
-      "source_location": "L14"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor",
-      "label": "TrafficMonitor",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 88,
-      "community_name": "TrafficMonitor",
-      "file_type": "code",
-      "norm_label": "trafficmonitor",
-      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
-      "source_location": "L5"
-    },
-    {
-      "id": "kunbox_electron_src_main_utils_rulesetmanager_rulesetitem",
-      "label": "RuleSetItem",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 89,
-      "community_name": "rulesets.ts",
-      "file_type": "code",
-      "norm_label": "rulesetitem",
-      "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
-      "source_location": "L37"
-    },
-    {
       "id": "kunbox_electron_src_renderer_components_rulesets_model_hubruleset",
       "label": "HubRuleSet",
       "_callable": true,
@@ -1616,32 +1642,6 @@
       "source_location": "L7"
     },
     {
-      "id": "kunbox_electron_src_main_ipc_profiles_profilesdata",
-      "label": "ProfilesData",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 93,
-      "community_name": "useProfiles.ts",
-      "file_type": "code",
-      "norm_label": "profilesdata",
-      "source_file": "kunbox-electron/src/main/ipc/profiles.ts",
-      "source_location": "L63"
-    },
-    {
-      "id": "kunbox_electron_src_shared_types_profile",
-      "label": "Profile",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 93,
-      "community_name": "useProfiles.ts",
-      "file_type": "code",
-      "norm_label": "profile",
-      "source_file": "kunbox-electron/src/shared/types.ts",
-      "source_location": "L38"
-    },
-    {
       "id": "kunbox_electron_src_main_core_kernelmanager_buildcompatibilityconfig",
       "label": "buildCompatibilityConfig()",
       "_callable": true,
@@ -1688,6 +1688,18 @@
       "norm_label": "runwithtimeout()",
       "source_file": "kunbox-electron/src/main/core/KernelManager.ts",
       "source_location": "L609"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_singboxmanager_formatcoreerror",
+      "label": "formatCoreError()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "formatcoreerror()",
+      "source_file": "kunbox-electron/src/main/core/SingBoxManager.ts",
+      "source_location": "L23"
     },
     {
       "id": "kunbox_electron_src_main_core_singboxmanager_singboxmanager_constructor",
@@ -1954,292 +1966,352 @@
       "source_location": "L420"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_builddnsconfig",
-      "label": "buildDnsConfig()",
+      "id": "kunbox_electron_src_main_core_singboxmanager_stripansi",
+      "label": "stripAnsi()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "builddnsconfig()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L153"
+      "norm_label": "stripansi()",
+      "source_file": "kunbox-electron/src/main/core/SingBoxManager.ts",
+      "source_location": "L17"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_builddnsserver",
-      "label": "buildDnsServer()",
+      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_clearregistry",
+      "label": ".clearRegistry()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "builddnsserver()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L273"
+      "norm_label": ".clearregistry()",
+      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
+      "source_location": "L100"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_buildexperimentalconfig",
-      "label": "buildExperimentalConfig()",
+      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_constructor",
+      "label": ".constructor()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "buildexperimentalconfig()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "norm_label": ".constructor()",
+      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
+      "source_location": "L25"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_disable",
+      "label": ".disable()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": ".disable()",
+      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
+      "source_location": "L84"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_enable",
+      "label": ".enable()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": ".enable()",
+      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
+      "source_location": "L53"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_getport",
+      "label": ".getPort()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": ".getport()",
+      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
+      "source_location": "L147"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_getstatus",
+      "label": ".getStatus()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": ".getstatus()",
+      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
+      "source_location": "L109"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_isenabled",
+      "label": ".isEnabled()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": ".isenabled()",
+      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
+      "source_location": "L143"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_log",
+      "label": ".log()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": ".log()",
+      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
+      "source_location": "L186"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_notifyproxychange",
+      "label": ".notifyProxyChange()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": ".notifyproxychange()",
+      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
+      "source_location": "L163"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_queryreg",
+      "label": ".queryReg()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": ".queryreg()",
+      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
+      "source_location": "L151"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_recover",
+      "label": ".recover()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": ".recover()",
+      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
+      "source_location": "L32"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_setbypass",
+      "label": ".setBypass()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": ".setbypass()",
+      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
       "source_location": "L139"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_buildinbounds",
-      "label": "buildInbounds()",
+      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_closeallconnections",
+      "label": ".closeAllConnections()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "buildinbounds()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L320"
+      "norm_label": ".closeallconnections()",
+      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
+      "source_location": "L205"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_buildlogconfig",
-      "label": "buildLogConfig()",
+      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_closeconnection",
+      "label": ".closeConnection()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "buildlogconfig()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L130"
+      "norm_label": ".closeconnection()",
+      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
+      "source_location": "L183"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_buildnativexrayoutbound",
-      "label": "buildNativeXrayOutbound()",
+      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_constructor",
+      "label": ".constructor()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "buildnativexrayoutbound()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L821"
+      "norm_label": ".constructor()",
+      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
+      "source_location": "L17"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_buildoutboundswithrules",
-      "label": "buildOutboundsWithRules()",
+      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_getconnections",
+      "label": ".getConnections()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "buildoutboundswithrules()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L500"
+      "norm_label": ".getconnections()",
+      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
+      "source_location": "L158"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_buildrouteconfig",
-      "label": "buildRouteConfig()",
+      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_getsnapshot",
+      "label": ".getSnapshot()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "buildrouteconfig()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L880"
+      "norm_label": ".getsnapshot()",
+      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
+      "source_location": "L66"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_buildrulesets",
-      "label": "buildRuleSets()",
+      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_httpget",
+      "label": ".httpGet()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "buildrulesets()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L999"
+      "norm_label": ".httpget()",
+      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
+      "source_location": "L129"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_buildxraystreamsettings",
-      "label": "buildXrayStreamSettings()",
+      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_isrunning",
+      "label": ".isRunning()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "buildxraystreamsettings()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L713"
+      "norm_label": ".isrunning()",
+      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
+      "source_location": "L62"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_buildxraytlssettings",
-      "label": "buildXrayTlsSettings()",
+      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_log",
+      "label": ".log()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "buildxraytlssettings()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L651"
+      "norm_label": ".log()",
+      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
+      "source_location": "L232"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_generateconfig",
-      "label": "generateConfig()",
+      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_pause",
+      "label": ".pause()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "generateconfig()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "norm_label": ".pause()",
+      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
       "source_location": "L49"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_isnativexraynode",
-      "label": "isNativeXrayNode()",
+      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_poll",
+      "label": ".poll()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "isnativexraynode()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L628"
+      "norm_label": ".poll()",
+      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
+      "source_location": "L76"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_kerneloutbound",
-      "label": "kernelOutbound()",
+      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_resume",
+      "label": ".resume()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "kerneloutbound()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L873"
+      "norm_label": ".resume()",
+      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
+      "source_location": "L56"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_loaddomainrules",
-      "label": "loadDomainRules()",
+      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_setapiurl",
+      "label": ".setApiUrl()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "loaddomainrules()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L30"
+      "norm_label": ".setapiurl()",
+      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
+      "source_location": "L23"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_loadprofilenodesbyid",
-      "label": "loadProfileNodesById()",
+      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_start",
+      "label": ".start()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "loadprofilenodesbyid()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L381"
+      "norm_label": ".start()",
+      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
+      "source_location": "L27"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_rejectxrayspecialfields",
-      "label": "rejectXraySpecialFields()",
+      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_stop",
+      "label": ".stop()",
       "_callable": true,
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "rejectxrayspecialfields()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L636"
+      "norm_label": ".stop()",
+      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
+      "source_location": "L40"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_resolvedetouroutbounds",
-      "label": "resolveDetourOutbounds()",
+      "id": "kunbox_electron_src_renderer_stores_nodesstore_health_contract_test_asserthealtheventapi",
+      "label": "assertHealthEventApi()",
       "_callable": true,
       "_origin": "ast",
       "community": 10,
-      "community_name": "configGenerator.ts",
+      "community_name": "nodesStore.health-contract.test.ts",
       "file_type": "code",
-      "norm_label": "resolvedetouroutbounds()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L400"
+      "norm_label": "asserthealtheventapi()",
+      "source_file": "kunbox-electron/src/renderer/stores/nodesStore.health-contract.test.ts",
+      "source_location": "L10"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_routingmodetoclashmode",
-      "label": "routingModeToClashMode()",
+      "id": "kunbox_electron_src_renderer_stores_nodesstore_health_contract_test_assertnodehealthstore",
+      "label": "assertNodeHealthStore()",
       "_callable": true,
       "_origin": "ast",
       "community": 10,
-      "community_name": "configGenerator.ts",
+      "community_name": "nodesStore.health-contract.test.ts",
       "file_type": "code",
-      "norm_label": "routingmodetoclashmode()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L43"
-    },
-    {
-      "id": "kunbox_electron_src_main_utils_configgenerator_tosinglevalueheaders",
-      "label": "toSingleValueHeaders()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
-      "file_type": "code",
-      "norm_label": "tosinglevalueheaders()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L692"
-    },
-    {
-      "id": "kunbox_electron_src_main_utils_configgenerator_vlessencryption",
-      "label": "vlessEncryption()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
-      "file_type": "code",
-      "norm_label": "vlessencryption()",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L616"
-    },
-    {
-      "id": "kunbox_electron_src_main_utils_rulesetmanager_getrulesetlocalpath",
-      "label": "getRuleSetLocalPath()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
-      "file_type": "code",
-      "norm_label": "getrulesetlocalpath()",
-      "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
-      "source_location": "L47"
-    },
-    {
-      "id": "kunbox_electron_src_main_utils_rulesetmanager_isrulesetlocal",
-      "label": "isRuleSetLocal()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
-      "file_type": "code",
-      "norm_label": "isrulesetlocal()",
-      "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
-      "source_location": "L144"
-    },
-    {
-      "id": "kunbox_electron_src_main_utils_rulesetmanager_loadrulesetsfromfile",
-      "label": "loadRuleSetsFromFile()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
-      "file_type": "code",
-      "norm_label": "loadrulesetsfromfile()",
-      "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
-      "source_location": "L281"
+      "norm_label": "assertnodehealthstore()",
+      "source_file": "kunbox-electron/src/renderer/stores/nodesStore.health-contract.test.ts",
+      "source_location": "L18"
     },
     {
       "id": "kunbox_electron_src_main_ipc_window_initwindowhandlers",
@@ -2391,7 +2463,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "profiles()",
       "source_file": "kunbox-electron/src/renderer/components/Profiles.tsx",
@@ -2403,11 +2475,59 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "restartnotice()",
       "source_file": "kunbox-electron/src/renderer/components/RestartNotice.tsx",
       "source_location": "L11"
+    },
+    {
+      "id": "kunbox_electron_src_renderer_components_settings_dropdown",
+      "label": "Dropdown()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "Settings.tsx",
+      "file_type": "code",
+      "norm_label": "dropdown()",
+      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
+      "source_location": "L511"
+    },
+    {
+      "id": "kunbox_electron_src_renderer_components_settings_numberinput",
+      "label": "NumberInput()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "Settings.tsx",
+      "file_type": "code",
+      "norm_label": "numberinput()",
+      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
+      "source_location": "L464"
+    },
+    {
+      "id": "kunbox_electron_src_renderer_components_settings_settingcard",
+      "label": "SettingCard()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "Settings.tsx",
+      "file_type": "code",
+      "norm_label": "settingcard()",
+      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
+      "source_location": "L435"
+    },
+    {
+      "id": "kunbox_electron_src_renderer_components_settings_settingrow",
+      "label": "SettingRow()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "Settings.tsx",
+      "file_type": "code",
+      "norm_label": "settingrow()",
+      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
+      "source_location": "L443"
     },
     {
       "id": "kunbox_electron_src_renderer_components_settings_settings",
@@ -2415,11 +2535,35 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "settings()",
       "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
       "source_location": "L28"
+    },
+    {
+      "id": "kunbox_electron_src_renderer_components_settings_textinput",
+      "label": "TextInput()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "Settings.tsx",
+      "file_type": "code",
+      "norm_label": "textinput()",
+      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
+      "source_location": "L492"
+    },
+    {
+      "id": "kunbox_electron_src_renderer_components_settings_toggle",
+      "label": "Toggle()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "Settings.tsx",
+      "file_type": "code",
+      "norm_label": "toggle()",
+      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
+      "source_location": "L452"
     },
     {
       "id": "kunbox_electron_src_renderer_components_ui_toast_restartkernelwithfeedback",
@@ -2427,23 +2571,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "restartkernelwithfeedback()",
       "source_file": "kunbox-electron/src/renderer/components/ui/Toast.tsx",
       "source_location": "L135"
-    },
-    {
-      "id": "kunbox_electron_src_renderer_components_ui_toast_toastprovider",
-      "label": "ToastProvider()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "Toast.tsx",
-      "file_type": "code",
-      "norm_label": "toastprovider()",
-      "source_file": "kunbox-electron/src/renderer/components/ui/Toast.tsx",
-      "source_location": "L42"
     },
     {
       "id": "kunbox_electron_src_renderer_components_ui_toast_toastproviderinner",
@@ -2451,7 +2583,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "toastproviderinner()",
       "source_file": "kunbox-electron/src/renderer/components/ui/Toast.tsx",
@@ -2463,23 +2595,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "usetoast()",
       "source_file": "kunbox-electron/src/renderer/components/ui/Toast.tsx",
       "source_location": "L34"
-    },
-    {
-      "id": "kunbox_electron_src_renderer_lib_usemanagedtimeouts_usemanagedtimeouts",
-      "label": "useManagedTimeouts()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "Toast.tsx",
-      "file_type": "code",
-      "norm_label": "usemanagedtimeouts()",
-      "source_file": "kunbox-electron/src/renderer/lib/useManagedTimeouts.ts",
-      "source_location": "L3"
     },
     {
       "id": "kunbox_electron_src_preload_index_onevent",
@@ -2650,18 +2770,6 @@
       "source_location": "L308"
     },
     {
-      "id": "kunbox_electron_src_renderer_lib_rulenodes_getmissingrulenodewarning",
-      "label": "getMissingRuleNodeWarning()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "DomainRules.tsx",
-      "file_type": "code",
-      "norm_label": "getmissingrulenodewarning()",
-      "source_file": "kunbox-electron/src/renderer/lib/ruleNodes.ts",
-      "source_location": "L24"
-    },
-    {
       "id": "kunbox_electron_src_renderer_lib_rulenodes_getrulenodevalue",
       "label": "getRuleNodeValue()",
       "_callable": true,
@@ -2803,7 +2911,7 @@
       "file_type": "code",
       "norm_label": "buildmanualnodelink()",
       "source_file": "kunbox-electron/src/renderer/components/ui/manual-node.ts",
-      "source_location": "L195"
+      "source_location": "L190"
     },
     {
       "id": "kunbox_electron_src_renderer_components_ui_manual_node_createmanualnodedraft",
@@ -3526,6 +3634,18 @@
       "source_location": "L10"
     },
     {
+      "id": "kunbox_electron_src_renderer_lib_rulenodes_getmissingrulenodewarning",
+      "label": "getMissingRuleNodeWarning()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 23,
+      "community_name": "App.tsx",
+      "file_type": "code",
+      "norm_label": "getmissingrulenodewarning()",
+      "source_file": "kunbox-electron/src/renderer/lib/ruleNodes.ts",
+      "source_location": "L24"
+    },
+    {
       "id": "scripts_build_release_cleanintermediates",
       "label": "cleanIntermediates()",
       "_callable": true,
@@ -3670,6 +3790,42 @@
       "source_location": "L694"
     },
     {
+      "id": "kunbox_electron_src_renderer_components_ui_toast_toastprovider",
+      "label": "ToastProvider()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "Dashboard.tsx",
+      "file_type": "code",
+      "norm_label": "toastprovider()",
+      "source_file": "kunbox-electron/src/renderer/components/ui/Toast.tsx",
+      "source_location": "L42"
+    },
+    {
+      "id": "kunbox_electron_src_renderer_lib_usemanagedtimeouts_usemanagedtimeouts",
+      "label": "useManagedTimeouts()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "Dashboard.tsx",
+      "file_type": "code",
+      "norm_label": "usemanagedtimeouts()",
+      "source_file": "kunbox-electron/src/renderer/lib/useManagedTimeouts.ts",
+      "source_location": "L3"
+    },
+    {
+      "id": "kunbox_electron_src_renderer_lib_useprofiles_resolveactiveprofile",
+      "label": "resolveActiveProfile()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "Dashboard.tsx",
+      "file_type": "code",
+      "norm_label": "resolveactiveprofile()",
+      "source_file": "kunbox-electron/src/renderer/lib/useProfiles.ts",
+      "source_location": "L4"
+    },
+    {
       "id": "kunbox_electron_src_renderer_lib_utils_formatbytes",
       "label": "formatBytes()",
       "_callable": true,
@@ -3692,30 +3848,6 @@
       "norm_label": "formatduration()",
       "source_file": "kunbox-electron/src/renderer/lib/utils.ts",
       "source_location": "L16"
-    },
-    {
-      "id": "kunbox_electron_src_renderer_stores_nodesstore_health_contract_test_asserthealtheventapi",
-      "label": "assertHealthEventApi()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Dashboard.tsx",
-      "file_type": "code",
-      "norm_label": "asserthealtheventapi()",
-      "source_file": "kunbox-electron/src/renderer/stores/nodesStore.health-contract.test.ts",
-      "source_location": "L10"
-    },
-    {
-      "id": "kunbox_electron_src_renderer_stores_nodesstore_health_contract_test_assertnodehealthstore",
-      "label": "assertNodeHealthStore()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Dashboard.tsx",
-      "file_type": "code",
-      "norm_label": "assertnodehealthstore()",
-      "source_file": "kunbox-electron/src/renderer/stores/nodesStore.health-contract.test.ts",
-      "source_location": "L18"
     },
     {
       "id": "kunbox_electron_src_main_utils_proxyports_canlisten",
@@ -3800,6 +3932,18 @@
       "norm_label": ".cleanup()",
       "source_file": "kunbox-electron/src/main/core/VpnService.ts",
       "source_location": "L213"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_vpnservice_vpnservice_closeallconnections",
+      "label": ".closeAllConnections()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "VpnService",
+      "file_type": "code",
+      "norm_label": ".closeallconnections()",
+      "source_file": "kunbox-electron/src/main/core/VpnService.ts",
+      "source_location": "L180"
     },
     {
       "id": "kunbox_electron_src_main_core_vpnservice_vpnservice_closeconnection",
@@ -3946,6 +4090,30 @@
       "source_location": "L117"
     },
     {
+      "id": "kunbox_electron_src_main_core_vpnservice_vpnservice_gettrafficsnapshot",
+      "label": ".getTrafficSnapshot()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "VpnService",
+      "file_type": "code",
+      "norm_label": ".gettrafficsnapshot()",
+      "source_file": "kunbox-electron/src/main/core/VpnService.ts",
+      "source_location": "L168"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_vpnservice_vpnservice_isrunning",
+      "label": ".isRunning()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "VpnService",
+      "file_type": "code",
+      "norm_label": ".isrunning()",
+      "source_file": "kunbox-electron/src/main/core/VpnService.ts",
+      "source_location": "L125"
+    },
+    {
       "id": "kunbox_electron_src_main_core_vpnservice_vpnservice_issystemproxyenabled",
       "label": ".isSystemProxyEnabled()",
       "_callable": true,
@@ -4006,6 +4174,18 @@
       "source_location": "L209"
     },
     {
+      "id": "kunbox_electron_src_main_core_vpnservice_vpnservice_selectproxy",
+      "label": ".selectProxy()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "VpnService",
+      "file_type": "code",
+      "norm_label": ".selectproxy()",
+      "source_file": "kunbox-electron/src/main/core/VpnService.ts",
+      "source_location": "L141"
+    },
+    {
       "id": "kunbox_electron_src_main_core_vpnservice_vpnservice_setautosystemproxy",
       "label": ".setAutoSystemProxy()",
       "_callable": true,
@@ -4016,6 +4196,18 @@
       "norm_label": ".setautosystemproxy()",
       "source_file": "kunbox-electron/src/main/core/VpnService.ts",
       "source_location": "L161"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_vpnservice_vpnservice_setmode",
+      "label": ".setMode()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "VpnService",
+      "file_type": "code",
+      "norm_label": ".setmode()",
+      "source_file": "kunbox-electron/src/main/core/VpnService.ts",
+      "source_location": "L129"
     },
     {
       "id": "kunbox_electron_src_main_core_vpnservice_vpnservice_setupeventhandlers",
@@ -4066,52 +4258,64 @@
       "source_location": "L184"
     },
     {
-      "id": "kunbox_electron_src_main_core_singboxmanager_formatcoreerror",
-      "label": "formatCoreError()",
+      "id": "kunbox_electron_src_main_ipc_singbox_initsingboxhandlers",
+      "label": "initSingBoxHandlers()",
       "_callable": true,
       "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
+      "community": 3,
+      "community_name": "VpnService",
       "file_type": "code",
-      "norm_label": "formatcoreerror()",
-      "source_file": "kunbox-electron/src/main/core/SingBoxManager.ts",
-      "source_location": "L23"
+      "norm_label": "initsingboxhandlers()",
+      "source_file": "kunbox-electron/src/main/ipc/singbox.ts",
+      "source_location": "L241"
     },
     {
-      "id": "kunbox_electron_src_main_core_singboxmanager_stripansi",
-      "label": "stripAnsi()",
+      "id": "kunbox_electron_src_main_ipc_singbox_startconfiguredvpn",
+      "label": "startConfiguredVpn()",
       "_callable": true,
       "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
+      "community": 3,
+      "community_name": "VpnService",
       "file_type": "code",
-      "norm_label": "stripansi()",
-      "source_file": "kunbox-electron/src/main/core/SingBoxManager.ts",
-      "source_location": "L17"
+      "norm_label": "startconfiguredvpn()",
+      "source_file": "kunbox-electron/src/main/ipc/singbox.ts",
+      "source_location": "L161"
     },
     {
-      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_getsnapshot",
-      "label": ".getSnapshot()",
+      "id": "kunbox_electron_src_main_utils_rulesetmanager_checkrulesetsready",
+      "label": "checkRuleSetsReady()",
       "_callable": true,
       "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
+      "community": 3,
+      "community_name": "VpnService",
       "file_type": "code",
-      "norm_label": ".getsnapshot()",
-      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
-      "source_location": "L66"
+      "norm_label": "checkrulesetsready()",
+      "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
+      "source_location": "L254"
     },
     {
-      "id": "kunbox_electron_src_main_core_vpnservice_vpnservice_gettrafficsnapshot",
-      "label": ".getTrafficSnapshot()",
+      "id": "kunbox_electron_src_main_ipc_kernel_getkernelmanager",
+      "label": "getKernelManager()",
       "_callable": true,
       "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
+      "community": 31,
+      "community_name": "profiles.ts",
       "file_type": "code",
-      "norm_label": ".gettrafficsnapshot()",
-      "source_file": "kunbox-electron/src/main/core/VpnService.ts",
-      "source_location": "L168"
+      "norm_label": "getkernelmanager()",
+      "source_file": "kunbox-electron/src/main/ipc/kernel.ts",
+      "source_location": "L13"
+    },
+    {
+      "id": "kunbox_electron_src_main_ipc_kernel_initkernelhandlers",
+      "label": "initKernelHandlers()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "profiles.ts",
+      "file_type": "code",
+      "norm_label": "initkernelhandlers()",
+      "source_file": "kunbox-electron/src/main/ipc/kernel.ts",
+      "source_location": "L72"
     },
     {
       "id": "kunbox_electron_src_main_ipc_profiles_ensuretempsingbox",
@@ -4306,6 +4510,30 @@
       "source_location": "L78"
     },
     {
+      "id": "kunbox_electron_src_main_utils_paths_getdatadir",
+      "label": "getDataDir()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "profiles.ts",
+      "file_type": "code",
+      "norm_label": "getdatadir()",
+      "source_file": "kunbox-electron/src/main/utils/paths.ts",
+      "source_location": "L8"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_rulesetmanager_loadrulesetsfromfile",
+      "label": "loadRuleSetsFromFile()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "profiles.ts",
+      "file_type": "code",
+      "norm_label": "loadrulesetsfromfile()",
+      "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
+      "source_location": "L281"
+    },
+    {
       "id": "kunbox_electron_src_renderer_components_dashboard_proxytoggle",
       "label": "ProxyToggle()",
       "_callable": true,
@@ -4414,66 +4642,6 @@
       "source_location": "L39"
     },
     {
-      "id": "kunbox_electron_src_main_core_vpnservice_vpnservice_closeallconnections",
-      "label": ".closeAllConnections()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "singbox.ts",
-      "file_type": "code",
-      "norm_label": ".closeallconnections()",
-      "source_file": "kunbox-electron/src/main/core/VpnService.ts",
-      "source_location": "L180"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_vpnservice_vpnservice_isrunning",
-      "label": ".isRunning()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "singbox.ts",
-      "file_type": "code",
-      "norm_label": ".isrunning()",
-      "source_file": "kunbox-electron/src/main/core/VpnService.ts",
-      "source_location": "L125"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_vpnservice_vpnservice_selectproxy",
-      "label": ".selectProxy()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "singbox.ts",
-      "file_type": "code",
-      "norm_label": ".selectproxy()",
-      "source_file": "kunbox-electron/src/main/core/VpnService.ts",
-      "source_location": "L141"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_vpnservice_vpnservice_setmode",
-      "label": ".setMode()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "singbox.ts",
-      "file_type": "code",
-      "norm_label": ".setmode()",
-      "source_file": "kunbox-electron/src/main/core/VpnService.ts",
-      "source_location": "L129"
-    },
-    {
-      "id": "kunbox_electron_src_main_ipc_kernel_getkernelmanager",
-      "label": "getKernelManager()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "singbox.ts",
-      "file_type": "code",
-      "norm_label": "getkernelmanager()",
-      "source_file": "kunbox-electron/src/main/ipc/kernel.ts",
-      "source_location": "L13"
-    },
-    {
       "id": "kunbox_electron_src_main_ipc_profiles_getactiveprofilestate",
       "label": "getActiveProfileState()",
       "_callable": true,
@@ -4484,18 +4652,6 @@
       "norm_label": "getactiveprofilestate()",
       "source_file": "kunbox-electron/src/main/ipc/profiles.ts",
       "source_location": "L95"
-    },
-    {
-      "id": "kunbox_electron_src_main_ipc_rulesets_loadrulesets",
-      "label": "loadRuleSets()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "singbox.ts",
-      "file_type": "code",
-      "norm_label": "loadrulesets()",
-      "source_file": "kunbox-electron/src/main/ipc/rulesets.ts",
-      "source_location": "L61"
     },
     {
       "id": "kunbox_electron_src_main_ipc_singbox_enqueuenodeop",
@@ -4534,18 +4690,6 @@
       "source_location": "L71"
     },
     {
-      "id": "kunbox_electron_src_main_ipc_singbox_initsingboxhandlers",
-      "label": "initSingBoxHandlers()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "singbox.ts",
-      "file_type": "code",
-      "norm_label": "initsingboxhandlers()",
-      "source_file": "kunbox-electron/src/main/ipc/singbox.ts",
-      "source_location": "L241"
-    },
-    {
       "id": "kunbox_electron_src_main_ipc_singbox_mapstate",
       "label": "mapState()",
       "_callable": true,
@@ -4582,18 +4726,6 @@
       "source_location": "L98"
     },
     {
-      "id": "kunbox_electron_src_main_ipc_singbox_startconfiguredvpn",
-      "label": "startConfiguredVpn()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "singbox.ts",
-      "file_type": "code",
-      "norm_label": "startconfiguredvpn()",
-      "source_file": "kunbox-electron/src/main/ipc/singbox.ts",
-      "source_location": "L161"
-    },
-    {
       "id": "kunbox_electron_src_main_ipc_singbox_syncactivenodetocore",
       "label": "syncActiveNodeToCore()",
       "_callable": true,
@@ -4604,18 +4736,6 @@
       "norm_label": "syncactivenodetocore()",
       "source_file": "kunbox-electron/src/main/ipc/singbox.ts",
       "source_location": "L36"
-    },
-    {
-      "id": "kunbox_electron_src_main_utils_rulesetmanager_checkrulesetsready",
-      "label": "checkRuleSetsReady()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 33,
-      "community_name": "singbox.ts",
-      "file_type": "code",
-      "norm_label": "checkrulesetsready()",
-      "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
-      "source_location": "L254"
     },
     {
       "id": "kunbox_electron_src_renderer_components_ui_confirmmodal_confirmmodal",
@@ -4654,84 +4774,12 @@
       "source_location": "L110"
     },
     {
-      "id": "kunbox_electron_src_renderer_components_settings_dropdown",
-      "label": "Dropdown()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "Settings.tsx",
-      "file_type": "code",
-      "norm_label": "dropdown()",
-      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
-      "source_location": "L511"
-    },
-    {
-      "id": "kunbox_electron_src_renderer_components_settings_numberinput",
-      "label": "NumberInput()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "Settings.tsx",
-      "file_type": "code",
-      "norm_label": "numberinput()",
-      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
-      "source_location": "L464"
-    },
-    {
-      "id": "kunbox_electron_src_renderer_components_settings_settingcard",
-      "label": "SettingCard()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "Settings.tsx",
-      "file_type": "code",
-      "norm_label": "settingcard()",
-      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
-      "source_location": "L435"
-    },
-    {
-      "id": "kunbox_electron_src_renderer_components_settings_settingrow",
-      "label": "SettingRow()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "Settings.tsx",
-      "file_type": "code",
-      "norm_label": "settingrow()",
-      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
-      "source_location": "L443"
-    },
-    {
-      "id": "kunbox_electron_src_renderer_components_settings_textinput",
-      "label": "TextInput()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "Settings.tsx",
-      "file_type": "code",
-      "norm_label": "textinput()",
-      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
-      "source_location": "L492"
-    },
-    {
-      "id": "kunbox_electron_src_renderer_components_settings_toggle",
-      "label": "Toggle()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "Settings.tsx",
-      "file_type": "code",
-      "norm_label": "toggle()",
-      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
-      "source_location": "L452"
-    },
-    {
       "id": "kunbox_electron_src_main_ipc_rules_applydomainrulesupdate",
       "label": "applyDomainRulesUpdate()",
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "applydomainrulesupdate()",
       "source_file": "kunbox-electron/src/main/ipc/rules.ts",
@@ -4743,7 +4791,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "initruleshandlers()",
       "source_file": "kunbox-electron/src/main/ipc/rules.ts",
@@ -4755,7 +4803,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "loadcustomrules()",
       "source_file": "kunbox-electron/src/main/ipc/rules.ts",
@@ -4767,11 +4815,263 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "savecustomrules()",
       "source_file": "kunbox-electron/src/main/ipc/rules.ts",
       "source_location": "L29"
+    },
+    {
+      "id": "kunbox_electron_src_main_ipc_rulesets_initrulesetshandlers",
+      "label": "initRuleSetsHandlers()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "initrulesetshandlers()",
+      "source_file": "kunbox-electron/src/main/ipc/rulesets.ts",
+      "source_location": "L79"
+    },
+    {
+      "id": "kunbox_electron_src_main_ipc_rulesets_loadrulesets",
+      "label": "loadRuleSets()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "loadrulesets()",
+      "source_file": "kunbox-electron/src/main/ipc/rulesets.ts",
+      "source_location": "L61"
+    },
+    {
+      "id": "kunbox_electron_src_main_ipc_rulesets_saverulesets",
+      "label": "saveRuleSets()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "saverulesets()",
+      "source_file": "kunbox-electron/src/main/ipc/rulesets.ts",
+      "source_location": "L74"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_builddnsconfig",
+      "label": "buildDnsConfig()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "builddnsconfig()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L153"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_builddnsserver",
+      "label": "buildDnsServer()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "builddnsserver()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L273"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_buildexperimentalconfig",
+      "label": "buildExperimentalConfig()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "buildexperimentalconfig()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L139"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_buildinbounds",
+      "label": "buildInbounds()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "buildinbounds()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L320"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_buildlogconfig",
+      "label": "buildLogConfig()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "buildlogconfig()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L130"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_buildnativexrayoutbound",
+      "label": "buildNativeXrayOutbound()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "buildnativexrayoutbound()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L821"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_buildoutboundswithrules",
+      "label": "buildOutboundsWithRules()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "buildoutboundswithrules()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L500"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_buildrouteconfig",
+      "label": "buildRouteConfig()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "buildrouteconfig()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L880"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_buildrulesets",
+      "label": "buildRuleSets()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "buildrulesets()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L999"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_buildxraystreamsettings",
+      "label": "buildXrayStreamSettings()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "buildxraystreamsettings()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L713"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_buildxraytlssettings",
+      "label": "buildXrayTlsSettings()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "buildxraytlssettings()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L651"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_generateconfig",
+      "label": "generateConfig()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "generateconfig()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L49"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_isnativexraynode",
+      "label": "isNativeXrayNode()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "isnativexraynode()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L628"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_kerneloutbound",
+      "label": "kernelOutbound()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "kerneloutbound()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L873"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_loaddomainrules",
+      "label": "loadDomainRules()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "loaddomainrules()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L30"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_loadprofilenodesbyid",
+      "label": "loadProfileNodesById()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "loadprofilenodesbyid()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L381"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_rejectxrayspecialfields",
+      "label": "rejectXraySpecialFields()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "rejectxrayspecialfields()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L636"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_resolvedetouroutbounds",
+      "label": "resolveDetourOutbounds()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "resolvedetouroutbounds()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L400"
     },
     {
       "id": "kunbox_electron_src_main_utils_configgenerator_test_checkwithrealkernel",
@@ -4779,11 +5079,35 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "checkwithrealkernel()",
       "source_file": "kunbox-electron/src/main/utils/configGenerator.test.ts",
       "source_location": "L28"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_tosinglevalueheaders",
+      "label": "toSingleValueHeaders()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "tosinglevalueheaders()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L692"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_vlessencryption",
+      "label": "vlessEncryption()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "vlessencryption()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L616"
     },
     {
       "id": "kunbox_electron_src_main_utils_rulesetmanager_builddomainruleentries",
@@ -4791,7 +5115,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "builddomainruleentries()",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
@@ -4803,7 +5127,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "domainrulesneedrestart()",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
@@ -4815,7 +5139,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "downloadallrulesets()",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
@@ -4827,7 +5151,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "downloadfile()",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
@@ -4839,7 +5163,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "downloadruleset()",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
@@ -4851,7 +5175,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "ensuredir()",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
@@ -4863,11 +5187,35 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "getdynamicrulesetpath()",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
       "source_location": "L51"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_rulesetmanager_getrulesetlocalpath",
+      "label": "getRuleSetLocalPath()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "getrulesetlocalpath()",
+      "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
+      "source_location": "L47"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_rulesetmanager_isrulesetlocal",
+      "label": "isRuleSetLocal()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "isrulesetlocal()",
+      "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
+      "source_location": "L144"
     },
     {
       "id": "kunbox_electron_src_main_utils_rulesetmanager_normalizeurl",
@@ -4875,11 +5223,23 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "normalizeurl()",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
       "source_location": "L148"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_rulesetmanager_rulesetsneedrestart",
+      "label": "ruleSetsNeedRestart()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "rulesetsneedrestart()",
+      "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
+      "source_location": "L122"
     },
     {
       "id": "kunbox_electron_src_main_utils_rulesetmanager_serializedynamicdomainrules",
@@ -4887,7 +5247,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "serializedynamicdomainrules()",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
@@ -4899,7 +5259,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "syncbypasslanruleset()",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
@@ -4911,7 +5271,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "synccustomdomainrulesets()",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
@@ -4923,7 +5283,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "writesourceruleset()",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
@@ -5482,18 +5842,6 @@
       "source_location": "L25"
     },
     {
-      "id": "kunbox_electron_src_main_ipc_kernel_initkernelhandlers",
-      "label": "initKernelHandlers()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "main/index.ts",
-      "file_type": "code",
-      "norm_label": "initkernelhandlers()",
-      "source_file": "kunbox-electron/src/main/ipc/kernel.ts",
-      "source_location": "L72"
-    },
-    {
       "id": "kunbox_electron_src_main_ipc_settings_applyautostartsetting",
       "label": "applyAutoStartSetting()",
       "_callable": true,
@@ -5602,16 +5950,16 @@
       "source_location": "L197"
     },
     {
-      "id": "kunbox_electron_src_main_utils_paths_getdatadir",
-      "label": "getDataDir()",
+      "id": "kunbox_electron_src_main_utils_configgenerator_routingmodetoclashmode",
+      "label": "routingModeToClashMode()",
       "_callable": true,
       "_origin": "ast",
       "community": 8,
       "community_name": "main/index.ts",
       "file_type": "code",
-      "norm_label": "getdatadir()",
-      "source_file": "kunbox-electron/src/main/utils/paths.ts",
-      "source_location": "L8"
+      "norm_label": "routingmodetoclashmode()",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L43"
     },
     {
       "id": "kunbox_electron_src_main_core_kernelmanager_test_makefakerelease",
@@ -5650,342 +5998,6 @@
       "source_location": "L54"
     },
     {
-      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_clearregistry",
-      "label": ".clearRegistry()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 87,
-      "community_name": "SystemProxy",
-      "file_type": "code",
-      "norm_label": ".clearregistry()",
-      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
-      "source_location": "L100"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 87,
-      "community_name": "SystemProxy",
-      "file_type": "code",
-      "norm_label": ".constructor()",
-      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
-      "source_location": "L25"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_disable",
-      "label": ".disable()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 87,
-      "community_name": "SystemProxy",
-      "file_type": "code",
-      "norm_label": ".disable()",
-      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
-      "source_location": "L84"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_enable",
-      "label": ".enable()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 87,
-      "community_name": "SystemProxy",
-      "file_type": "code",
-      "norm_label": ".enable()",
-      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
-      "source_location": "L53"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_getport",
-      "label": ".getPort()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 87,
-      "community_name": "SystemProxy",
-      "file_type": "code",
-      "norm_label": ".getport()",
-      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
-      "source_location": "L147"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_getstatus",
-      "label": ".getStatus()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 87,
-      "community_name": "SystemProxy",
-      "file_type": "code",
-      "norm_label": ".getstatus()",
-      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
-      "source_location": "L109"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_isenabled",
-      "label": ".isEnabled()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 87,
-      "community_name": "SystemProxy",
-      "file_type": "code",
-      "norm_label": ".isenabled()",
-      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
-      "source_location": "L143"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_log",
-      "label": ".log()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 87,
-      "community_name": "SystemProxy",
-      "file_type": "code",
-      "norm_label": ".log()",
-      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
-      "source_location": "L186"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_notifyproxychange",
-      "label": ".notifyProxyChange()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 87,
-      "community_name": "SystemProxy",
-      "file_type": "code",
-      "norm_label": ".notifyproxychange()",
-      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
-      "source_location": "L163"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_queryreg",
-      "label": ".queryReg()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 87,
-      "community_name": "SystemProxy",
-      "file_type": "code",
-      "norm_label": ".queryreg()",
-      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
-      "source_location": "L151"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_recover",
-      "label": ".recover()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 87,
-      "community_name": "SystemProxy",
-      "file_type": "code",
-      "norm_label": ".recover()",
-      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
-      "source_location": "L32"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_systemproxy_systemproxy_setbypass",
-      "label": ".setBypass()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 87,
-      "community_name": "SystemProxy",
-      "file_type": "code",
-      "norm_label": ".setbypass()",
-      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
-      "source_location": "L139"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_closeallconnections",
-      "label": ".closeAllConnections()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 88,
-      "community_name": "TrafficMonitor",
-      "file_type": "code",
-      "norm_label": ".closeallconnections()",
-      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
-      "source_location": "L205"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_closeconnection",
-      "label": ".closeConnection()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 88,
-      "community_name": "TrafficMonitor",
-      "file_type": "code",
-      "norm_label": ".closeconnection()",
-      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
-      "source_location": "L183"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_constructor",
-      "label": ".constructor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 88,
-      "community_name": "TrafficMonitor",
-      "file_type": "code",
-      "norm_label": ".constructor()",
-      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
-      "source_location": "L17"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_getconnections",
-      "label": ".getConnections()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 88,
-      "community_name": "TrafficMonitor",
-      "file_type": "code",
-      "norm_label": ".getconnections()",
-      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
-      "source_location": "L158"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_httpget",
-      "label": ".httpGet()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 88,
-      "community_name": "TrafficMonitor",
-      "file_type": "code",
-      "norm_label": ".httpget()",
-      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
-      "source_location": "L129"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_isrunning",
-      "label": ".isRunning()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 88,
-      "community_name": "TrafficMonitor",
-      "file_type": "code",
-      "norm_label": ".isrunning()",
-      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
-      "source_location": "L62"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_log",
-      "label": ".log()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 88,
-      "community_name": "TrafficMonitor",
-      "file_type": "code",
-      "norm_label": ".log()",
-      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
-      "source_location": "L232"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_pause",
-      "label": ".pause()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 88,
-      "community_name": "TrafficMonitor",
-      "file_type": "code",
-      "norm_label": ".pause()",
-      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
-      "source_location": "L49"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_poll",
-      "label": ".poll()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 88,
-      "community_name": "TrafficMonitor",
-      "file_type": "code",
-      "norm_label": ".poll()",
-      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
-      "source_location": "L76"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_resume",
-      "label": ".resume()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 88,
-      "community_name": "TrafficMonitor",
-      "file_type": "code",
-      "norm_label": ".resume()",
-      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
-      "source_location": "L56"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_setapiurl",
-      "label": ".setApiUrl()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 88,
-      "community_name": "TrafficMonitor",
-      "file_type": "code",
-      "norm_label": ".setapiurl()",
-      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
-      "source_location": "L23"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_start",
-      "label": ".start()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 88,
-      "community_name": "TrafficMonitor",
-      "file_type": "code",
-      "norm_label": ".start()",
-      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
-      "source_location": "L27"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_trafficmonitor_trafficmonitor_stop",
-      "label": ".stop()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 88,
-      "community_name": "TrafficMonitor",
-      "file_type": "code",
-      "norm_label": ".stop()",
-      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
-      "source_location": "L40"
-    },
-    {
-      "id": "kunbox_electron_src_main_ipc_rulesets_initrulesetshandlers",
-      "label": "initRuleSetsHandlers()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 89,
-      "community_name": "rulesets.ts",
-      "file_type": "code",
-      "norm_label": "initrulesetshandlers()",
-      "source_file": "kunbox-electron/src/main/ipc/rulesets.ts",
-      "source_location": "L79"
-    },
-    {
-      "id": "kunbox_electron_src_main_ipc_rulesets_saverulesets",
-      "label": "saveRuleSets()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 89,
-      "community_name": "rulesets.ts",
-      "file_type": "code",
-      "norm_label": "saverulesets()",
-      "source_file": "kunbox-electron/src/main/ipc/rulesets.ts",
-      "source_location": "L74"
-    },
-    {
-      "id": "kunbox_electron_src_main_utils_rulesetmanager_rulesetsneedrestart",
-      "label": "ruleSetsNeedRestart()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 89,
-      "community_name": "rulesets.ts",
-      "file_type": "code",
-      "norm_label": "rulesetsneedrestart()",
-      "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
-      "source_location": "L122"
-    },
-    {
       "id": "kunbox_electron_src_renderer_components_routingmodenotice_routingmodenotice",
       "label": "RoutingModeNotice()",
       "_callable": true,
@@ -6019,7 +6031,7 @@
       "file_type": "code",
       "norm_label": "ishubformatavailable()",
       "source_file": "kunbox-electron/src/renderer/components/rulesets-model.ts",
-      "source_location": "L41"
+      "source_location": "L40"
     },
     {
       "id": "kunbox_electron_src_renderer_components_rulesets_model_officialrawurl",
@@ -6055,7 +6067,7 @@
       "file_type": "code",
       "norm_label": "sanitizebuiltinhubrule()",
       "source_file": "kunbox-electron/src/renderer/components/rulesets-model.ts",
-      "source_location": "L45"
+      "source_location": "L44"
     },
     {
       "id": "kunbox_electron_src_renderer_components_kernel_version_isnewerrelease",
@@ -6310,18 +6322,6 @@
       "source_location": "L427"
     },
     {
-      "id": "kunbox_electron_src_renderer_lib_useprofiles_resolveactiveprofile",
-      "label": "resolveActiveProfile()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 93,
-      "community_name": "useProfiles.ts",
-      "file_type": "code",
-      "norm_label": "resolveactiveprofile()",
-      "source_file": "kunbox-electron/src/renderer/lib/useProfiles.ts",
-      "source_location": "L4"
-    },
-    {
       "id": "kunbox_electron_src_main_core_kernelmanager_isofficialhttpsurl",
       "label": "isOfficialHttpsUrl()",
       "_callable": true,
@@ -6470,37 +6470,136 @@
       "source_location": "L47"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator",
-      "label": "configGenerator.ts",
+      "id": "http",
+      "label": "http",
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "confidence": "EXTRACTED",
       "file_type": "code",
-      "norm_label": "configgenerator.ts",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "norm_label": "http",
+      "source_file": "http"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_index",
+      "label": "core/index.ts",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "core/index.ts",
+      "source_file": "kunbox-electron/src/main/core/index.ts",
       "source_location": "L1"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_data_dir",
-      "label": "DATA_DIR",
+      "id": "kunbox_electron_src_main_core_singboxmanager",
+      "label": "SingBoxManager.ts",
       "_origin": "ast",
-      "community": 10,
-      "community_name": "configGenerator.ts",
+      "community": 1,
+      "community_name": "SingBoxManager",
       "file_type": "code",
-      "norm_label": "data_dir",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L20"
+      "norm_label": "singboxmanager.ts",
+      "source_file": "kunbox-electron/src/main/core/SingBoxManager.ts",
+      "source_location": "L1"
     },
     {
-      "id": "kunbox_electron_src_main_utils_configgenerator_xray_outer_dial_keys",
-      "label": "XRAY_OUTER_DIAL_KEYS",
+      "id": "kunbox_electron_src_main_core_systemproxy",
+      "label": "SystemProxy.ts",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "systemproxy.ts",
+      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_systemproxy_execasync",
+      "label": "execAsync",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "execasync",
+      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
+      "source_location": "L10"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_trafficmonitor",
+      "label": "TrafficMonitor.ts",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "trafficmonitor.ts",
+      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_types",
+      "label": "core/types.ts",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "core/types.ts",
+      "source_file": "kunbox-electron/src/main/core/types.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_types_default_bypass_list",
+      "label": "DEFAULT_BYPASS_LIST",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "default_bypass_list",
+      "source_file": "kunbox-electron/src/main/core/types.ts",
+      "source_location": "L104"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_types_default_core_config",
+      "label": "DEFAULT_CORE_CONFIG",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "default_core_config",
+      "source_file": "kunbox-electron/src/main/core/types.ts",
+      "source_location": "L95"
+    },
+    {
+      "id": "kunbox_electron_src_main_core_vpnservice",
+      "label": "VpnService.ts",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "SingBoxManager",
+      "file_type": "code",
+      "norm_label": "vpnservice.ts",
+      "source_file": "kunbox-electron/src/main/core/VpnService.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "kunbox_electron_src_renderer_components_dashboard_health_event_toast_types",
+      "label": "HEALTH_EVENT_TOAST_TYPES",
       "_origin": "ast",
       "community": 10,
-      "community_name": "configGenerator.ts",
+      "community_name": "nodesStore.health-contract.test.ts",
       "file_type": "code",
-      "norm_label": "xray_outer_dial_keys",
-      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
-      "source_location": "L590"
+      "norm_label": "health_event_toast_types",
+      "source_file": "kunbox-electron/src/renderer/components/Dashboard.tsx",
+      "source_location": "L15"
+    },
+    {
+      "id": "kunbox_electron_src_renderer_stores_nodesstore_health_contract_test",
+      "label": "nodesStore.health-contract.test.ts",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "nodesStore.health-contract.test.ts",
+      "file_type": "code",
+      "norm_label": "nodesstore.health-contract.test.ts",
+      "source_file": "kunbox-electron/src/renderer/stores/nodesStore.health-contract.test.ts",
+      "source_location": "L1"
     },
     {
       "id": "kunbox_electron_src_main_ipc_window",
@@ -6573,7 +6672,7 @@
       "label": "Profiles.tsx",
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "profiles.tsx",
       "source_file": "kunbox-electron/src/renderer/components/Profiles.tsx",
@@ -6584,18 +6683,40 @@
       "label": "RestartNotice.tsx",
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "restartnotice.tsx",
       "source_file": "kunbox-electron/src/renderer/components/RestartNotice.tsx",
       "source_location": "L1"
     },
     {
+      "id": "kunbox_electron_src_renderer_components_settings",
+      "label": "Settings.tsx",
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "Settings.tsx",
+      "file_type": "code",
+      "norm_label": "settings.tsx",
+      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
+      "source_location": "L1"
+    },
+    {
+      "id": "kunbox_electron_src_renderer_components_settings_tab_items",
+      "label": "TAB_ITEMS",
+      "_origin": "ast",
+      "community": 12,
+      "community_name": "Settings.tsx",
+      "file_type": "code",
+      "norm_label": "tab_items",
+      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
+      "source_location": "L13"
+    },
+    {
       "id": "kunbox_electron_src_renderer_components_ui_toast",
       "label": "Toast.tsx",
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "toast.tsx",
       "source_file": "kunbox-electron/src/renderer/components/ui/Toast.tsx",
@@ -6606,29 +6727,18 @@
       "label": "ToastContext",
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "toastcontext",
       "source_file": "kunbox-electron/src/renderer/components/ui/Toast.tsx",
       "source_location": "L32"
     },
     {
-      "id": "kunbox_electron_src_renderer_lib_usemanagedtimeouts",
-      "label": "useManagedTimeouts.ts",
-      "_origin": "ast",
-      "community": 12,
-      "community_name": "Toast.tsx",
-      "file_type": "code",
-      "norm_label": "usemanagedtimeouts.ts",
-      "source_file": "kunbox-electron/src/renderer/lib/useManagedTimeouts.ts",
-      "source_location": "L1"
-    },
-    {
       "id": "kunbox_electron_src_renderer_stores_connectionstore",
       "label": "connectionStore.ts",
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "connectionstore.ts",
       "source_file": "kunbox-electron/src/renderer/stores/connectionStore.ts",
@@ -6639,7 +6749,7 @@
       "label": "connectionStore.test.ts",
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "connectionstore.test.ts",
       "source_file": "kunbox-electron/src/renderer/stores/connectionStore.test.ts",
@@ -6650,7 +6760,7 @@
       "label": "useConnectionStore",
       "_origin": "ast",
       "community": 12,
-      "community_name": "Toast.tsx",
+      "community_name": "Settings.tsx",
       "file_type": "code",
       "norm_label": "useconnectionstore",
       "source_file": "kunbox-electron/src/renderer/stores/connectionStore.ts",
@@ -8784,17 +8894,6 @@
       "source_location": "L1"
     },
     {
-      "id": "kunbox_electron_src_renderer_components_dashboard_health_event_toast_types",
-      "label": "HEALTH_EVENT_TOAST_TYPES",
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Dashboard.tsx",
-      "file_type": "code",
-      "norm_label": "health_event_toast_types",
-      "source_file": "kunbox-electron/src/renderer/components/Dashboard.tsx",
-      "source_location": "L15"
-    },
-    {
       "id": "kunbox_electron_src_renderer_components_dashboard_health_status_labels",
       "label": "HEALTH_STATUS_LABELS",
       "_origin": "ast",
@@ -8806,6 +8905,50 @@
       "source_location": "L22"
     },
     {
+      "id": "kunbox_electron_src_renderer_lib_usemanagedtimeouts",
+      "label": "useManagedTimeouts.ts",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "Dashboard.tsx",
+      "file_type": "code",
+      "norm_label": "usemanagedtimeouts.ts",
+      "source_file": "kunbox-electron/src/renderer/lib/useManagedTimeouts.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "kunbox_electron_src_renderer_lib_useprofiles",
+      "label": "useProfiles.ts",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "Dashboard.tsx",
+      "file_type": "code",
+      "norm_label": "useprofiles.ts",
+      "source_file": "kunbox-electron/src/renderer/lib/useProfiles.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "kunbox_electron_src_renderer_lib_useprofiles_test",
+      "label": "useProfiles.test.ts",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "Dashboard.tsx",
+      "file_type": "code",
+      "norm_label": "useprofiles.test.ts",
+      "source_file": "kunbox-electron/src/renderer/lib/useProfiles.test.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "kunbox_electron_src_renderer_lib_useprofiles_test_profiles",
+      "label": "profiles",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "Dashboard.tsx",
+      "file_type": "code",
+      "norm_label": "profiles",
+      "source_file": "kunbox-electron/src/renderer/lib/useProfiles.test.ts",
+      "source_location": "L6"
+    },
+    {
       "id": "kunbox_electron_src_renderer_lib_utils",
       "label": "utils.ts",
       "_origin": "ast",
@@ -8814,17 +8957,6 @@
       "file_type": "code",
       "norm_label": "utils.ts",
       "source_file": "kunbox-electron/src/renderer/lib/utils.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "kunbox_electron_src_renderer_stores_nodesstore_health_contract_test",
-      "label": "nodesStore.health-contract.test.ts",
-      "_origin": "ast",
-      "community": 26,
-      "community_name": "Dashboard.tsx",
-      "file_type": "code",
-      "norm_label": "nodesstore.health-contract.test.ts",
-      "source_file": "kunbox-electron/src/renderer/stores/nodesStore.health-contract.test.ts",
       "source_location": "L1"
     },
     {
@@ -9377,102 +9509,36 @@
       "source_location": "L13"
     },
     {
-      "id": "http",
-      "label": "http",
+      "id": "kunbox_electron_package_devdependencies_radix_ui_react_dropdown_menu",
+      "label": "@radix-ui/react-dropdown-menu",
       "_origin": "ast",
       "community": 30,
-      "community_name": "core/types.ts",
-      "confidence": "EXTRACTED",
+      "community_name": "@radix-ui/react-dropdown-menu",
       "file_type": "code",
-      "norm_label": "http",
-      "source_file": "http"
+      "norm_label": "@radix-ui/react-dropdown-menu",
+      "source_file": "kunbox-electron/package.json",
+      "source_location": "L34"
     },
     {
-      "id": "kunbox_electron_src_main_core_index",
-      "label": "core/index.ts",
+      "id": "radix_ui_react_dropdown_menu",
+      "label": "@radix-ui/react-dropdown-menu",
       "_origin": "ast",
       "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "core/index.ts",
-      "source_file": "kunbox-electron/src/main/core/index.ts",
-      "source_location": "L1"
+      "community_name": "@radix-ui/react-dropdown-menu",
+      "file_type": "concept",
+      "norm_label": "@radix-ui/react-dropdown-menu",
+      "source_file": "kunbox-electron/package.json",
+      "source_location": "L34"
     },
     {
-      "id": "kunbox_electron_src_main_core_singboxmanager",
-      "label": "SingBoxManager.ts",
+      "id": "kunbox_electron_src_main_ipc_kernel",
+      "label": "kernel.ts",
       "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
+      "community": 31,
+      "community_name": "profiles.ts",
       "file_type": "code",
-      "norm_label": "singboxmanager.ts",
-      "source_file": "kunbox-electron/src/main/core/SingBoxManager.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_systemproxy",
-      "label": "SystemProxy.ts",
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "systemproxy.ts",
-      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_trafficmonitor",
-      "label": "TrafficMonitor.ts",
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "trafficmonitor.ts",
-      "source_file": "kunbox-electron/src/main/core/TrafficMonitor.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_types",
-      "label": "core/types.ts",
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "core/types.ts",
-      "source_file": "kunbox-electron/src/main/core/types.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_types_default_bypass_list",
-      "label": "DEFAULT_BYPASS_LIST",
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "default_bypass_list",
-      "source_file": "kunbox-electron/src/main/core/types.ts",
-      "source_location": "L104"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_types_default_core_config",
-      "label": "DEFAULT_CORE_CONFIG",
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "default_core_config",
-      "source_file": "kunbox-electron/src/main/core/types.ts",
-      "source_location": "L95"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_vpnservice",
-      "label": "VpnService.ts",
-      "_origin": "ast",
-      "community": 30,
-      "community_name": "core/types.ts",
-      "file_type": "code",
-      "norm_label": "vpnservice.ts",
-      "source_file": "kunbox-electron/src/main/core/VpnService.ts",
+      "norm_label": "kernel.ts",
+      "source_file": "kunbox-electron/src/main/ipc/kernel.ts",
       "source_location": "L1"
     },
     {
@@ -9540,6 +9606,17 @@
       "norm_label": "temp_latency_config_file",
       "source_file": "kunbox-electron/src/main/ipc/profiles.ts",
       "source_location": "L27"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_paths",
+      "label": "paths.ts",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "profiles.ts",
+      "file_type": "code",
+      "norm_label": "paths.ts",
+      "source_file": "kunbox-electron/src/main/utils/paths.ts",
+      "source_location": "L1"
     },
     {
       "id": "kunbox_electron_src_renderer_components_nodes",
@@ -9685,6 +9762,83 @@
       "source_location": "L23"
     },
     {
+      "id": "kunbox_electron_src_shared_constants",
+      "label": "constants.ts",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "singbox.ts",
+      "file_type": "code",
+      "norm_label": "constants.ts",
+      "source_file": "kunbox-electron/src/shared/constants.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "kunbox_electron_src_shared_constants_app_name",
+      "label": "APP_NAME",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "singbox.ts",
+      "file_type": "code",
+      "norm_label": "app_name",
+      "source_file": "kunbox-electron/src/shared/constants.ts",
+      "source_location": "L3"
+    },
+    {
+      "id": "kunbox_electron_src_shared_constants_app_version",
+      "label": "APP_VERSION",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "singbox.ts",
+      "file_type": "code",
+      "norm_label": "app_version",
+      "source_file": "kunbox-electron/src/shared/constants.ts",
+      "source_location": "L4"
+    },
+    {
+      "id": "kunbox_electron_src_shared_constants_clash_api_port",
+      "label": "CLASH_API_PORT",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "singbox.ts",
+      "file_type": "code",
+      "norm_label": "clash_api_port",
+      "source_file": "kunbox-electron/src/shared/constants.ts",
+      "source_location": "L47"
+    },
+    {
+      "id": "kunbox_electron_src_shared_constants_clash_api_url",
+      "label": "CLASH_API_URL",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "singbox.ts",
+      "file_type": "code",
+      "norm_label": "clash_api_url",
+      "source_file": "kunbox-electron/src/shared/constants.ts",
+      "source_location": "L48"
+    },
+    {
+      "id": "kunbox_electron_src_shared_constants_ipc_channels",
+      "label": "IPC_CHANNELS",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "singbox.ts",
+      "file_type": "code",
+      "norm_label": "ipc_channels",
+      "source_file": "kunbox-electron/src/shared/constants.ts",
+      "source_location": "L6"
+    },
+    {
+      "id": "kunbox_electron_src_shared_constants_singbox_download_url",
+      "label": "SINGBOX_DOWNLOAD_URL",
+      "_origin": "ast",
+      "community": 33,
+      "community_name": "singbox.ts",
+      "file_type": "code",
+      "norm_label": "singbox_download_url",
+      "source_file": "kunbox-electron/src/shared/constants.ts",
+      "source_location": "L50"
+    },
+    {
       "id": "kunbox_electron_src_renderer_components_ui_confirmmodal",
       "label": "ConfirmModal.tsx",
       "_origin": "ast",
@@ -9770,40 +9924,40 @@
       "file_type": "code",
       "norm_label": "class-variance-authority",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L46"
+      "source_location": "L47"
     },
     {
-      "id": "kunbox_electron_package_devdependencies_radix_ui_react_dropdown_menu",
-      "label": "@radix-ui/react-dropdown-menu",
+      "id": "kunbox_electron_package_devdependencies_electron",
+      "label": "electron",
       "_origin": "ast",
       "community": 35,
       "community_name": "devDependencies",
       "file_type": "code",
-      "norm_label": "@radix-ui/react-dropdown-menu",
+      "norm_label": "electron",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L34"
+      "source_location": "L49"
     },
     {
-      "id": "kunbox_electron_package_devdependencies_radix_ui_react_select",
-      "label": "@radix-ui/react-select",
+      "id": "kunbox_electron_package_devdependencies_eslint",
+      "label": "eslint",
       "_origin": "ast",
       "community": 35,
       "community_name": "devDependencies",
       "file_type": "code",
-      "norm_label": "@radix-ui/react-select",
+      "norm_label": "eslint",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L35"
+      "source_location": "L52"
     },
     {
-      "id": "kunbox_electron_package_devdependencies_vitejs_plugin_react",
-      "label": "@vitejs/plugin-react",
+      "id": "kunbox_electron_package_devdependencies_eslint_js",
+      "label": "@eslint/js",
       "_origin": "ast",
       "community": 35,
       "community_name": "devDependencies",
       "file_type": "code",
-      "norm_label": "@vitejs/plugin-react",
+      "norm_label": "@eslint/js",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L45"
+      "source_location": "L32"
     },
     {
       "id": "class_variance_authority",
@@ -9814,62 +9968,62 @@
       "file_type": "concept",
       "norm_label": "class-variance-authority",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L46"
-    },
-    {
-      "id": "radix_ui_react_dropdown_menu",
-      "label": "@radix-ui/react-dropdown-menu",
-      "_origin": "ast",
-      "community": 35,
-      "community_name": "devDependencies",
-      "file_type": "concept",
-      "norm_label": "@radix-ui/react-dropdown-menu",
-      "source_file": "kunbox-electron/package.json",
-      "source_location": "L34"
-    },
-    {
-      "id": "radix_ui_react_select",
-      "label": "@radix-ui/react-select",
-      "_origin": "ast",
-      "community": 35,
-      "community_name": "devDependencies",
-      "file_type": "concept",
-      "norm_label": "@radix-ui/react-select",
-      "source_file": "kunbox-electron/package.json",
-      "source_location": "L35"
-    },
-    {
-      "id": "vitejs_plugin_react",
-      "label": "@vitejs/plugin-react",
-      "_origin": "ast",
-      "community": 35,
-      "community_name": "devDependencies",
-      "file_type": "concept",
-      "norm_label": "@vitejs/plugin-react",
-      "source_file": "kunbox-electron/package.json",
-      "source_location": "L45"
-    },
-    {
-      "id": "kunbox_electron_package_devdependencies_electron",
-      "label": "electron",
-      "_origin": "ast",
-      "community": 36,
-      "community_name": "electron",
-      "file_type": "code",
-      "norm_label": "electron",
-      "source_file": "kunbox-electron/package.json",
-      "source_location": "L48"
+      "source_location": "L47"
     },
     {
       "id": "electron",
       "label": "electron",
       "_origin": "ast",
-      "community": 36,
-      "community_name": "electron",
+      "community": 35,
+      "community_name": "devDependencies",
       "file_type": "concept",
       "norm_label": "electron",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L48"
+      "source_location": "L49"
+    },
+    {
+      "id": "eslint",
+      "label": "eslint",
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "devDependencies",
+      "file_type": "concept",
+      "norm_label": "eslint",
+      "source_file": "kunbox-electron/package.json",
+      "source_location": "L52"
+    },
+    {
+      "id": "eslint_js",
+      "label": "@eslint/js",
+      "_origin": "ast",
+      "community": 35,
+      "community_name": "devDependencies",
+      "file_type": "concept",
+      "norm_label": "@eslint/js",
+      "source_file": "kunbox-electron/package.json",
+      "source_location": "L32"
+    },
+    {
+      "id": "kunbox_electron_package_devdependencies_radix_ui_react_select",
+      "label": "@radix-ui/react-select",
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "@radix-ui/react-select",
+      "file_type": "code",
+      "norm_label": "@radix-ui/react-select",
+      "source_file": "kunbox-electron/package.json",
+      "source_location": "L35"
+    },
+    {
+      "id": "radix_ui_react_select",
+      "label": "@radix-ui/react-select",
+      "_origin": "ast",
+      "community": 36,
+      "community_name": "@radix-ui/react-select",
+      "file_type": "concept",
+      "norm_label": "@radix-ui/react-select",
+      "source_file": "kunbox-electron/package.json",
+      "source_location": "L35"
     },
     {
       "id": "kunbox_electron_package_devdependencies_eslint_plugin_react_hooks",
@@ -9880,7 +10034,7 @@
       "file_type": "code",
       "norm_label": "eslint-plugin-react-hooks",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L52"
+      "source_location": "L53"
     },
     {
       "id": "eslint_plugin_react_hooks",
@@ -9891,25 +10045,14 @@
       "file_type": "concept",
       "norm_label": "eslint-plugin-react-hooks",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L52"
-    },
-    {
-      "id": "kunbox_electron_src_renderer_components_settings",
-      "label": "Settings.tsx",
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "Settings.tsx",
-      "file_type": "code",
-      "norm_label": "settings.tsx",
-      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
-      "source_location": "L1"
+      "source_location": "L53"
     },
     {
       "id": "kunbox_electron_src_renderer_components_settings_fixed_node_health_note",
       "label": "FIXED_NODE_HEALTH_NOTE",
       "_origin": "ast",
       "community": 38,
-      "community_name": "Settings.tsx",
+      "community_name": "Settings.health-contract.test.ts",
       "file_type": "code",
       "norm_label": "fixed_node_health_note",
       "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
@@ -9920,7 +10063,7 @@
       "label": "Settings.health-contract.test.ts",
       "_origin": "ast",
       "community": 38,
-      "community_name": "Settings.tsx",
+      "community_name": "Settings.health-contract.test.ts",
       "file_type": "code",
       "norm_label": "settings.health-contract.test.ts",
       "source_file": "kunbox-electron/src/renderer/components/Settings.health-contract.test.ts",
@@ -9931,7 +10074,7 @@
       "label": "healthSettingsPatch",
       "_origin": "ast",
       "community": 38,
-      "community_name": "Settings.tsx",
+      "community_name": "Settings.health-contract.test.ts",
       "file_type": "code",
       "norm_label": "healthsettingspatch",
       "source_file": "kunbox-electron/src/renderer/components/Settings.health-contract.test.ts",
@@ -9942,22 +10085,11 @@
       "label": "HEALTH_SETTING_KEYS",
       "_origin": "ast",
       "community": 38,
-      "community_name": "Settings.tsx",
+      "community_name": "Settings.health-contract.test.ts",
       "file_type": "code",
       "norm_label": "health_setting_keys",
       "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
       "source_location": "L21"
-    },
-    {
-      "id": "kunbox_electron_src_renderer_components_settings_tab_items",
-      "label": "TAB_ITEMS",
-      "_origin": "ast",
-      "community": 38,
-      "community_name": "Settings.tsx",
-      "file_type": "code",
-      "norm_label": "tab_items",
-      "source_file": "kunbox-electron/src/renderer/components/Settings.tsx",
-      "source_location": "L13"
     },
     {
       "id": "kunbox_electron_package_devdependencies_electron_builder",
@@ -9968,7 +10100,7 @@
       "file_type": "code",
       "norm_label": "electron-builder",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L49"
+      "source_location": "L50"
     },
     {
       "id": "electron_builder",
@@ -9979,14 +10111,14 @@
       "file_type": "concept",
       "norm_label": "electron-builder",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L49"
+      "source_location": "L50"
     },
     {
       "id": "kunbox_electron_src_main_ipc_rules",
       "label": "rules.ts",
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "rules.ts",
       "source_file": "kunbox-electron/src/main/ipc/rules.ts",
@@ -9997,7 +10129,7 @@
       "label": "CUSTOM_RULES_FILE",
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "custom_rules_file",
       "source_file": "kunbox-electron/src/main/ipc/rules.ts",
@@ -10008,18 +10140,84 @@
       "label": "DATA_DIR",
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "data_dir",
       "source_file": "kunbox-electron/src/main/ipc/rules.ts",
       "source_location": "L10"
     },
     {
+      "id": "kunbox_electron_src_main_ipc_rulesets",
+      "label": "rulesets.ts",
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "rulesets.ts",
+      "source_file": "kunbox-electron/src/main/ipc/rulesets.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "kunbox_electron_src_main_ipc_rulesets_data_dir",
+      "label": "DATA_DIR",
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "data_dir",
+      "source_file": "kunbox-electron/src/main/ipc/rulesets.ts",
+      "source_location": "L11"
+    },
+    {
+      "id": "kunbox_electron_src_main_ipc_rulesets_defaultrulesets",
+      "label": "defaultRuleSets",
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "defaultrulesets",
+      "source_file": "kunbox-electron/src/main/ipc/rulesets.ts",
+      "source_location": "L14"
+    },
+    {
+      "id": "kunbox_electron_src_main_ipc_rulesets_rulesets_file",
+      "label": "RULESETS_FILE",
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "rulesets_file",
+      "source_file": "kunbox-electron/src/main/ipc/rulesets.ts",
+      "source_location": "L12"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator",
+      "label": "configGenerator.ts",
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "configgenerator.ts",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L1"
+    },
+    {
+      "id": "kunbox_electron_src_main_utils_configgenerator_data_dir",
+      "label": "DATA_DIR",
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "data_dir",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L20"
+    },
+    {
       "id": "kunbox_electron_src_main_utils_configgenerator_test",
       "label": "configGenerator.test.ts",
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "configgenerator.test.ts",
       "source_file": "kunbox-electron/src/main/utils/configGenerator.test.ts",
@@ -10030,18 +10228,29 @@
       "label": "RAYBOX_EXE",
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "raybox_exe",
       "source_file": "kunbox-electron/src/main/utils/configGenerator.test.ts",
       "source_location": "L26"
     },
     {
+      "id": "kunbox_electron_src_main_utils_configgenerator_xray_outer_dial_keys",
+      "label": "XRAY_OUTER_DIAL_KEYS",
+      "_origin": "ast",
+      "community": 4,
+      "community_name": "configGenerator.ts",
+      "file_type": "code",
+      "norm_label": "xray_outer_dial_keys",
+      "source_file": "kunbox-electron/src/main/utils/configGenerator.ts",
+      "source_location": "L590"
+    },
+    {
       "id": "kunbox_electron_src_main_utils_rulesetmanager",
       "label": "ruleSetManager.ts",
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "rulesetmanager.ts",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
@@ -10052,7 +10261,7 @@
       "label": "DATA_DIR",
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "data_dir",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
@@ -10063,7 +10272,7 @@
       "label": "DYNAMIC_RULE_SET_TAGS",
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "dynamic_rule_set_tags",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
@@ -10074,7 +10283,7 @@
       "label": "PRIVATE_IP_CIDRS",
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "private_ip_cidrs",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
@@ -10085,7 +10294,7 @@
       "label": "RULESETS_DIR",
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "rulesets_dir",
       "source_file": "kunbox-electron/src/main/utils/ruleSetManager.ts",
@@ -10096,7 +10305,7 @@
       "label": "DEFAULT_SETTINGS",
       "_origin": "ast",
       "community": 4,
-      "community_name": "ruleSetManager.ts",
+      "community_name": "configGenerator.ts",
       "file_type": "code",
       "norm_label": "default_settings",
       "source_file": "kunbox-electron/src/shared/types.ts",
@@ -10133,7 +10342,7 @@
       "file_type": "code",
       "norm_label": "electron-vite",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L50"
+      "source_location": "L51"
     },
     {
       "id": "electron_vite",
@@ -10144,29 +10353,29 @@
       "file_type": "concept",
       "norm_label": "electron-vite",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L50"
+      "source_location": "L51"
     },
     {
-      "id": "kunbox_electron_package_devdependencies_eslint_js",
-      "label": "@eslint/js",
+      "id": "kunbox_electron_package_devdependencies_typescript_native",
+      "label": "@typescript/native",
       "_origin": "ast",
       "community": 42,
-      "community_name": "@eslint/js",
+      "community_name": "@typescript/native",
       "file_type": "code",
-      "norm_label": "@eslint/js",
+      "norm_label": "@typescript/native",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L32"
+      "source_location": "L45"
     },
     {
-      "id": "eslint_js",
-      "label": "@eslint/js",
+      "id": "typescript_native",
+      "label": "@typescript/native",
       "_origin": "ast",
       "community": 42,
-      "community_name": "@eslint/js",
+      "community_name": "@typescript/native",
       "file_type": "concept",
-      "norm_label": "@eslint/js",
+      "norm_label": "@typescript/native",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L32"
+      "source_location": "L45"
     },
     {
       "id": "kunbox_electron_package_devdependencies_framer_motion",
@@ -10177,7 +10386,7 @@
       "file_type": "code",
       "norm_label": "framer-motion",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L53"
+      "source_location": "L54"
     },
     {
       "id": "framer_motion",
@@ -10188,7 +10397,7 @@
       "file_type": "concept",
       "norm_label": "framer-motion",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L53"
+      "source_location": "L54"
     },
     {
       "id": "docs_raybox_unification_plan",
@@ -10379,7 +10588,7 @@
       "file_type": "code",
       "norm_label": "globals",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L54"
+      "source_location": "L55"
     },
     {
       "id": "globals",
@@ -10390,7 +10599,7 @@
       "file_type": "concept",
       "norm_label": "globals",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L54"
+      "source_location": "L55"
     },
     {
       "id": "scripts_fetch_raybox",
@@ -10624,7 +10833,7 @@
       "file_type": "code",
       "norm_label": "lucide-react",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L55"
+      "source_location": "L56"
     },
     {
       "id": "lucide_react",
@@ -10635,7 +10844,7 @@
       "file_type": "concept",
       "norm_label": "lucide-react",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L55"
+      "source_location": "L56"
     },
     {
       "id": "kunbox_electron_tsconfig_web",
@@ -10880,13 +11089,13 @@
       "source_location": "L5"
     },
     {
-      "id": "ref_es2023",
-      "label": "ES2023",
+      "id": "ref_es2026",
+      "label": "ES2026",
       "_origin": "ast",
       "community": 5,
       "community_name": "compilerOptions",
       "file_type": "concept",
-      "norm_label": "es2023",
+      "norm_label": "es2026",
       "source_file": "kunbox-electron/tsconfig.web.json",
       "source_location": "L5"
     },
@@ -10921,7 +11130,7 @@
       "file_type": "code",
       "norm_label": "prettier",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L56"
+      "source_location": "L57"
     },
     {
       "id": "prettier",
@@ -10932,7 +11141,7 @@
       "file_type": "concept",
       "norm_label": "prettier",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L56"
+      "source_location": "L57"
     },
     {
       "id": "docs_plans_2026_08_08_front_proxy",
@@ -12376,17 +12585,6 @@
       "source_location": "L1"
     },
     {
-      "id": "kunbox_electron_src_shared_constants_app_version",
-      "label": "APP_VERSION",
-      "_origin": "ast",
-      "community": 63,
-      "community_name": "updater.ts",
-      "file_type": "code",
-      "norm_label": "app_version",
-      "source_file": "kunbox-electron/src/shared/constants.ts",
-      "source_location": "L4"
-    },
-    {
       "id": "docs_raybox_unification_readme",
       "label": "raybox-unification/README.md",
       "_origin": "ast",
@@ -12567,26 +12765,26 @@
       "source_location": "L1"
     },
     {
-      "id": "kunbox_electron_package_devdependencies_eslint",
-      "label": "eslint",
+      "id": "kunbox_electron_package_devdependencies_vitejs_plugin_react",
+      "label": "@vitejs/plugin-react",
       "_origin": "ast",
       "community": 66,
-      "community_name": "eslint",
+      "community_name": "@vitejs/plugin-react",
       "file_type": "code",
-      "norm_label": "eslint",
+      "norm_label": "@vitejs/plugin-react",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L51"
+      "source_location": "L46"
     },
     {
-      "id": "eslint",
-      "label": "eslint",
+      "id": "vitejs_plugin_react",
+      "label": "@vitejs/plugin-react",
       "_origin": "ast",
       "community": 66,
-      "community_name": "eslint",
+      "community_name": "@vitejs/plugin-react",
       "file_type": "concept",
-      "norm_label": "eslint",
+      "norm_label": "@vitejs/plugin-react",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L51"
+      "source_location": "L46"
     },
     {
       "id": "kunbox_electron_package_devdependencies_react_dom",
@@ -12597,7 +12795,7 @@
       "file_type": "code",
       "norm_label": "react-dom",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L58"
+      "source_location": "L59"
     },
     {
       "id": "react_dom",
@@ -12608,7 +12806,7 @@
       "file_type": "concept",
       "norm_label": "react-dom",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L58"
+      "source_location": "L59"
     },
     {
       "id": "kunbox_electron_package_devdependencies_radix_ui_react_tooltip",
@@ -12872,7 +13070,7 @@
       "file_type": "code",
       "norm_label": "tailwind-merge",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L59"
+      "source_location": "L60"
     },
     {
       "id": "tailwind_merge",
@@ -12883,7 +13081,7 @@
       "file_type": "concept",
       "norm_label": "tailwind-merge",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L59"
+      "source_location": "L60"
     },
     {
       "id": "kunbox_electron_package_devdependencies_typescript",
@@ -12894,7 +13092,7 @@
       "file_type": "code",
       "norm_label": "typescript",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L61"
+      "source_location": "L62"
     },
     {
       "id": "typescript",
@@ -12905,7 +13103,7 @@
       "file_type": "concept",
       "norm_label": "typescript",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L61"
+      "source_location": "L62"
     },
     {
       "id": "kunbox_electron_package_devdependencies_vite",
@@ -12916,7 +13114,7 @@
       "file_type": "code",
       "norm_label": "vite",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L63"
+      "source_location": "L64"
     },
     {
       "id": "vite",
@@ -12927,7 +13125,7 @@
       "file_type": "concept",
       "norm_label": "vite",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L63"
+      "source_location": "L64"
     },
     {
       "id": "kunbox_electron_package_devdependencies_tailwindcss",
@@ -12938,7 +13136,7 @@
       "file_type": "code",
       "norm_label": "tailwindcss",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L60"
+      "source_location": "L61"
     },
     {
       "id": "kunbox_electron_package_json_tailwindcss",
@@ -12949,7 +13147,7 @@
       "file_type": "concept",
       "norm_label": "tailwindcss",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L60"
+      "source_location": "L61"
     },
     {
       "id": "kunbox_electron_package_devdependencies_tailwindcss_vite",
@@ -13106,17 +13304,6 @@
       "source_location": "L118"
     },
     {
-      "id": "kunbox_electron_src_main_ipc_kernel",
-      "label": "kernel.ts",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "main/index.ts",
-      "file_type": "code",
-      "norm_label": "kernel.ts",
-      "source_file": "kunbox-electron/src/main/ipc/kernel.ts",
-      "source_location": "L1"
-    },
-    {
       "id": "kunbox_electron_src_main_ipc_settings",
       "label": "settings.ts",
       "_origin": "ast",
@@ -13150,17 +13337,6 @@
       "source_location": "L1"
     },
     {
-      "id": "kunbox_electron_src_main_utils_paths",
-      "label": "paths.ts",
-      "_origin": "ast",
-      "community": 8,
-      "community_name": "main/index.ts",
-      "file_type": "code",
-      "norm_label": "paths.ts",
-      "source_file": "kunbox-electron/src/main/utils/paths.ts",
-      "source_location": "L1"
-    },
-    {
       "id": "tailwindcss_tailwindcss",
       "label": "tailwindcss",
       "_origin": "ast",
@@ -13180,7 +13356,7 @@
       "file_type": "code",
       "norm_label": "react",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L57"
+      "source_location": "L58"
     },
     {
       "id": "react",
@@ -13191,7 +13367,7 @@
       "file_type": "concept",
       "norm_label": "react",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L57"
+      "source_location": "L58"
     },
     {
       "id": "kunbox_electron_package_devdependencies_typescript_eslint",
@@ -13202,7 +13378,7 @@
       "file_type": "code",
       "norm_label": "typescript-eslint",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L62"
+      "source_location": "L63"
     },
     {
       "id": "typescript_eslint",
@@ -13213,7 +13389,7 @@
       "file_type": "concept",
       "norm_label": "typescript-eslint",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L62"
+      "source_location": "L63"
     },
     {
       "id": "kunbox_electron_package_devdependencies_zustand",
@@ -13224,7 +13400,7 @@
       "file_type": "code",
       "norm_label": "zustand",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L64"
+      "source_location": "L65"
     },
     {
       "id": "zustand",
@@ -13235,7 +13411,7 @@
       "file_type": "concept",
       "norm_label": "zustand",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L64"
+      "source_location": "L65"
     },
     {
       "id": "kunbox_electron_electron_builder_checksums",
@@ -13379,127 +13555,6 @@
       "norm_label": "repo_electron_root",
       "source_file": "kunbox-electron/src/main/core/KernelManager.test.ts",
       "source_location": "L31"
-    },
-    {
-      "id": "kunbox_electron_src_main_core_systemproxy_execasync",
-      "label": "execAsync",
-      "_origin": "ast",
-      "community": 87,
-      "community_name": "SystemProxy",
-      "file_type": "code",
-      "norm_label": "execasync",
-      "source_file": "kunbox-electron/src/main/core/SystemProxy.ts",
-      "source_location": "L10"
-    },
-    {
-      "id": "kunbox_electron_src_main_ipc_rulesets",
-      "label": "rulesets.ts",
-      "_origin": "ast",
-      "community": 89,
-      "community_name": "rulesets.ts",
-      "file_type": "code",
-      "norm_label": "rulesets.ts",
-      "source_file": "kunbox-electron/src/main/ipc/rulesets.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "kunbox_electron_src_main_ipc_rulesets_data_dir",
-      "label": "DATA_DIR",
-      "_origin": "ast",
-      "community": 89,
-      "community_name": "rulesets.ts",
-      "file_type": "code",
-      "norm_label": "data_dir",
-      "source_file": "kunbox-electron/src/main/ipc/rulesets.ts",
-      "source_location": "L11"
-    },
-    {
-      "id": "kunbox_electron_src_main_ipc_rulesets_defaultrulesets",
-      "label": "defaultRuleSets",
-      "_origin": "ast",
-      "community": 89,
-      "community_name": "rulesets.ts",
-      "file_type": "code",
-      "norm_label": "defaultrulesets",
-      "source_file": "kunbox-electron/src/main/ipc/rulesets.ts",
-      "source_location": "L14"
-    },
-    {
-      "id": "kunbox_electron_src_main_ipc_rulesets_rulesets_file",
-      "label": "RULESETS_FILE",
-      "_origin": "ast",
-      "community": 89,
-      "community_name": "rulesets.ts",
-      "file_type": "code",
-      "norm_label": "rulesets_file",
-      "source_file": "kunbox-electron/src/main/ipc/rulesets.ts",
-      "source_location": "L12"
-    },
-    {
-      "id": "kunbox_electron_src_shared_constants",
-      "label": "constants.ts",
-      "_origin": "ast",
-      "community": 89,
-      "community_name": "rulesets.ts",
-      "file_type": "code",
-      "norm_label": "constants.ts",
-      "source_file": "kunbox-electron/src/shared/constants.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "kunbox_electron_src_shared_constants_app_name",
-      "label": "APP_NAME",
-      "_origin": "ast",
-      "community": 89,
-      "community_name": "rulesets.ts",
-      "file_type": "code",
-      "norm_label": "app_name",
-      "source_file": "kunbox-electron/src/shared/constants.ts",
-      "source_location": "L3"
-    },
-    {
-      "id": "kunbox_electron_src_shared_constants_clash_api_port",
-      "label": "CLASH_API_PORT",
-      "_origin": "ast",
-      "community": 89,
-      "community_name": "rulesets.ts",
-      "file_type": "code",
-      "norm_label": "clash_api_port",
-      "source_file": "kunbox-electron/src/shared/constants.ts",
-      "source_location": "L47"
-    },
-    {
-      "id": "kunbox_electron_src_shared_constants_clash_api_url",
-      "label": "CLASH_API_URL",
-      "_origin": "ast",
-      "community": 89,
-      "community_name": "rulesets.ts",
-      "file_type": "code",
-      "norm_label": "clash_api_url",
-      "source_file": "kunbox-electron/src/shared/constants.ts",
-      "source_location": "L48"
-    },
-    {
-      "id": "kunbox_electron_src_shared_constants_ipc_channels",
-      "label": "IPC_CHANNELS",
-      "_origin": "ast",
-      "community": 89,
-      "community_name": "rulesets.ts",
-      "file_type": "code",
-      "norm_label": "ipc_channels",
-      "source_file": "kunbox-electron/src/shared/constants.ts",
-      "source_location": "L6"
-    },
-    {
-      "id": "kunbox_electron_src_shared_constants_singbox_download_url",
-      "label": "SINGBOX_DOWNLOAD_URL",
-      "_origin": "ast",
-      "community": 89,
-      "community_name": "rulesets.ts",
-      "file_type": "code",
-      "norm_label": "singbox_download_url",
-      "source_file": "kunbox-electron/src/shared/constants.ts",
-      "source_location": "L50"
     },
     {
       "id": "kunbox_electron_src_renderer_components_routingmodenotice",
@@ -13711,39 +13766,6 @@
       "source_location": "L1"
     },
     {
-      "id": "kunbox_electron_src_renderer_lib_useprofiles",
-      "label": "useProfiles.ts",
-      "_origin": "ast",
-      "community": 93,
-      "community_name": "useProfiles.ts",
-      "file_type": "code",
-      "norm_label": "useprofiles.ts",
-      "source_file": "kunbox-electron/src/renderer/lib/useProfiles.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "kunbox_electron_src_renderer_lib_useprofiles_test",
-      "label": "useProfiles.test.ts",
-      "_origin": "ast",
-      "community": 93,
-      "community_name": "useProfiles.ts",
-      "file_type": "code",
-      "norm_label": "useprofiles.test.ts",
-      "source_file": "kunbox-electron/src/renderer/lib/useProfiles.test.ts",
-      "source_location": "L1"
-    },
-    {
-      "id": "kunbox_electron_src_renderer_lib_useprofiles_test_profiles",
-      "label": "profiles",
-      "_origin": "ast",
-      "community": 93,
-      "community_name": "useProfiles.ts",
-      "file_type": "code",
-      "norm_label": "profiles",
-      "source_file": "kunbox-electron/src/renderer/lib/useProfiles.test.ts",
-      "source_location": "L6"
-    },
-    {
       "id": "kunbox_electron_package_devdependencies_clsx",
       "label": "clsx",
       "_origin": "ast",
@@ -13752,7 +13774,7 @@
       "file_type": "code",
       "norm_label": "clsx",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L47"
+      "source_location": "L48"
     },
     {
       "id": "clsx",
@@ -13763,7 +13785,7 @@
       "file_type": "concept",
       "norm_label": "clsx",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L47"
+      "source_location": "L48"
     }
   ],
   "links": [
@@ -18396,7 +18418,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "kunbox-electron/src/renderer/components/ui/manual-node.ts",
-      "source_location": "L196",
+      "source_location": "L191",
       "weight": 1.0
     },
     {
@@ -18408,7 +18430,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "kunbox-electron/src/renderer/components/ui/manual-node.ts",
-      "source_location": "L199",
+      "source_location": "L194",
       "weight": 1.0
     },
     {
@@ -18420,7 +18442,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "kunbox-electron/src/renderer/components/ui/manual-node.ts",
-      "source_location": "L206",
+      "source_location": "L201",
       "weight": 1.0
     },
     {
@@ -18432,7 +18454,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "kunbox-electron/src/renderer/components/ui/manual-node.ts",
-      "source_location": "L209",
+      "source_location": "L204",
       "weight": 1.0
     },
     {
@@ -18444,7 +18466,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "kunbox-electron/src/renderer/components/ui/manual-node.ts",
-      "source_location": "L234",
+      "source_location": "L229",
       "weight": 1.0
     },
     {
@@ -18456,7 +18478,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "kunbox-electron/src/renderer/components/ui/manual-node.ts",
-      "source_location": "L239",
+      "source_location": "L234",
       "weight": 1.0
     },
     {
@@ -18468,7 +18490,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "kunbox-electron/src/renderer/components/ui/manual-node.ts",
-      "source_location": "L259",
+      "source_location": "L254",
       "weight": 1.0
     },
     {
@@ -19434,7 +19456,7 @@
     },
     {
       "source": "kunbox_electron_tsconfig_web_compileroptions_lib",
-      "target": "ref_es2023",
+      "target": "ref_es2026",
       "relation": "extends",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -19573,7 +19595,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L46",
+      "source_location": "L47",
       "weight": 1.0
     },
     {
@@ -19585,7 +19607,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L47",
+      "source_location": "L48",
       "weight": 1.0
     },
     {
@@ -19597,7 +19619,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L48",
+      "source_location": "L49",
       "weight": 1.0
     },
     {
@@ -19609,7 +19631,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0
     },
     {
@@ -19633,7 +19655,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0
     },
     {
@@ -19645,7 +19667,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L51",
+      "source_location": "L52",
       "weight": 1.0
     },
     {
@@ -19669,7 +19691,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L52",
+      "source_location": "L53",
       "weight": 1.0
     },
     {
@@ -19681,7 +19703,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L53",
+      "source_location": "L54",
       "weight": 1.0
     },
     {
@@ -19693,7 +19715,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L54",
+      "source_location": "L55",
       "weight": 1.0
     },
     {
@@ -19705,7 +19727,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L55",
+      "source_location": "L56",
       "weight": 1.0
     },
     {
@@ -19717,7 +19739,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L56",
+      "source_location": "L57",
       "weight": 1.0
     },
     {
@@ -19813,7 +19835,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L57",
+      "source_location": "L58",
       "weight": 1.0
     },
     {
@@ -19825,7 +19847,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L58",
+      "source_location": "L59",
       "weight": 1.0
     },
     {
@@ -19837,7 +19859,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L59",
+      "source_location": "L60",
       "weight": 1.0
     },
     {
@@ -19849,7 +19871,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0
     },
     {
@@ -19921,7 +19943,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L61",
+      "source_location": "L62",
       "weight": 1.0
     },
     {
@@ -19933,7 +19955,19 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L62",
+      "source_location": "L63",
+      "weight": 1.0
+    },
+    {
+      "source": "kunbox_electron_package_devdependencies_typescript_native",
+      "target": "typescript_native",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "kunbox-electron/package.json",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -19945,7 +19979,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L63",
+      "source_location": "L64",
       "weight": 1.0
     },
     {
@@ -19957,7 +19991,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -19969,7 +20003,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "kunbox-electron/package.json",
-      "source_location": "L64",
+      "source_location": "L65",
       "weight": 1.0
     },
     {
@@ -29645,7 +29679,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_vitejs_plugin_react",
+      "target": "kunbox_electron_package_devdependencies_typescript_native",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29656,7 +29690,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_class_variance_authority",
+      "target": "kunbox_electron_package_devdependencies_vitejs_plugin_react",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29667,7 +29701,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_clsx",
+      "target": "kunbox_electron_package_devdependencies_class_variance_authority",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29678,7 +29712,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_electron",
+      "target": "kunbox_electron_package_devdependencies_clsx",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29689,7 +29723,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_electron_builder",
+      "target": "kunbox_electron_package_devdependencies_electron",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29700,7 +29734,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_electron_vite",
+      "target": "kunbox_electron_package_devdependencies_electron_builder",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29711,7 +29745,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_eslint",
+      "target": "kunbox_electron_package_devdependencies_electron_vite",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29722,7 +29756,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_eslint_plugin_react_hooks",
+      "target": "kunbox_electron_package_devdependencies_eslint",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29733,7 +29767,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_framer_motion",
+      "target": "kunbox_electron_package_devdependencies_eslint_plugin_react_hooks",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29744,7 +29778,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_globals",
+      "target": "kunbox_electron_package_devdependencies_framer_motion",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29755,7 +29789,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_lucide_react",
+      "target": "kunbox_electron_package_devdependencies_globals",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29766,7 +29800,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_prettier",
+      "target": "kunbox_electron_package_devdependencies_lucide_react",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29777,7 +29811,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_react",
+      "target": "kunbox_electron_package_devdependencies_prettier",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29788,7 +29822,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_react_dom",
+      "target": "kunbox_electron_package_devdependencies_react",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29799,7 +29833,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_tailwind_merge",
+      "target": "kunbox_electron_package_devdependencies_react_dom",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29810,7 +29844,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_tailwindcss",
+      "target": "kunbox_electron_package_devdependencies_tailwind_merge",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29821,7 +29855,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_typescript",
+      "target": "kunbox_electron_package_devdependencies_tailwindcss",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29832,7 +29866,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_typescript_eslint",
+      "target": "kunbox_electron_package_devdependencies_typescript",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29843,7 +29877,7 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_vite",
+      "target": "kunbox_electron_package_devdependencies_typescript_eslint",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -29854,13 +29888,24 @@
     },
     {
       "source": "kunbox_electron_package_devdependencies",
-      "target": "kunbox_electron_package_devdependencies_zustand",
+      "target": "kunbox_electron_package_devdependencies_vite",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kunbox-electron/package.json",
       "source_location": "L64",
+      "weight": 1.0
+    },
+    {
+      "source": "kunbox_electron_package_devdependencies",
+      "target": "kunbox_electron_package_devdependencies_zustand",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "kunbox-electron/package.json",
+      "source_location": "L65",
       "weight": 1.0
     },
     {
@@ -33534,7 +33579,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kunbox-electron/src/renderer/components/rulesets-model.ts",
-      "source_location": "L41",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -33545,7 +33590,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kunbox-electron/src/renderer/components/rulesets-model.ts",
-      "source_location": "L45",
+      "source_location": "L44",
       "weight": 1.0
     },
     {
@@ -34051,7 +34096,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "kunbox-electron/src/renderer/components/ui/manual-node.ts",
-      "source_location": "L195",
+      "source_location": "L190",
       "weight": 1.0
     },
     {
@@ -38522,5 +38567,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "5d795dbfd015542b80fd29295257f47752335d70"
+  "built_at_commit": "a8e86bf41569d6b8923e6dafbb475dc463c14d55"
 }

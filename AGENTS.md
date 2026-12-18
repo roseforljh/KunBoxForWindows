@@ -37,7 +37,7 @@ KunBoxForWindows/
 
 - **框架**: Electron 45.x + Node.js 22+
 - **打包**: electron-builder 26.x
-- **前端**: React 19 + TypeScript 6 + Vite 8 + electron-vite 6
+- **前端**: React 19 + TypeScript 7.1 + Vite 8 + electron-vite 6
 - **样式**: Tailwind CSS 4 (@tailwindcss/vite)
 - **组件库**: Radix UI
 - **状态管理**: Zustand 5

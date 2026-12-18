@@ -184,12 +184,7 @@ function transportQuery(draft: ManualNodeDraft): Array<[string, string | undefin
 }
 
 function encodeBase64Utf8(value: string): string {
-  const bytes = new TextEncoder().encode(value)
-  let binary = ''
-  bytes.forEach((byte) => {
-    binary += String.fromCharCode(byte)
-  })
-  return btoa(binary)
+  return new TextEncoder().encode(value).toBase64()
 }
 
 export function buildManualNodeLink(draft: ManualNodeDraft): string {

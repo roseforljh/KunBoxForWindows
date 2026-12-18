@@ -23,7 +23,7 @@
 
 - **Framework**: Electron 45.x + Node.js 22+
 - **Packaging**: electron-builder 26.x
-- **Frontend**: React 19 + TypeScript 6 + Vite 8 + electron-vite 6
+- **Frontend**: React 19 + TypeScript 7.1 + Vite 8 + electron-vite 6
 - **Styling**: Tailwind CSS 4 (@tailwindcss/vite)
 - **UI Components**: Radix UI
 - **State Management**: Zustand 5

@@ -27,13 +27,12 @@ export function buildHubRuleSets(entries: HubTreeEntry[]): HubRuleSet[] {
     const extension = entry.path.endsWith('.srs') ? 'srs' : 'json'
     const name = entry.path.slice(0, -extension.length - 1).split('/').pop() ?? ''
     if (!name) continue
-    const current = byName.get(name) ?? {
+    const current = byName.getOrInsertComputed(name, () => ({
       name,
       tags: ['Official', name.startsWith('geoip-') ? 'geoip' : 'geosite'],
-    }
+    }))
     if (extension === 'srs') current.binaryUrl = officialRawUrl(name, extension)
     else current.sourceUrl = officialRawUrl(name, extension)
-    byName.set(name, current)
   }
   return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name))
 }
