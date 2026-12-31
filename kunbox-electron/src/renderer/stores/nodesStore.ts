@@ -1,6 +1,47 @@
 import { create } from 'zustand'
-import { createJSONStorage, persist } from 'zustand/middleware'
+import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware'
 import type { SingBoxOutbound, NodeWithProfile, NodeLatencyResult, NodeLatencyStatus, HealthStatus } from '@shared/types'
+
+// 批量测速期间每 80ms 会更新一次状态，对 localStorage 写入做 400ms 防抖并在页面卸载前即时刷盘，避免同步写盘阻塞主线程
+function createDebouncedLocalStorage(delayMs = 400): StateStorage {
+  const pending = new Map<string, string>()
+  let timer: ReturnType<typeof setTimeout> | null = null
+
+  const flush = () => {
+    if (timer !== null) {
+      clearTimeout(timer)
+      timer = null
+    }
+    const storage = globalThis.localStorage
+    if (!storage || pending.size === 0) return
+    for (const [key, value] of pending) {
+      try {
+        storage.setItem(key, value)
+      } catch {
+        // 忽略存储配额异常
+      }
+    }
+    pending.clear()
+  }
+
+  if (typeof globalThis.addEventListener === 'function') {
+    globalThis.addEventListener('pagehide', flush)
+    globalThis.addEventListener('beforeunload', flush)
+  }
+
+  return {
+    getItem: (name) => pending.get(name) ?? globalThis.localStorage?.getItem(name) ?? null,
+    setItem: (name, value) => {
+      pending.set(name, value)
+      if (timer !== null) clearTimeout(timer)
+      timer = setTimeout(flush, delayMs)
+    },
+    removeItem: (name) => {
+      pending.delete(name)
+      globalThis.localStorage?.removeItem(name)
+    },
+  }
+}
 
 interface NodeItem extends SingBoxOutbound {
   latencyMs?: number | null
@@ -69,8 +110,8 @@ function isUsableCachedLatency(
   return true
 }
 
-// Abort controller for batch testing
-let abortController: AbortController | null = null
+let loadedProfileId: string | null = null
+let nodeListVersion = 0
 let testAllRunId = 0
 let latencyCancelGeneration = 0
 let activeNodeVersion = 0
@@ -106,6 +147,25 @@ interface NodesState {
   restoreNodeSelection: (profileId: string) => string | null
 }
 
+function restoreNodeLatency(nodes: SingBoxOutbound[], profileId: string | null, state: NodesState): NodeItem[] {
+  const changed = loadedProfileId !== profileId
+  const testing = new Set(state.nodes.filter(n => n.isTesting).map(n => n.tag))
+  if (changed && (state.isTesting || testing.size)) state.cancelTestAllLatency()
+  loadedProfileId = profileId
+  return nodes.map(node => {
+    const tag = node.tag
+    const cached = profileId && tag ? state.latencyCache[profileId + '::' + tag] : null
+    return {
+      ...node,
+      ...(isUsableCachedLatency(cached) && {
+        latencyMs: cached.latencyMs, latencyStatus: cached.latencyStatus, isTimeout: cached.isTimeout
+      }),
+      healthStatus: tag ? state.nodeHealth[tag] : undefined,
+      isTesting: !changed && testing.has(tag)
+    }
+  })
+}
+
 export const useNodesStore = create<NodesState>()(
   persist(
     (set, get) => ({
@@ -127,45 +187,30 @@ export const useNodesStore = create<NodesState>()(
       nodeHealth: {},
 
       setNodes: async (nodes: SingBoxOutbound[]) => {
-        const { latencyCache, nodeHealth } = get()
-        const activeProfileId = await window.api.profile.getActive()
-        
-        const nodesWithLatency = nodes.map((n: SingBoxOutbound) => {
-          const cacheKey = activeProfileId && n.tag ? `${activeProfileId}::${n.tag}` : null
-          const cached = cacheKey ? latencyCache[cacheKey] : null
-          const healthStatus = n.tag ? nodeHealth[n.tag] : undefined
-          if (isUsableCachedLatency(cached)) {
-            return {
-              ...n,
-              latencyMs: cached.latencyMs,
-              latencyStatus: cached.latencyStatus,
-              healthStatus,
-              isTimeout: cached.isTimeout,
-            }
-          }
-          return { ...n, healthStatus }
-        })
-        set({ nodes: nodesWithLatency })
+        const version = ++nodeListVersion
+        const profileId = await window.api.profile.getActive()
+        if (version === nodeListVersion) set({ nodes: restoreNodeLatency(nodes, profileId, get()) })
       },
       setActiveNode: (tag: string | null) => {
         activeNodeVersion += 1
         set({ activeNodeTag: tag })
       },
       setNodeHealth: (tag: string, status: HealthStatus) => {
-        set((state: NodesState) => ({
-          nodeHealth: {
-            ...state.nodeHealth,
-            [tag]: status
-          },
-          nodes: state.nodes.map((node) => node.tag === tag
-            ? { ...node, healthStatus: status }
-            : node
-          ),
-          allNodes: state.allNodes.map((node) => node.tag === tag
-            ? { ...node, healthStatus: status }
-            : node
-          )
-        }))
+        set((state: NodesState) => {
+          if (state.nodeHealth[tag] === status) return state
+          return {
+            nodeHealth: {
+              ...state.nodeHealth,
+              [tag]: status
+            },
+            nodes: state.nodes.some((node) => node.tag === tag)
+              ? state.nodes.map((node) => node.tag === tag ? { ...node, healthStatus: status } : node)
+              : state.nodes,
+            allNodes: state.allNodes.some((node) => node.tag === tag)
+              ? state.allNodes.map((node) => node.tag === tag ? { ...node, healthStatus: status } : node)
+              : state.allNodes
+          }
+        })
       },
       setSearchText: (text: string) => set({ searchText: text }),
       setSortMode: (mode: NodesState['sortMode']) => set({ sortMode: mode }),
@@ -203,135 +248,72 @@ export const useNodesStore = create<NodesState>()(
       },
 
       testAllLatency: async () => {
-        const { nodes } = get()
-        if (nodes.length === 0) return
-
-        const activeProfileId = await window.api.profile.getActive()
-        if (!activeProfileId) return
-
-        abortController = new AbortController()
-        const signal = abortController.signal
+        const { nodes, isTesting } = get()
+        const tags = new Set(nodes.flatMap(n => n.tag ? [n.tag] : []))
+        if (isTesting || !tags.size) return
         const runId = ++testAllRunId
-        const queue = nodes
-          .map((node: NodeItem, index: number) => ({ node, index }))
-          .filter((item): item is { node: NodeItem; index: number } => Boolean(item.node.tag))
-
-        if (queue.length === 0) return
-
-        const batchLatencyCache: LatencyCache = {}
-        const queueIndices = new Set(queue.map((item) => item.index))
-
-        set((state: NodesState) => ({
-          isTesting: true,
-          testProgress: 0,
-          testTotal: queue.length,
-          nodes: state.nodes.map((node, index) => queueIndices.has(index)
-            ? { ...node, isTesting: true }
-            : node
-          )
-        }))
-
+        latencyCancelGeneration++
+        set({
+          isTesting: true, testProgress: 0, testTotal: tags.size,
+          nodes: nodes.map(n => n.tag ? { ...n, isTesting: true } : n)
+        })
+        const profileId = loadedProfileId
         try {
-          await window.api.node.beginLatencyTests(runId)
-
-          const CONCURRENCY = 6
-          let nextQueueIndex = 0
-
-          const testNextNode = async () => {
-            while (nextQueueIndex < queue.length) {
-              if (signal.aborted || runId !== testAllRunId) return
-
-              const item = queue[nextQueueIndex]
-              nextQueueIndex += 1
-
-              const tag = item.node.tag
-              if (!tag) continue
-
-              let normalized: ReturnType<typeof normalizeLatencyResult>
-              try {
-                const result = await window.api.node.testLatency(tag, runId)
-                if (signal.aborted || runId !== testAllRunId) return
-                if (result.status === 'cancelled') return
-                normalized = normalizeLatencyResult(result)
-              } catch {
-                if (signal.aborted || runId !== testAllRunId) return
-                normalized = localFailureLatencyResult()
-              }
-
-              batchLatencyCache[`${activeProfileId}::${tag}`] = normalized
-              set((state: NodesState) => {
-                if (signal.aborted || runId !== testAllRunId) return state
-                return {
-                  nodes: state.nodes.map((node, index) => index === item.index
-                    ? { ...node, ...normalized, isTesting: false }
-                    : node
-                  ),
-                  testProgress: Math.min(state.testProgress + 1, queue.length)
-                }
+          if (!profileId || profileId !== await window.api.profile.getActive() || runId !== testAllRunId) return
+          await window.api.node.testAll(runId, profileId, updates => {
+            if (runId !== testAllRunId) return
+            const changes = new Map<string, LatencyCache[string]>()
+            const batchCache: LatencyCache = {}
+            for (const result of updates) {
+              if (result.status === 'cancelled' || !tags.delete(result.tag)) continue
+              const normalized = normalizeLatencyResult(result)
+              batchCache[profileId + '::' + result.tag] = normalized
+              changes.set(result.tag, normalized)
+            }
+            if (!changes.size) return
+            set(state => ({
+              testProgress: state.testTotal - tags.size,
+              latencyCache: { ...state.latencyCache, ...batchCache },
+              nodes: state.nodes.map(node => {
+                const change = node.tag && changes.get(node.tag)
+                return change ? { ...node, ...change, isTesting: false } : node
               })
-            }
-          }
-
-          const workers = Array.from(
-            { length: Math.min(CONCURRENCY, queue.length) },
-            () => testNextNode()
-          )
-          await Promise.all(workers)
-        } catch {
-          if (signal.aborted || runId !== testAllRunId) return
-
-          for (const node of queue) {
-            if (!node.node.tag) continue
-            const fallback = localFailureLatencyResult()
-            batchLatencyCache[`${activeProfileId}::${node.node.tag}`] = {
-              latencyMs: fallback.latencyMs,
-              latencyStatus: fallback.latencyStatus,
-              isTimeout: fallback.isTimeout
-            }
-          }
-          set((state: NodesState) => {
-            if (signal.aborted || runId !== testAllRunId) return state
-            return {
-              nodes: state.nodes.map(n => n.tag
-                ? { ...n, isTesting: false, ...localFailureLatencyResult() }
-                : { ...n, isTesting: false }
-              ),
-              latencyCache: { ...state.latencyCache, ...batchLatencyCache },
-              testProgress: queue.length
-            }
+            }))
           })
+        } catch {
+          if (runId !== testAllRunId || !profileId) return
+          const failure = localFailureLatencyResult()
+          const failed = Object.fromEntries([...tags].map(tag => [`${profileId}::${tag}`, failure]))
+          set(state => ({
+            nodes: state.nodes.map(n => n.isTesting ? { ...n, ...failure, isTesting: false } : n),
+            latencyCache: { ...state.latencyCache, ...failed }
+          }))
         } finally {
           if (runId === testAllRunId) {
-            abortController = null
-            set((state: NodesState) => ({
-              isTesting: false,
-              testProgress: 0,
-              nodes: state.nodes.map(n => ({ ...n, isTesting: false })),
-              latencyCache: { ...state.latencyCache, ...batchLatencyCache }
+            set(state => ({
+              isTesting: false, testProgress: 0,
+              nodes: state.nodes.map(n => n.isTesting ? { ...n, isTesting: false } : n)
             }))
           }
         }
       },
 
       cancelTestAllLatency: () => {
-        latencyCancelGeneration += 1
-        testAllRunId += 1
-        if (abortController) {
-          abortController.abort()
-          abortController = null
-        }
+        latencyCancelGeneration++
+        testAllRunId++
         void window.api.node.cancelLatencyTests().catch(() => {})
-        set((state: NodesState) => ({
-          isTesting: false,
-          testProgress: 0,
-          nodes: state.nodes.map(n => ({ ...n, isTesting: false }))
+        set(state => ({
+          isTesting: false, testProgress: 0,
+          nodes: state.nodes.map(n => n.isTesting ? { ...n, isTesting: false } : n)
         }))
       },
 
       testNodeLatency: async (tag) => {
-        const activeProfileId = await window.api.profile.getActive()
-        if (!activeProfileId) return
         const requestGeneration = latencyCancelGeneration
+        if (get().isTesting || get().nodes.find(n => n.tag === tag)?.isTesting) return
+        const activeProfileId = await window.api.profile.getActive()
+        if (!activeProfileId || requestGeneration !== latencyCancelGeneration ||
+          (loadedProfileId && loadedProfileId !== activeProfileId) || get().nodes.find(n => n.tag === tag)?.isTesting) return
 
         set((state) => ({
           nodes: state.nodes.map(n => n.tag === tag ? { ...n, isTesting: true } : n)
@@ -340,7 +322,7 @@ export const useNodesStore = create<NodesState>()(
         const cacheKey = `${activeProfileId}::${tag}`
 
         try {
-          const result = await window.api.node.testLatency(tag)
+          const result = await window.api.node.testLatency(tag, activeProfileId)
           if (!shouldCommitLatencyResult(requestGeneration, latencyCancelGeneration)) return
           if (result.status === 'cancelled') {
             set((state: NodesState) => ({
@@ -377,34 +359,15 @@ export const useNodesStore = create<NodesState>()(
       },
 
       loadNodes: async () => {
+        const version = ++nodeListVersion
         const requestVersion = activeNodeVersion
-        const nodes = await window.api.node.list()
-        const activeProfileId = await window.api.profile.getActive()
-        const backendActiveNodeTag = await window.api.node.getActive()
-        const { activeNodeTag, latencyCache, nodeHealth } = get()
-
-        const nodesWithLatency = nodes.map((n: SingBoxOutbound) => {
-          const cacheKey = activeProfileId && n.tag ? `${activeProfileId}::${n.tag}` : null
-          const cached = cacheKey ? latencyCache[cacheKey] : null
-          const healthStatus = n.tag ? nodeHealth[n.tag] : undefined
-          if (isUsableCachedLatency(cached)) {
-            return {
-              ...n,
-              latencyMs: cached.latencyMs,
-              latencyStatus: cached.latencyStatus,
-              healthStatus,
-              isTimeout: cached.isTimeout,
-            }
-          }
-          return { ...n, healthStatus }
-        })
-
-        // 加载期间若已发生新的手动切换操作，只刷新节点列表，不回写或覆盖 activeNodeTag
-        if (requestVersion !== activeNodeVersion) {
-          set({ nodes: nodesWithLatency })
-          return
-        }
-
+        const [nodes, activeProfileId, backendActiveNodeTag] = await Promise.all([
+          window.api.node.list(), window.api.profile.getActive(), window.api.node.getActive()
+        ])
+        if (version !== nodeListVersion) return
+        set({ nodes: restoreNodeLatency(nodes, activeProfileId, get()) })
+        if (requestVersion !== activeNodeVersion) return
+        const { activeNodeTag } = get()
         const nodeTags = new Set(nodes.map((node) => node.tag).filter(Boolean))
         const validBackendTag = backendActiveNodeTag && nodeTags.has(backendActiveNodeTag)
           ? backendActiveNodeTag
@@ -416,16 +379,9 @@ export const useNodesStore = create<NodesState>()(
 
         if (nextActiveTag && nextActiveTag !== backendActiveNodeTag) {
           await window.api.node.setActive(nextActiveTag)
-          if (requestVersion !== activeNodeVersion) {
-            set({ nodes: nodesWithLatency })
-            return
-          }
+          if (version !== nodeListVersion || requestVersion !== activeNodeVersion) return
         }
-
-        set({
-          nodes: nodesWithLatency,
-          activeNodeTag: nextActiveTag
-        })
+        set({ activeNodeTag: nextActiveTag })
       },
 
       loadAllNodes: async () => {
@@ -453,7 +409,7 @@ export const useNodesStore = create<NodesState>()(
     }),
     {
       name: 'kunbox-nodes-store',
-      storage: createJSONStorage(() => globalThis.localStorage),
+      storage: createJSONStorage(() => createDebouncedLocalStorage(400)),
       partialize: (state) => ({
         latencyCache: state.latencyCache,
         activeNodeTag: state.activeNodeTag,

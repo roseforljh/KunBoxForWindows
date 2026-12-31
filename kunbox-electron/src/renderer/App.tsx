@@ -1,20 +1,22 @@
-import { useState, useEffect, useCallback, forwardRef, useImperativeHandle, useRef, memo } from 'react'
+import { useState, useEffect, useCallback, forwardRef, useImperativeHandle, useRef, memo, lazy, Suspense } from 'react'
 import { motion, AnimatePresence, useAnimation } from 'framer-motion'
 import { Minus, Square, X, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { useShallow } from 'zustand/react/shallow'
 import { useConnectionStore } from './stores/connectionStore'
-import { subscribeRuntimeLogs } from './stores/logsStore'
+import { subscribeRuntimeLogs, useLogsStore } from './stores/logsStore'
 import { ToastProvider, useToast } from './components/ui/Toast'
 import Dashboard from './components/Dashboard'
-import Nodes from './components/Nodes'
-import Profiles from './components/Profiles'
-import SettingsPage from './components/Settings'
-import Logs from './components/Logs'
-import RuleSets from './components/RuleSets'
-import DomainRules from './components/DomainRules'
-import About from './components/About'
 import { Logo } from './components/Logo'
 import { getMissingRuleNodeWarning } from './lib/ruleNodes'
+
+// 非首屏页面按需懒加载，降低冷启动解析与初始内存占用
+const Nodes = lazy(() => import('./components/Nodes'))
+const Profiles = lazy(() => import('./components/Profiles'))
+const SettingsPage = lazy(() => import('./components/Settings'))
+const Logs = lazy(() => import('./components/Logs'))
+const RuleSets = lazy(() => import('./components/RuleSets'))
+const DomainRules = lazy(() => import('./components/DomainRules'))
+const About = lazy(() => import('./components/About'))
 
 type Page = 'dashboard' | 'nodes' | 'profiles' | 'settings' | 'logs' | 'rulesets' | 'domainrules' | 'about'
 type Theme = 'dark' | 'light' | 'system'
@@ -485,11 +487,27 @@ function AppContent() {
     document.documentElement.style.setProperty('--sidebar-width', sidebarCollapsed ? '72px' : '256px')
   }, [sidebarCollapsed])
 
-  // Check routing targets on every launch, including when auto-connect is disabled.
+  // 窗口首次打开或休眠重建时同步主进程状态与日志；仅首次冷启动执行自动连接和规则检查
   useEffect(() => {
     let cancelled = false
 
-    const checkAutoConnect = async () => {
+    const bootstrapFromMain = async () => {
+      let isInitialStartup = true
+      try {
+        const snapshot = await window.api.singbox.getSnapshot?.()
+        if (cancelled) return
+        if (snapshot) {
+          isInitialStartup = snapshot.isInitialStartup
+          setState(snapshot.state)
+          if (snapshot.traffic) setTraffic(snapshot.traffic)
+          if (snapshot.logs?.length) useLogsStore.getState().hydrateLogs(snapshot.logs)
+        }
+      } catch (e) {
+        console.error('Failed to sync runtime snapshot:', e)
+      }
+
+      if (!isInitialStartup || cancelled) return
+
       let startupWarning: string | undefined
       try {
         const [settings, autoStartLaunch] = await Promise.all([
@@ -535,12 +553,12 @@ function AppContent() {
         if (!cancelled && startupWarning) warning(startupWarning)
       }
     }
-    checkAutoConnect()
+    void bootstrapFromMain()
 
     return () => {
       cancelled = true
     }
-  }, [clear, connect, warning])
+  }, [clear, connect, setState, setTraffic, warning])
 
   // Listen for singbox state and traffic updates
   useEffect(() => {
@@ -730,7 +748,9 @@ function AppContent() {
               transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
               className="flex-1 min-h-0 flex flex-col overflow-auto"
             >
-              {renderPage()}
+              <Suspense fallback={null}>
+                {renderPage()}
+              </Suspense>
             </motion.div>
           </AnimatePresence>
         </main>

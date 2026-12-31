@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
 import { Search, RefreshCw, Check, Loader2, Zap, MoreVertical, Edit3, Share2, Trash2, Filter, Plus, X } from 'lucide-react'
 import { useShallow } from 'zustand/react/shallow'
 import { useNodesStore } from '../stores/nodesStore'
@@ -26,6 +26,182 @@ const SORT_OPTIONS = [
   { id: 'latency', label: '延迟' },
   { id: 'name', label: '名称' }
 ] as const
+
+const PROTOCOL_DISPLAY_MAP: Record<string, string> = {
+  shadowsocks: 'SS',
+  vmess: 'VMess',
+  vless: 'VLESS',
+  trojan: 'Trojan',
+  hysteria: 'Hysteria',
+  hysteria2: 'Hy2',
+  tuic: 'TUIC',
+  http: 'HTTP',
+  socks: 'SOCKS5'
+}
+
+const GRID_COLUMNS = 4
+const VIRTUALIZE_THRESHOLD = 48
+const DEFAULT_CARD_ROW_HEIGHT = 173
+const GRID_ROW_GAP = 20
+const VIRTUAL_OVERSCAN_ROWS = 2
+
+function getProtocolDisplay(type?: string): string {
+  return PROTOCOL_DISPLAY_MAP[type?.toLowerCase() || ''] || type?.toUpperCase() || 'Unknown'
+}
+
+function getLatencyColor(latency?: number | null, status?: NodeLatencyStatus, isTimeout?: boolean): string {
+  const effectiveStatus = status ?? (isTimeout ? 'timeout' : undefined)
+  if (effectiveStatus === 'timeout') return 'text-red-400'
+  if (effectiveStatus === 'controller_unavailable') return 'text-orange-400'
+  if (effectiveStatus === 'proxy_failed') return 'text-red-400'
+  if (effectiveStatus === 'local_test_failed') return 'text-purple-400'
+  if (!latency || latency < 0) return 'text-text-muted'
+  if (latency < 500) return 'text-green-400'
+  if (latency < 1500) return 'text-yellow-400'
+  return 'text-red-400'
+}
+
+function getLatencyDisplay(node: NodeItem): string {
+  const effectiveStatus = node.latencyStatus ?? (node.isTimeout ? 'timeout' : undefined)
+  if (effectiveStatus === 'timeout') return '超时'
+  if (effectiveStatus === 'controller_unavailable') return '控制器异常'
+  if (effectiveStatus === 'proxy_failed') return '节点失败'
+  if (effectiveStatus === 'local_test_failed') return '本地失败'
+  if (node.latencyMs && node.latencyMs > 0) return `${node.latencyMs}ms`
+  return '延迟'
+}
+
+interface NodeCardProps {
+  node: NodeItem
+  isActive: boolean
+  isMenuOpen: boolean
+  onSelect: (tag: string) => void
+  onTestLatency: (tag: string) => void
+  onToggleMenu: (tag: string | null) => void
+  onEdit: (node: NodeItem) => void
+  onExport: (node: NodeItem) => void
+  onDelete: (node: NodeItem) => void
+}
+
+// 单张节点卡片独立 memo，仅在自身节点/激活/菜单状态变化时重绘，避免批量测速期间整表重渲染
+const NodeCard = memo(function NodeCard({
+  node,
+  isActive,
+  isMenuOpen,
+  onSelect,
+  onTestLatency,
+  onToggleMenu,
+  onEdit,
+  onExport,
+  onDelete
+}: NodeCardProps) {
+  const protocolLabel = getProtocolDisplay(node.type)
+  return (
+    <div
+      onClick={() => node.tag && onSelect(node.tag)}
+      className={cn(
+        'group/card node-card p-5 cursor-pointer relative active:scale-[0.99]',
+        isActive && 'border-[var(--accent-primary)]/50 bg-[var(--accent-muted)]',
+        isMenuOpen ? 'z-50' : 'z-0'
+      )}
+    >
+      <div className="flex items-center justify-between mb-3">
+        <div className="flex items-center gap-2">
+          <div className="w-5 h-5 relative">
+            {isActive && (
+              <div className="absolute inset-0 rounded-full bg-[var(--accent-primary)] flex items-center justify-center">
+                <Check className="w-3 h-3 text-white" />
+              </div>
+            )}
+          </div>
+          <span className="px-2.5 py-1 bg-[var(--bg-elevated)] rounded-lg text-xs font-bold text-[var(--text-primary)]">
+            {protocolLabel}
+          </span>
+        </div>
+        {node.isTesting ? (
+          <Loader2 className="w-4 h-4 text-[var(--accent-primary)] animate-spin" />
+        ) : (
+          <button
+            onClick={(e) => {
+              e.stopPropagation()
+              if (node.tag) onTestLatency(node.tag)
+            }}
+            className={cn(
+              'text-xs font-bold font-mono flex items-center gap-1 px-2 py-1 rounded-lg transition-all duration-150',
+              'hover:bg-[var(--bg-elevated)] active:scale-95',
+              getLatencyColor(node.latencyMs, node.latencyStatus, node.isTimeout)
+            )}
+          >
+            <Zap className="w-3 h-3" />
+            {getLatencyDisplay(node)}
+          </button>
+        )}
+      </div>
+
+      <p className="text-sm font-semibold text-[var(--text-primary)] truncate mb-3 transition-colors duration-150 group-hover/card:text-[var(--accent-primary)]" title={node.tag}>
+        {node.tag}
+      </p>
+
+      <div className="flex items-center justify-between pt-3 border-t border-[var(--border-secondary)]">
+        <div className="flex items-center gap-2">
+          <span className="px-1.5 py-0.5 bg-[var(--bg-elevated)] rounded text-[10px] font-mono text-[var(--text-muted)]">
+            {protocolLabel}
+          </span>
+          <span className="text-[10px] text-[var(--text-faint)] truncate max-w-[80px]">
+            {node.server}
+          </span>
+        </div>
+
+        <div
+          className="relative"
+          data-menu-container
+          onClick={(e) => e.stopPropagation()}
+        >
+          <button
+            onClick={() => onToggleMenu(isMenuOpen ? null : (node.tag ?? null))}
+            className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[var(--bg-elevated)] transition-colors"
+          >
+            <MoreVertical className="w-4 h-4 text-[var(--text-muted)]" />
+          </button>
+
+          {isMenuOpen && (
+            <div className="floating-surface absolute right-0 top-9 z-[100] w-24 p-1.5">
+              <button
+                onClick={() => onEdit(node)}
+                className="w-full rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] flex items-center gap-2 transition-colors"
+              >
+                <Edit3 className="w-3.5 h-3.5 shrink-0" />
+                <span>编辑</span>
+              </button>
+              <button
+                onClick={() => onExport(node)}
+                className="w-full rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] flex items-center gap-2 transition-colors"
+              >
+                <Share2 className="w-3.5 h-3.5 shrink-0" />
+                <span>导出</span>
+              </button>
+              <button
+                onClick={() => node.tag && onTestLatency(node.tag)}
+                className="w-full rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] flex items-center gap-2 transition-colors"
+              >
+                <Zap className="w-3.5 h-3.5 shrink-0" />
+                <span>延迟</span>
+              </button>
+              <div className="my-1 mx-2 border-t border-[var(--border-secondary)]" />
+              <button
+                onClick={() => onDelete(node)}
+                className="w-full rounded-lg px-3 py-2 text-xs text-[var(--status-error)] hover:bg-[var(--status-error)]/10 flex items-center gap-2 transition-colors"
+              >
+                <Trash2 className="w-3.5 h-3.5 shrink-0" />
+                <span>删除</span>
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+})
 
 export default function Nodes() {
   const {
@@ -78,6 +254,10 @@ export default function Nodes() {
   const { profiles, loadProfiles } = useProfiles()
   const [activeProfileId, setActiveProfileId] = useState<string | null>(null)
   const toast = useToast()
+  const scrollContainerRef = useRef<HTMLDivElement>(null)
+  const gridRef = useRef<HTMLDivElement>(null)
+  const [rowHeight, setRowHeight] = useState(DEFAULT_CARD_ROW_HEIGHT)
+  const [scrollState, setScrollState] = useState({ scrollTop: 0, viewportHeight: 640 })
 
   const loadProfilesSafe = useCallback(async () => {
     try {
@@ -142,53 +322,20 @@ export default function Nodes() {
     return result
   }, [nodes, searchText, sortMode, nodeFilter])
 
-  const getProtocolDisplay = (type?: string) => {
-    const map: Record<string, string> = {
-      shadowsocks: 'SS',
-      vmess: 'VMess',
-      vless: 'VLESS',
-      trojan: 'Trojan',
-      hysteria: 'Hysteria',
-      hysteria2: 'Hy2',
-      tuic: 'TUIC',
-      http: 'HTTP',
-      socks: 'SOCKS5'
-    }
-    return map[type?.toLowerCase() || ''] || type?.toUpperCase() || 'Unknown'
-  }
+  const handleSelectNode = useCallback((tag: string) => {
+    void selectNode(tag)
+  }, [selectNode])
 
-  const getLatencyColor = (latency?: number | null, status?: NodeLatencyStatus, isTimeout?: boolean) => {
-    const effectiveStatus = status ?? (isTimeout ? 'timeout' : undefined)
-    if (effectiveStatus === 'timeout') return 'text-red-400'
-    if (effectiveStatus === 'controller_unavailable') return 'text-orange-400'
-    if (effectiveStatus === 'proxy_failed') return 'text-red-400'
-    if (effectiveStatus === 'local_test_failed') return 'text-purple-400'
-    if (!latency || latency < 0) return 'text-text-muted'
-    if (latency < 500) return 'text-green-400'
-    if (latency < 1500) return 'text-yellow-400'
-    return 'text-red-400'
-  }
-
-  const getLatencyDisplay = (node: NodeItem) => {
-    const effectiveStatus = node.latencyStatus ?? (node.isTimeout ? 'timeout' : undefined)
-    if (effectiveStatus === 'timeout') return '超时'
-    if (effectiveStatus === 'controller_unavailable') return '控制器异常'
-    if (effectiveStatus === 'proxy_failed') return '节点失败'
-    if (effectiveStatus === 'local_test_failed') return '本地失败'
-    if (node.latencyMs && node.latencyMs > 0) return `${node.latencyMs}ms`
-    return '延迟'
-  }
-
-  const handleTestSingleNode = async (tag: string) => {
+  const handleTestSingleNode = useCallback((tag: string) => {
     setOpenMenuTag(null)
-    await testNodeLatency(tag)
-  }
+    void testNodeLatency(tag)
+  }, [testNodeLatency])
 
-  const openDeleteModal = (node: NodeItem) => {
+  const openDeleteModal = useCallback((node: NodeItem) => {
     setOpenMenuTag(null)
     setDeleteTarget(node)
     setDeleteModalOpen(true)
-  }
+  }, [])
 
   const handleConfirmDelete = async () => {
     if (!deleteTarget?.tag) return
@@ -206,11 +353,11 @@ export default function Nodes() {
     }
   }
 
-  const handleEdit = (node: NodeItem) => {
+  const handleEdit = useCallback((node: NodeItem) => {
     setOpenMenuTag(null)
     setDetailTarget(node)
     setDetailModalOpen(true)
-  }
+  }, [])
 
   const handleSaveNode = async (originalTag: string, node: SingBoxOutbound) => {
     if (!activeProfileId) throw new Error('当前没有活动配置')
@@ -219,10 +366,10 @@ export default function Nodes() {
     toast.showRestartToast('节点已更新')
   }
 
-  const handleExport = async (node: NodeItem) => {
+  const handleExport = useCallback(async (node: NodeItem) => {
     setOpenMenuTag(null)
     if (!node.tag) return
-    
+
     try {
       const link = await window.api.node.export(node.tag, node)
       await navigator.clipboard.writeText(link)
@@ -230,7 +377,59 @@ export default function Nodes() {
     } catch (error) {
       toast.error(`导出失败：${error instanceof Error ? error.message : String(error)}`)
     }
-  }
+  }, [toast])
+
+  // 大节点列表虚拟滚动窗口计算，实测首张卡片高度避免任意 DPI 下滚动偏移或裁切
+  const shouldVirtualize = filteredNodes.length > VIRTUALIZE_THRESHOLD
+  useEffect(() => {
+    if (!shouldVirtualize) return
+    const firstCard = gridRef.current?.firstElementChild as HTMLElement | null
+    if (!firstCard) return
+    const measured = Math.round(firstCard.getBoundingClientRect().height) + GRID_ROW_GAP
+    if (measured > 60 && Math.abs(measured - rowHeight) > 1) {
+      setRowHeight(measured)
+    }
+  }, [shouldVirtualize, filteredNodes.length, rowHeight])
+
+  useEffect(() => {
+    const el = scrollContainerRef.current
+    if (!el || !shouldVirtualize) return
+    let rafId = 0
+    const syncViewport = () => {
+      rafId = 0
+      setScrollState((prev) => (
+        prev.scrollTop === el.scrollTop && prev.viewportHeight === el.clientHeight
+          ? prev
+          : { scrollTop: el.scrollTop, viewportHeight: el.clientHeight || 640 }
+      ))
+    }
+    syncViewport()
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(syncViewport)
+    }
+    el.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId)
+      el.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [shouldVirtualize])
+
+  const virtualWindow = useMemo(() => {
+    if (!shouldVirtualize) {
+      return { visibleNodes: filteredNodes, topSpacer: 0, bottomSpacer: 0 }
+    }
+    const totalRows = Math.ceil(filteredNodes.length / GRID_COLUMNS)
+    const startRow = Math.max(0, Math.floor(scrollState.scrollTop / rowHeight) - VIRTUAL_OVERSCAN_ROWS)
+    const visibleRowCount = Math.ceil(scrollState.viewportHeight / rowHeight) + VIRTUAL_OVERSCAN_ROWS * 2
+    const endRow = Math.min(totalRows, startRow + visibleRowCount)
+    return {
+      visibleNodes: filteredNodes.slice(startRow * GRID_COLUMNS, endRow * GRID_COLUMNS),
+      topSpacer: startRow * rowHeight,
+      bottomSpacer: Math.max(0, (totalRows - endRow) * rowHeight)
+    }
+  }, [filteredNodes, shouldVirtualize, scrollState, rowHeight])
 
   const handleAddNode = async (link: string, target: { type: 'existing'; profileId: string } | { type: 'new'; profileName: string }) => {
     try {
@@ -333,7 +532,7 @@ export default function Nodes() {
         ))}
       </div>
 
-      <div className="flex-1 overflow-auto">
+      <div ref={scrollContainerRef} className="flex-1 overflow-auto">
         {filteredNodes.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center">
             <div className="w-20 h-20 rounded-3xl bg-[var(--bg-elevated)] flex items-center justify-center mb-4">
@@ -343,129 +542,23 @@ export default function Nodes() {
             <p className="text-sm text-[var(--text-faint)] mt-1">导入订阅以开始使用</p>
           </div>
         ) : (
-          <div className="grid grid-cols-4 gap-5">
-            {filteredNodes.map((node) => (
-              <motion.div
-                key={node.tag}
-                whileTap={{ scale: 0.99 }}
-                transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                onClick={() => node.tag && selectNode(node.tag)}
-                className={cn(
-                  'group/card glass-card p-5 rounded-2xl cursor-pointer relative',
-                  activeNodeTag === node.tag && 'border-[var(--accent-primary)]/50 bg-[var(--accent-muted)]',
-                  openMenuTag === node.tag ? 'z-50' : 'z-0'
-                )}
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center gap-2">
-                    <div className="w-5 h-5 relative">
-                      <AnimatePresence>
-                        {activeNodeTag === node.tag && (
-                          <motion.div
-                            initial={{ scale: 0.6, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0.6, opacity: 0 }}
-                            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                            className="absolute inset-0 rounded-full bg-[var(--accent-primary)] flex items-center justify-center"
-                          >
-                            <Check className="w-3 h-3 text-white" />
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                    <span className="px-2.5 py-1 bg-[var(--bg-elevated)] rounded-lg text-xs font-bold text-[var(--text-primary)]">
-                      {getProtocolDisplay(node.type)}
-                    </span>
-                  </div>
-                  {node.isTesting ? (
-                    <Loader2 className="w-4 h-4 text-[var(--accent-primary)] animate-spin" />
-                  ) : (
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        if (node.tag) {
-                          handleTestSingleNode(node.tag)
-                        }
-                      }}
-                      className={cn(
-                        'text-xs font-bold font-mono flex items-center gap-1 px-2 py-1 rounded-lg transition-all duration-200',
-                        'hover:bg-[var(--bg-elevated)] active:scale-95',
-                        getLatencyColor(node.latencyMs, node.latencyStatus, node.isTimeout)
-                      )}
-                    >
-                      <Zap className="w-3 h-3" />
-                      {getLatencyDisplay(node)}
-                    </button>
-                  )}
-                </div>
-
-                <p className="text-sm font-semibold text-[var(--text-primary)] truncate mb-3 transition-colors duration-200 group-hover/card:text-[var(--accent-primary)]" title={node.tag}>
-                  {node.tag}
-                </p>
-
-                <div className="flex items-center justify-between pt-3 border-t border-[var(--border-secondary)]">
-                  <div className="flex items-center gap-2">
-                    <span className="px-1.5 py-0.5 bg-[var(--bg-elevated)] rounded text-[10px] font-mono text-[var(--text-muted)]">
-                      {getProtocolDisplay(node.type)}
-                    </span>
-                    <span className="text-[10px] text-[var(--text-faint)] truncate max-w-[80px]">
-                      {node.server}
-                    </span>
-                  </div>
-
-                  <div 
-                    className="relative"
-                    data-menu-container
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <button
-                      onClick={() => setOpenMenuTag(openMenuTag === node.tag ? null : (node.tag ?? null))}
-                      className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-[var(--bg-elevated)] transition-colors"
-                    >
-                      <MoreVertical className="w-4 h-4 text-[var(--text-muted)]" />
-                    </button>
-
-                    <div
-                      className={`floating-surface absolute right-0 top-9 z-[100] w-24 p-1.5 transition-opacity duration-150 ${
-                        openMenuTag === node.tag
-                          ? 'opacity-100 pointer-events-auto'
-                          : 'opacity-0 pointer-events-none'
-                      }`}
-                    >
-                      <button
-                        onClick={() => handleEdit(node)}
-                        className="w-full rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] flex items-center gap-2 transition-colors"
-                      >
-                        <Edit3 className="w-3.5 h-3.5 shrink-0" />
-                        <span>编辑</span>
-                      </button>
-                      <button
-                        onClick={() => handleExport(node)}
-                        className="w-full rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] flex items-center gap-2 transition-colors"
-                      >
-                        <Share2 className="w-3.5 h-3.5 shrink-0" />
-                        <span>导出</span>
-                      </button>
-                      <button
-                        onClick={() => node.tag && handleTestSingleNode(node.tag)}
-                        className="w-full rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] flex items-center gap-2 transition-colors"
-                      >
-                        <Zap className="w-3.5 h-3.5 shrink-0" />
-                        <span>延迟</span>
-                      </button>
-                      <div className="my-1 mx-2 border-t border-[var(--border-secondary)]" />
-                      <button
-                        onClick={() => openDeleteModal(node)}
-                        className="w-full rounded-lg px-3 py-2 text-xs text-[var(--status-error)] hover:bg-[var(--status-error)]/10 flex items-center gap-2 transition-colors"
-                      >
-                        <Trash2 className="w-3.5 h-3.5 shrink-0" />
-                        <span>删除</span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+          <div style={shouldVirtualize ? { paddingTop: virtualWindow.topSpacer, paddingBottom: virtualWindow.bottomSpacer } : undefined}>
+            <div ref={gridRef} className="grid grid-cols-4 gap-5">
+              {virtualWindow.visibleNodes.map((node) => (
+                <NodeCard
+                  key={node.tag}
+                  node={node}
+                  isActive={activeNodeTag === node.tag}
+                  isMenuOpen={openMenuTag === node.tag}
+                  onSelect={handleSelectNode}
+                  onTestLatency={handleTestSingleNode}
+                  onToggleMenu={setOpenMenuTag}
+                  onEdit={handleEdit}
+                  onExport={handleExport}
+                  onDelete={openDeleteModal}
+                />
+              ))}
+            </div>
           </div>
         )}
       </div>

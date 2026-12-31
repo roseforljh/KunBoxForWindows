@@ -39,8 +39,13 @@ export const useConnectionStore = create<ConnectionState>((set, get) => ({
 
   setState: (state) => set((prev) => (
     state === 'idle' || state === 'error'
-      ? { state, traffic: null, trafficHistory: [] }
-      : { state, traffic: prev.traffic, trafficHistory: prev.trafficHistory }
+      ? { state, traffic: null, trafficHistory: [], needsRestart: state === 'idle' ? false : prev.needsRestart }
+      : {
+          state,
+          traffic: prev.traffic,
+          trafficHistory: prev.trafficHistory,
+          needsRestart: state === 'connected' && prev.state === 'connecting' ? false : prev.needsRestart
+        }
   )),
   setTraffic: (traffic) => set((prev) => ({
     traffic,

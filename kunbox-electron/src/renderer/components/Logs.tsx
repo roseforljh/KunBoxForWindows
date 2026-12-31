@@ -1,6 +1,36 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { Trash2, FileText, Search } from 'lucide-react'
+import type { LogEntry } from '@shared/types'
 import { useLogsStore } from '../stores/logsStore'
+
+// 复用单一 Intl.DateTimeFormat 实例，避免每次渲染数百条日志反复构造本地化格式化器
+const timeFormatter = new Intl.DateTimeFormat('zh-CN', {
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit'
+})
+
+function getLevelColor(level: string): string {
+  switch (level) {
+    case 'error': return 'text-status-error'
+    case 'warn': return 'text-status-warning'
+    case 'info': return 'text-status-success'
+    default: return 'text-text-muted'
+  }
+}
+
+const LogRow = memo(function LogRow({ log }: { log: LogEntry }) {
+  return (
+    <div className="py-1.5 flex gap-3 hover:bg-[var(--bg-hover)] rounded px-2 -mx-2">
+      <span className="text-[var(--text-faint)] shrink-0">{timeFormatter.format(log.timestamp)}</span>
+      <span className={`shrink-0 uppercase font-bold ${getLevelColor(log.level)}`}>
+        [{log.level.padEnd(5)}]
+      </span>
+      <span className="text-[var(--text-secondary)] shrink-0">[{log.tag}]</span>
+      <span className="text-[var(--text-primary)] break-all">{log.message}</span>
+    </div>
+  )
+})
 
 export default function Logs() {
   const { logs, logsEnabled, clearLogs } = useLogsStore()
@@ -36,23 +66,6 @@ export default function Logs() {
       containerRef.current.scrollTop = containerRef.current.scrollHeight
     }
   }, [logs])
-
-  const getLevelColor = (level: string) => {
-    switch (level) {
-      case 'error': return 'text-status-error'
-      case 'warn': return 'text-status-warning'
-      case 'info': return 'text-status-success'
-      default: return 'text-text-muted'
-    }
-  }
-
-  const formatTime = (timestamp: number) => {
-    return new Date(timestamp).toLocaleTimeString('zh-CN', {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit'
-    })
-  }
 
   return (
     <div className="h-full flex flex-col px-6 pb-6">
@@ -104,14 +117,7 @@ export default function Logs() {
           </div>
         ) : (
           filteredLogs.map((log, index) => (
-            <div key={`${log.timestamp}-${index}-${log.tag}`} className="py-1.5 flex gap-3 hover:bg-[var(--bg-hover)] rounded px-2 -mx-2">
-              <span className="text-[var(--text-faint)] shrink-0">{formatTime(log.timestamp)}</span>
-              <span className={`shrink-0 uppercase font-bold ${getLevelColor(log.level)}`}>
-                [{log.level.padEnd(5)}]
-              </span>
-              <span className="text-[var(--text-secondary)] shrink-0">[{log.tag}]</span>
-              <span className="text-[var(--text-primary)] break-all">{log.message}</span>
-            </div>
+            <LogRow key={`${log.timestamp}-${index}-${log.tag}`} log={log} />
           ))
         )}
       </div>

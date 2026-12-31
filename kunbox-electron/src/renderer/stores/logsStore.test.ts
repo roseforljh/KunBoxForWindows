@@ -33,6 +33,12 @@ beforeEach(() => {
         },
         settings: { get: () => settings },
       },
+      setTimeout: (callback: () => void) => {
+        const id = ++nextTimerId
+        timers.set(id, callback)
+        return id
+      },
+      clearTimeout: (id: number) => timers.delete(id),
       setInterval: (callback: () => void) => {
         const id = ++nextTimerId
         timers.set(id, callback)
@@ -65,7 +71,10 @@ function emit(message: string) {
 }
 
 function flush() {
-  for (const callback of timers.values()) callback()
+  for (const [id, callback] of [...timers.entries()]) {
+    timers.delete(id)
+    callback()
+  }
 }
 
 function toggle(enabled: boolean) {
@@ -153,6 +162,18 @@ test('cleanup flushes pending logs and prevents late callbacks from adding entri
   assert.equal(timers.size, 0)
   assert.equal(useLogsStore.getState().logsEnabled, true)
   assert.deepEqual(useLogsStore.getState().logs.map((log) => log.message), ['pending at cleanup'])
+})
+
+test('does not schedule idle timers when no logs arrive', () => {
+  start()
+  assert.equal(timers.size, 0)
+  emit('first')
+  assert.equal(timers.size, 1)
+  emit('second')
+  assert.equal(timers.size, 1)
+  flush()
+  assert.equal(timers.size, 0)
+  assert.deepEqual(useLogsStore.getState().logs.map((log) => log.message), ['first', 'second'])
 })
 
 test('bursts retain only the newest 500 entries across batches', () => {

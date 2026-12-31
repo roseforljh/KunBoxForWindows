@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { memo, useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Download, Upload, Wifi, Server, Play, Square, RotateCw, Zap, Loader2, AlertTriangle } from 'lucide-react'
 import { useConnectionStore } from '../stores/connectionStore'
@@ -6,7 +6,6 @@ import { useShallow } from 'zustand/react/shallow'
 import { useNodesStore } from '../stores/nodesStore'
 import { formatBytes, formatDuration, cn } from '../lib/utils'
 import { useToast } from './ui/Toast'
-import { useManagedTimeouts } from '../lib/useManagedTimeouts'
 import { resolveActiveProfile, useProfiles } from '../lib/useProfiles'
 import type { AppSettings, HealthEvent, HealthEventKind, HealthStatus } from '../../shared/types'
 
@@ -64,11 +63,10 @@ export default function Dashboard() {
   )
   const [isAnimating, setIsAnimating] = useState(false)
   const { profiles, activeProfileId, loadProfiles } = useProfiles()
-  const [isTesting, setIsTesting] = useState(false)
+  const isTesting = activeNode?.isTesting
   const [localPort, setLocalPort] = useState<number | null>(null)
   const errorToastGuardRef = useRef(false)
   const toast = useToast()
-  const { setManagedTimeout } = useManagedTimeouts()
 
   const isOn = state === 'connected'
   const isConnecting = state === 'connecting'
@@ -173,10 +171,6 @@ export default function Dashboard() {
           } else {
             toast.success('已连接')
           }
-          // Auto test latency after connect
-          setManagedTimeout(() => {
-            void testLatency()
-          }, 1000)
         } else {
           toast.clear()
           toast.error(result.error || '连接失败')
@@ -201,7 +195,6 @@ export default function Dashboard() {
         } else {
           toast.success('已重新连接')
         }
-        testLatency()
       } else {
         toast.clear()
         toast.error(result.error || '重启失败')
@@ -213,26 +206,15 @@ export default function Dashboard() {
     }
   }
 
-  const testLatency = useCallback(async () => {
-    if (isTesting || !activeNodeTag) return
-
-    setIsTesting(true)
-    try {
-      await testNodeLatency(activeNodeTag)
-    } catch {
-      // Error handled in store
-    } finally {
-      setIsTesting(false)
-    }
-  }, [isTesting, activeNodeTag, testNodeLatency])
-
-  // Auto test latency when connected and node has no latency
+  // 连接或换节点只触发一次；失败后由用户主动重试。
   useEffect(() => {
-    if (isConnected && activeNodeTag && currentLatency === null && !isTesting) {
-      const timer = setTimeout(() => testLatency(), 1000)
-      return () => clearTimeout(timer)
-    }
-  }, [isConnected, activeNodeTag, currentLatency, isTesting, testLatency])
+    if (!isConnected || !activeNodeTag) return
+    const timer = setTimeout(() => {
+      const node = useNodesStore.getState().nodes.find(n => n.tag === activeNodeTag)
+      if (node && !node.latencyStatus && !node.isTesting) void testNodeLatency(activeNodeTag)
+    }, 1000)
+    return () => clearTimeout(timer)
+  }, [isConnected, activeNodeTag, testNodeLatency])
 
   // Show backend error details once when state changes to error
   useEffect(() => {
@@ -338,14 +320,19 @@ export default function Dashboard() {
           <div className="hidden lg:block w-px h-24 bg-[var(--border-primary)]" />
 
           <div className="flex-1 grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="text-center cursor-pointer" onClick={() => testLatency()}>
+            <button
+              type="button"
+              className="text-center cursor-pointer"
+              disabled={isTesting || !activeNodeTag}
+              onClick={() => activeNodeTag && void testNodeLatency(activeNodeTag)}
+            >
               <div className={`text-3xl font-bold ${getLatencyColor(currentLatency)}`}>
                 {isTesting ? (
                   <Loader2 className="w-8 h-8 animate-spin mx-auto" />
                 ) : currentLatency !== null ? (
                   <>{currentLatency}<span className="text-base font-normal">ms</span></>
                 ) : isConnected ? (
-                  <span className="text-lg">测试中...</span>
+                  <span className="text-lg">{activeNode?.latencyStatus === 'timeout' ? '超时' : '点击测速'}</span>
                 ) : (
                   '-'
                 )}
@@ -354,7 +341,7 @@ export default function Dashboard() {
                 <Zap className="w-3 h-3" />
                 延迟
               </div>
-            </div>
+            </button>
             <StatValue 
               value={isConnected ? formatDuration(traffic?.duration || 0) : '-'} 
               label="运行时间" 
@@ -584,7 +571,7 @@ function ProxyToggle({
   )
 }
 
-function HealthGauge({ score, label }: { score: number; label: string }) {
+const HealthGauge = memo(function HealthGauge({ score, label }: { score: number; label: string }) {
   const color = score >= 80 ? 'var(--accent-primary)' : score >= 50 ? '#f59e0b' : '#ef4444'
   const circumference = 2 * Math.PI * 40
   const strokeDashoffset = circumference - (score / 100) * circumference
@@ -623,9 +610,9 @@ function HealthGauge({ score, label }: { score: number; label: string }) {
       <span className="text-xs text-[var(--text-muted)] mt-2">{label}</span>
     </div>
   )
-}
+})
 
-function ProgressBar({ value, label, color }: { value: number; label: string; color: string }) {
+const ProgressBar = memo(function ProgressBar({ value, label, color }: { value: number; label: string; color: string }) {
   const displayValue = Math.round(value)
   return (
     <div className="flex items-center gap-2">
@@ -640,9 +627,9 @@ function ProgressBar({ value, label, color }: { value: number; label: string; co
       </span>
     </div>
   )
-}
+})
 
-function StatValue({ value, unit, label, accent }: { value: string; unit?: string; label: string; accent?: boolean }) {
+const StatValue = memo(function StatValue({ value, unit, label, accent }: { value: string; unit?: string; label: string; accent?: boolean }) {
   return (
     <div className="text-center">
       <div className={`text-3xl font-bold ${accent ? 'text-[var(--accent-primary)]' : 'text-[var(--text-primary)]'}`}>
@@ -654,9 +641,9 @@ function StatValue({ value, unit, label, accent }: { value: string; unit?: strin
       </div>
     </div>
   )
-}
+})
 
-function MetricCard({
+const MetricCard = memo(function MetricCard({
   icon,
   title,
   value,
@@ -689,9 +676,9 @@ function MetricCard({
       )}
     </div>
   )
-}
+})
 
-function TrafficItem({ 
+const TrafficItem = memo(function TrafficItem({ 
   icon: Icon, 
   label, 
   value,
@@ -723,63 +710,73 @@ function TrafficItem({
       </div>
     </div>
   )
-}
+})
 
-function TrafficChart({ data }: { data: { download: number; upload: number }[] }) {
-  const POINTS = 40
-  const padCount = Math.max(0, POINTS - data.length)
-  const padded = data.length > 0
-    ? [...Array.from({ length: padCount }, () => ({ download: 0, upload: 0 })), ...data.slice(-POINTS)]
-    : Array.from({ length: POINTS }, () => ({ download: 0, upload: 0 }))
-
-  const downloadData = padded.map(d => d.download)
-  const uploadData = padded.map(d => d.upload)
-
-  const rawMax = Math.max(...downloadData, ...uploadData, 0)
-  const maxValue = rawMax > 0 ? rawMax * 1.18 : 1024
+// 单次计算曲线与面积路径，并移除每帧重算的 SVG feGaussianBlur 滤镜以降低实时监控 GPU/CPU 占用
+const TrafficChart = memo(function TrafficChart({ data }: { data: { download: number; upload: number }[] }) {
   const width = 600
   const height = 136
   const padTop = 12
   const padBottom = 4
   const plotHeight = height - padTop - padBottom
 
-  const toPoints = (values: number[]) => values.map((value, index) => ({
-    x: (index / (values.length - 1)) * width,
-    y: padTop + plotHeight - (Math.min(value, maxValue) / maxValue) * plotHeight
-  }))
-
-  const createSmoothPath = (values: number[]) => {
-    const pts = toPoints(values)
-    if (pts.length < 2) return ''
-    let d = `M ${pts[0].x.toFixed(2)} ${pts[0].y.toFixed(2)}`
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[i]
-      const p1 = pts[i + 1]
-      const cx = ((p0.x + p1.x) / 2).toFixed(2)
-      d += ` C ${cx} ${p0.y.toFixed(2)}, ${cx} ${p1.y.toFixed(2)}, ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`
+  const chart = useMemo(() => {
+    const POINTS = 40
+    const padCount = Math.max(0, POINTS - data.length)
+    const slice = data.slice(-POINTS)
+    const downloads = new Array<number>(POINTS).fill(0)
+    const uploads = new Array<number>(POINTS).fill(0)
+    let rawMax = 0
+    for (let i = 0; i < slice.length; i++) {
+      const dl = slice[i].download
+      const ul = slice[i].upload
+      downloads[padCount + i] = dl
+      uploads[padCount + i] = ul
+      if (dl > rawMax) rawMax = dl
+      if (ul > rawMax) rawMax = ul
     }
-    return d
-  }
 
-  const createAreaPath = (values: number[]) => {
-    const linePath = createSmoothPath(values)
-    if (!linePath) return ''
+    const maxValue = rawMax > 0 ? rawMax * 1.18 : 1024
     const baseY = (padTop + plotHeight).toFixed(2)
-    return `${linePath} L ${width} ${baseY} L 0 ${baseY} Z`
-  }
 
-  const downloadPoints = toPoints(downloadData)
-  const uploadPoints = toPoints(uploadData)
-  const lastDownload = downloadPoints[downloadPoints.length - 1]
-  const lastUpload = uploadPoints[uploadPoints.length - 1]
+    const buildPaths = (values: number[]) => {
+      let line = ''
+      let prevX = 0
+      let prevY = 0
+      for (let i = 0; i < values.length; i++) {
+        const x = (i / (values.length - 1)) * width
+        const y = padTop + plotHeight - (Math.min(values[i], maxValue) / maxValue) * plotHeight
+        if (i === 0) {
+          line = `M ${x.toFixed(2)} ${y.toFixed(2)}`
+        } else {
+          const cx = ((prevX + x) / 2).toFixed(2)
+          line += ` C ${cx} ${prevY.toFixed(2)}, ${cx} ${y.toFixed(2)}, ${x.toFixed(2)} ${y.toFixed(2)}`
+        }
+        prevX = x
+        prevY = y
+      }
+      return {
+        line,
+        area: `${line} L ${width} ${baseY} L 0 ${baseY} Z`,
+        lastY: prevY
+      }
+    }
+
+    return {
+      maxValue,
+      download: buildPaths(downloads),
+      upload: buildPaths(uploads)
+    }
+  }, [data, plotHeight])
+
   const hasTraffic = data.length > 0
 
   return (
     <div className="relative h-36 select-none">
       {hasTraffic && (
         <div className="pointer-events-none absolute inset-y-1 left-0 z-10 flex flex-col justify-between text-[10px] font-mono text-[var(--text-dim)] opacity-75">
-          <span>{formatBytes(maxValue)}/s</span>
-          <span>{formatBytes(maxValue / 2)}/s</span>
+          <span>{formatBytes(chart.maxValue)}/s</span>
+          <span>{formatBytes(chart.maxValue / 2)}/s</span>
           <span>0 B/s</span>
         </div>
       )}
@@ -800,20 +797,6 @@ function TrafficChart({ data }: { data: { download: number; upload: number }[] }
             <stop offset="65%" stopColor="#f59e0b" stopOpacity="0.05" />
             <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
           </linearGradient>
-          <filter id="glowDownload" x="-10%" y="-20%" width="120%" height="140%">
-            <feGaussianBlur stdDeviation="2.2" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-          <filter id="glowUpload" x="-10%" y="-20%" width="120%" height="140%">
-            <feGaussianBlur stdDeviation="2.2" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
         </defs>
 
         {[0, 0.5, 1].map((ratio) => {
@@ -833,41 +816,39 @@ function TrafficChart({ data }: { data: { download: number; upload: number }[] }
           )
         })}
 
-        <path d={createAreaPath(uploadData)} fill="url(#uploadGradient)" />
+        <path d={chart.upload.area} fill="url(#uploadGradient)" />
         <path
-          d={createSmoothPath(uploadData)}
+          d={chart.upload.line}
           fill="none"
           stroke="#f59e0b"
           strokeWidth="1.75"
           strokeLinecap="round"
           strokeLinejoin="round"
           vectorEffect="non-scaling-stroke"
-          filter="url(#glowUpload)"
         />
 
-        <path d={createAreaPath(downloadData)} fill="url(#downloadGradient)" />
+        <path d={chart.download.area} fill="url(#downloadGradient)" />
         <path
-          d={createSmoothPath(downloadData)}
+          d={chart.download.line}
           fill="none"
           stroke="#10b981"
           strokeWidth="1.75"
           strokeLinecap="round"
           strokeLinejoin="round"
           vectorEffect="non-scaling-stroke"
-          filter="url(#glowDownload)"
         />
       </svg>
 
-      {hasTraffic && lastDownload && (
+      {hasTraffic && (
         <div
           className="pointer-events-none absolute right-0 w-2 h-2 -mr-1 -mt-1 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.9)] transition-[top] duration-300"
-          style={{ top: `${(lastDownload.y / height) * 100}%` }}
+          style={{ top: `${(chart.download.lastY / height) * 100}%` }}
         />
       )}
-      {hasTraffic && lastUpload && (
+      {hasTraffic && (
         <div
           className="pointer-events-none absolute right-0 w-2 h-2 -mr-1 -mt-1 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.9)] transition-[top] duration-300"
-          style={{ top: `${(lastUpload.y / height) * 100}%` }}
+          style={{ top: `${(chart.upload.lastY / height) * 100}%` }}
         />
       )}
 
@@ -878,4 +859,4 @@ function TrafficChart({ data }: { data: { download: number; upload: number }[] }
       )}
     </div>
   )
-}
+})

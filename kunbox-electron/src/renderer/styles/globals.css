@@ -168,98 +168,31 @@
     transition: background-color 0.4s ease, color 0.3s ease;
   }
 
+  /* 静态径向渐变氛围背景：去除 4 个 400~600px 元素的实时 filter:blur(80~100px) 无限重绘动画，大幅降低 GPU 显存与合成开销 */
   .bokeh-bg {
     position: fixed;
     inset: 0;
     overflow: hidden;
     z-index: -1;
-    background: radial-gradient(circle at 50% 50%, #0a0a0a 0%, #050505 100%);
+    pointer-events: none;
+    contain: strict;
+    background:
+      radial-gradient(600px circle at 85% 5%, rgba(59, 130, 246, 0.08), transparent 65%),
+      radial-gradient(500px circle at 10% 90%, rgba(139, 92, 246, 0.06), transparent 65%),
+      radial-gradient(550px circle at 45% 40%, rgba(20, 184, 166, 0.06), transparent 65%),
+      radial-gradient(circle at 50% 50%, #0a0a0a 0%, #050505 100%);
   }
 
   .light .bokeh-bg {
-    background: linear-gradient(
-      160deg,
-      #ede9e0 0%,
-      #e8e4db 35%,
-      #e0dcd3 65%,
-      #e5e1d8 100%
-    );
-  }
-
-  .bokeh-bg::before,
-  .bokeh-bg::after {
-    content: "";
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.6;
-    animation: bokeh-float 25s ease-in-out infinite;
-  }
-
-  .bokeh-bg::before {
-    width: 500px;
-    height: 500px;
-    top: -150px;
-    right: -100px;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 60%);
-  }
-
-  .bokeh-bg::after {
-    width: 400px;
-    height: 400px;
-    bottom: -100px;
-    left: -80px;
-    animation-delay: -12s;
-    background: radial-gradient(circle, rgba(139, 92, 246, 0.06) 0%, transparent 60%);
-  }
-
-  .light .bokeh-bg::before {
-    background: radial-gradient(circle, rgba(122, 158, 126, 0.08) 0%, rgba(122, 158, 126, 0.03) 40%, transparent 70%);
-  }
-
-  .light .bokeh-bg::after {
-    background: radial-gradient(circle, rgba(168, 180, 196, 0.07) 0%, rgba(168, 180, 196, 0.02) 40%, transparent 70%);
+    background:
+      radial-gradient(600px circle at 85% 5%, rgba(122, 158, 126, 0.1), transparent 65%),
+      radial-gradient(500px circle at 10% 90%, rgba(168, 180, 196, 0.09), transparent 65%),
+      radial-gradient(550px circle at 45% 40%, rgba(212, 184, 150, 0.1), transparent 65%),
+      linear-gradient(160deg, #f7f5f0 0%, #f2efe8 35%, #ede9e0 65%, #f5f2eb 100%);
   }
 
   .bokeh-blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(100px);
-    opacity: 0.4;
-    animation: bokeh-float 30s ease-in-out infinite;
-  }
-
-  .bokeh-blob-1 {
-    width: 600px;
-    height: 600px;
-    top: 20%;
-    left: 30%;
-    background: radial-gradient(circle, rgba(20, 184, 166, 0.08) 0%, transparent 60%);
-    animation-delay: -5s;
-  }
-
-  .bokeh-blob-2 {
-    width: 450px;
-    height: 450px;
-    bottom: 10%;
-    right: 20%;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, transparent 60%);
-    animation-delay: -15s;
-  }
-
-  .light .bokeh-blob-1 {
-    background: radial-gradient(circle, rgba(212, 184, 150, 0.1) 0%, rgba(212, 184, 150, 0.03) 40%, transparent 70%);
-  }
-
-  .light .bokeh-blob-2 {
-    background: radial-gradient(circle, rgba(122, 158, 126, 0.06) 0%, rgba(122, 158, 126, 0.02) 40%, transparent 70%);
-  }
-
-  @keyframes bokeh-float {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    25% { transform: translate(30px, -30px) scale(1.05); }
-    50% { transform: translate(-20px, 20px) scale(0.95); }
-    75% { transform: translate(20px, 10px) scale(1.02); }
+    display: none;
   }
 
   /* Custom scrollbar */
@@ -294,6 +227,32 @@
     border: 1px solid var(--floating-surface-border);
     border-radius: 12px;
     box-shadow: var(--floating-surface-shadow);
+  }
+
+  /* 大列表轻量卡片：不创建每卡片独立 backdrop-filter 合成层，避免数百节点时 GPU 显存暴涨与滚动掉帧 */
+  .node-card {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    transition: background-color 0.16s var(--ease-out-expo), border-color 0.16s var(--ease-out-expo), transform 0.12s var(--ease-out-expo);
+    contain: layout style;
+  }
+
+  .node-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--glass-border-hover);
+  }
+
+  .light .node-card {
+    background: rgba(247, 245, 240, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(166, 160, 148, 0.1);
+  }
+
+  .light .node-card:hover {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: rgba(122, 158, 126, 0.25);
   }
 
   /* Glass Card */
@@ -584,122 +543,8 @@
   }
 }
 
-/* ===== Bokeh Background Animation ===== */
+/* ===== Utility Effects ===== */
 @layer utilities {
-  .bokeh-bg {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    z-index: -1;
-  }
-
-  .dark .bokeh-bg {
-    background: radial-gradient(circle at 50% 50%, #0a0a0a 0%, #050505 100%);
-  }
-
-  .light .bokeh-bg {
-    background: linear-gradient(160deg, #f7f5f0 0%, #f2efe8 35%, #ede9e0 65%, #f5f2eb 100%);
-  }
-
-  .bokeh-bg::before,
-  .bokeh-bg::after {
-    content: '';
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.6;
-    animation: bokeh-float 25s ease-in-out infinite;
-  }
-
-  .dark .bokeh-bg::before {
-    width: 500px;
-    height: 500px;
-    top: -150px;
-    right: -100px;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 60%);
-  }
-
-  .dark .bokeh-bg::after {
-    width: 400px;
-    height: 400px;
-    bottom: -100px;
-    left: -80px;
-    background: radial-gradient(circle, rgba(139, 92, 246, 0.06) 0%, transparent 60%);
-    animation-delay: -12s;
-  }
-
-  .light .bokeh-bg::before {
-    width: 500px;
-    height: 500px;
-    top: -150px;
-    right: -100px;
-    background: radial-gradient(circle, rgba(122, 158, 126, 0.08) 0%, rgba(122, 158, 126, 0.03) 40%, transparent 70%);
-  }
-
-  .light .bokeh-bg::after {
-    width: 400px;
-    height: 400px;
-    bottom: -100px;
-    left: -80px;
-    background: radial-gradient(circle, rgba(168, 180, 196, 0.07) 0%, rgba(168, 180, 196, 0.02) 40%, transparent 70%);
-    animation-delay: -12s;
-  }
-
-  .bokeh-blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(100px);
-    opacity: 0.5;
-  }
-
-  .bokeh-blob-1 {
-    width: 350px;
-    height: 350px;
-    top: 40%;
-    left: 25%;
-    animation: bokeh-float 30s ease-in-out infinite reverse;
-  }
-
-  .dark .bokeh-blob-1 {
-    background: radial-gradient(circle, rgba(236, 72, 153, 0.05) 0%, transparent 60%);
-  }
-
-  .light .bokeh-blob-1 {
-    background: radial-gradient(circle, rgba(212, 184, 150, 0.1) 0%, rgba(212, 184, 150, 0.03) 40%, transparent 70%);
-  }
-
-  .bokeh-blob-2 {
-    width: 280px;
-    height: 280px;
-    bottom: 25%;
-    right: 20%;
-    animation: bokeh-float 22s ease-in-out infinite;
-    animation-delay: -8s;
-  }
-
-  .dark .bokeh-blob-2 {
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.04) 0%, transparent 60%);
-  }
-
-  .light .bokeh-blob-2 {
-    background: radial-gradient(circle, rgba(122, 158, 126, 0.06) 0%, rgba(122, 158, 126, 0.02) 40%, transparent 70%);
-  }
-
-  @keyframes bokeh-float {
-    0%, 100% {
-      transform: translate(0, 0) scale(1);
-    }
-    25% {
-      transform: translate(20px, -20px) scale(1.02);
-    }
-    50% {
-      transform: translate(-15px, 15px) scale(0.98);
-    }
-    75% {
-      transform: translate(15px, 8px) scale(1.01);
-    }
-  }
-
   /* Glow effects */
   .glow-accent {
     box-shadow: var(--shadow-glow);
