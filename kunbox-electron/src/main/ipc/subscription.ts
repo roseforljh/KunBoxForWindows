@@ -1,7 +1,7 @@
 import { load as loadYaml } from 'js-yaml'
 import type { SingBoxOutbound } from '../../shared/types'
 import { isProxyType } from '../utils/configGenerator'
-import { parseShareLink } from './shareLink'
+import { normalizeSsPlugin, parseShareLink } from './shareLink'
 
 const RESERVED_OUTBOUND_TAGS = ['PROXY', 'auto', 'direct', 'block'] as const
 
@@ -50,6 +50,9 @@ function parseClashProxies(proxies: unknown[]): SingBoxOutbound[] {
     } else if (rawType === 'shadowsocks' || rawType === 'ss') {
       node.method = p.cipher
       node.password = p.password
+      const plugin = normalizeSsPlugin(p.plugin, p['plugin-opts'])
+      if (!plugin) continue
+      Object.assign(node, plugin)
     } else if (rawType === 'trojan') {
       node.password = p.password
       if (p.sni) node.tls = { enabled: true, server_name: p.sni }

@@ -4,6 +4,32 @@ import type { SingBoxOutbound } from '../../shared/types'
 import { dedupeNodeTags, mergePreservedNodeSettings, parseSubscriptionContent } from './subscription'
 
 describe('parseSubscriptionContent', () => {
+  it('maps Clash SS obfs options to RayBox without renaming v2ray-plugin options', () => {
+    const [obfs, v2ray] = parseSubscriptionContent(`
+proxies:
+  - name: obfs-test
+    type: ss
+    server: ss.example.com
+    port: 8388
+    cipher: aes-256-gcm
+    password: test
+    plugin: obfs
+    plugin-opts: {mode: http, host: cover.example.com}
+  - name: ws-test
+    type: ss
+    server: ws.example.com
+    port: 443
+    cipher: aes-256-gcm
+    password: test
+    plugin: v2ray-plugin
+    plugin-opts: {mode: websocket, host: ws.example.com, tls: true, mux: false}
+`)
+    assert.equal(obfs.plugin, 'obfs-local')
+    assert.equal(obfs.plugin_opts, 'obfs=http;obfs-host=cover.example.com')
+    assert.equal(v2ray.plugin, 'v2ray-plugin')
+    assert.equal(v2ray.plugin_opts, 'mode=websocket;host=ws.example.com;tls;mux=0')
+  })
+
   it('filters out selector, urltest, direct, block, and dns outbounds from sing-box JSON configs', () => {
     const config = {
       outbounds: [

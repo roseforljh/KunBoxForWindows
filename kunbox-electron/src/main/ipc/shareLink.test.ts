@@ -6,6 +6,20 @@ const realityLink =
   'vless://3a32d9dd-bfe5-40a8-8e2e-b51633b0c976@46.149.227.209:18443?encryption=none&flow=xtls-rprx-vision&security=reality&type=tcp&sni=itunes.apple.com&fp=firefox&pbk=PifZEYkM2V4snZoksXX82-NjrX4PWvzBodpIdFgl9FE&sid=b6dd397cbf1b02c1#ru2-direct'
 
 describe('parseShareLink', () => {
+  it('normalizes simple-obfs and preserves SS plugin options across export and re-import', () => {
+    const credentials = Buffer.from('aes-256-gcm:test').toString('base64')
+    const plugin = encodeURIComponent('simple-obfs;mode=tls;host=cover.example.com')
+    const node = parseShareLink(`ss://${credentials}@ss.example.com:8388/?plugin=${plugin}#SS`)
+    assert.ok(node)
+    assert.equal(node.plugin, 'obfs-local')
+    assert.equal(node.plugin_opts, 'obfs=tls;obfs-host=cover.example.com')
+    assert.equal(node.password, 'test')
+    assert.deepEqual(parseShareLink(serializeShareLink(node)), node)
+    const escaped = { ...node, password: 'a:b?', plugin_opts: 'obfs=http;obfs-host=a\\;host=b' }
+    assert.deepEqual(parseShareLink(serializeShareLink(escaped)), escaped)
+    assert.equal(parseShareLink(`ss://${credentials}@ss.example.com:8388/?plugin=unsupported`), null)
+  })
+
   it('keeps reality/utls/flow so a REALITY node can actually connect', () => {
     const node = parseShareLink(realityLink)
     assert.ok(node, '链接应解析成功')

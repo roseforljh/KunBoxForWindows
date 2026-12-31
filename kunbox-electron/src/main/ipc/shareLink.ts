@@ -39,6 +39,34 @@ function parseTransport(params: URLSearchParams): OutboundTransport | undefined 
   return transport
 }
 
+/** Clash 的插件选项是对象，SIP002 链接和 RayBox 使用分号分隔的字符串。 */
+export function normalizeSsPlugin(plugin: unknown, options: unknown): Pick<SingBoxOutbound, 'plugin' | 'plugin_opts'> | null {
+  if (plugin == null || plugin === '') return {}
+  if (typeof plugin !== 'string') return null
+  const name = plugin.trim().toLowerCase()
+  const obfs = ['obfs', 'simple-obfs', 'obfs-local'].includes(name)
+  // 不支持的插件会导致整个内核启动失败，也不能静默降级为裸 SS。
+  if (!obfs && name !== 'v2ray-plugin') return null
+  let opts = typeof options === 'string' ? options : ''
+  if (options && typeof options === 'object' && !Array.isArray(options)) {
+    opts = Object.entries(options).flatMap(([key, value]) => {
+      if (typeof value === 'boolean') {
+        // RayBox 按 tls 是否存在启用 TLS，mux 则要求整数。
+        if (key === 'mux') return [`mux=${Number(value)}`]
+        return value ? [key] : []
+      }
+      if (typeof value !== 'string' && typeof value !== 'number') return []
+      return [`${key}=${String(value).replace(/[\\;]/g, '\\$&')}`]
+    }).join(';')
+  }
+  if (obfs) {
+    opts = opts.replace(/\\.|(^|;)(mode|host)=/g, (match, sep, key) =>
+      key ? sep + (key === 'mode' ? 'obfs=' : 'obfs-host=') : match
+    )
+  }
+  return { plugin: obfs ? 'obfs-local' : name, ...(opts && { plugin_opts: opts }) }
+}
+
 /**
  * 把分享链接解析成 sing-box outbound。
  * reality 的 pbk/sid、uTLS 的 fp、vless 的 flow/encryption 缺一个都连不上（表现是握手后卡死/断开），别省。
@@ -139,21 +167,25 @@ export function parseShareLink(link: string): SingBoxOutbound | null {
       let password = ''
       if (url.username) {
         try {
-          const cred = Buffer.from(url.username, 'base64').toString('utf-8')
-          const parts = cred.split(':')
-          method = parts[0]
-          password = parts[1] || ''
+          const cred = Buffer.from(decodeURIComponent(url.username), 'base64').toString('utf-8')
+          const [cipher, ...parts] = cred.split(':')
+          method = cipher
+          password = parts.join(':')
         } catch {
           password = url.username
         }
       }
+      const [name, ...options] = (params.get('plugin') || '').split(';')
+      const plugin = normalizeSsPlugin(name, options.join(';'))
+      if (!plugin) return null
       return {
         tag,
         type: 'shadowsocks',
         server: url.hostname,
         server_port: parseInt(url.port) || 8388,
         method,
-        password
+        password,
+        ...plugin
       }
     }
 
@@ -295,7 +327,7 @@ export function serializeShareLink(node: SingBoxOutbound): string {
 
     case 'shadowsocks':
     case 'ss': {
-      const userInfo = Buffer.from(`${node.method || 'aes-256-gcm'}:${node.password || ''}`, 'utf-8').toString('base64')
+      const userInfo = Buffer.from(`${node.method || 'aes-256-gcm'}:${node.password || ''}`, 'utf-8').toString('base64url')
       const pluginValue = node.plugin
         ? (node.plugin_opts ? `${node.plugin};${node.plugin_opts}` : node.plugin)
         : undefined
