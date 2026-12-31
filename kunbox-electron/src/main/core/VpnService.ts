@@ -219,7 +219,7 @@ export class VpnService extends EventEmitter {
   }
 
   destroy(): void {
-    this.trafficMonitor.stop()
+    this.trafficMonitor.destroy()
     this.singbox.destroy()
     this.removeAllListeners()
   }

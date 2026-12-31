@@ -1,11 +1,18 @@
-import { Tray, Menu, nativeImage, app, BrowserWindow, shell } from 'electron'
+import { Tray, Menu, nativeImage, app, shell } from 'electron'
 import log from 'electron-log'
-import { getServiceInstance } from './ipc/singbox'
+import {
+  getServiceInstance,
+  restartVpnAction,
+  setSystemProxyAction,
+  setTunEnabledAction,
+  startVpnAction,
+  stopVpnAction
+} from './ipc/singbox'
 import { settingsStore } from './ipc/settings'
 
 let tray: Tray | null = null
 let isConnected = false
-let currentWindow: BrowserWindow | null = null
+let showWindowHandler: (() => void) | null = null
 let systemProxyEnabled = false
 let tunModeEnabled = false
 let currentMode: 'rule' | 'global' | 'direct' = 'rule'
@@ -22,8 +29,9 @@ function trayModeToRoutingMode(mode: 'rule' | 'global' | 'direct'): 'rule' | 'gl
   return 'rule'
 }
 
-export function createTray(mainWindow: BrowserWindow, iconPath: string): Tray {
-  currentWindow = mainWindow
+export function createTray(showWindow: () => void, iconPath: string): Tray {
+  showWindowHandler = showWindow
+  if (tray) return tray
   const initialSettings = settingsStore.get('settings')
   systemProxyEnabled = Boolean(initialSettings.systemProxy)
   tunModeEnabled = Boolean(initialSettings.tunEnabled)
@@ -50,17 +58,11 @@ export function createTray(mainWindow: BrowserWindow, iconPath: string): Tray {
   updateContextMenu()
 
   tray.on('click', () => {
-    if (mainWindow.isVisible()) {
-      mainWindow.focus()
-    } else {
-      mainWindow.show()
-      mainWindow.focus()
-    }
+    showWindowHandler?.()
   })
 
   tray.on('double-click', () => {
-    mainWindow.show()
-    mainWindow.focus()
+    showWindowHandler?.()
   })
 
   log.info('System tray created')
@@ -68,7 +70,7 @@ export function createTray(mainWindow: BrowserWindow, iconPath: string): Tray {
 }
 
 function updateContextMenu(): void {
-  if (!tray || !currentWindow) return
+  if (!tray) return
 
   const template: Electron.MenuItemConstructorOptions[] = [
     {
@@ -79,10 +81,11 @@ function updateContextMenu(): void {
     {
       label: isConnected ? '断开连接' : '启动连接',
       click: () => {
+        // 托盘操作直连主进程，窗口休眠销毁期间仍完全可用
         if (isConnected) {
-          currentWindow?.webContents.send('tray-vpn-stop')
+          void stopVpnAction()
         } else {
-          currentWindow?.webContents.send('tray-vpn-start')
+          void startVpnAction()
         }
       }
     },
@@ -90,7 +93,7 @@ function updateContextMenu(): void {
       label: '重启内核',
       enabled: isConnected,
       click: () => {
-        currentWindow?.webContents.send('tray-vpn-restart')
+        void restartVpnAction()
       }
     },
     { type: 'separator' },
@@ -104,7 +107,7 @@ function updateContextMenu(): void {
           click: () => {
             currentMode = 'rule'
             const service = getServiceInstance()
-            service?.setMode('rule')
+            void service?.setMode('rule')
             const cur = settingsStore.get('settings')
             settingsStore.set('settings', { ...cur, routingMode: trayModeToRoutingMode('rule') })
             updateContextMenu()
@@ -117,7 +120,7 @@ function updateContextMenu(): void {
           click: () => {
             currentMode = 'global'
             const service = getServiceInstance()
-            service?.setMode('global')
+            void service?.setMode('global')
             const cur = settingsStore.get('settings')
             settingsStore.set('settings', { ...cur, routingMode: trayModeToRoutingMode('global') })
             updateContextMenu()
@@ -130,7 +133,7 @@ function updateContextMenu(): void {
           click: () => {
             currentMode = 'direct'
             const service = getServiceInstance()
-            service?.setMode('direct')
+            void service?.setMode('direct')
             const cur = settingsStore.get('settings')
             settingsStore.set('settings', { ...cur, routingMode: trayModeToRoutingMode('direct') })
             updateContextMenu()
@@ -143,13 +146,9 @@ function updateContextMenu(): void {
       label: '系统代理',
       type: 'checkbox',
       checked: systemProxyEnabled,
-      click: async (menuItem) => {
+      click: (menuItem) => {
         systemProxyEnabled = menuItem.checked
-        if (menuItem.checked) {
-          currentWindow?.webContents.send('tray-proxy-enable')
-        } else {
-          currentWindow?.webContents.send('tray-proxy-disable')
-        }
+        void setSystemProxyAction(menuItem.checked)
       }
     },
     {
@@ -158,19 +157,14 @@ function updateContextMenu(): void {
       checked: tunModeEnabled,
       click: (menuItem) => {
         tunModeEnabled = menuItem.checked
-        if (menuItem.checked) {
-          currentWindow?.webContents.send('tray-tun-enable')
-        } else {
-          currentWindow?.webContents.send('tray-tun-disable')
-        }
+        void setTunEnabledAction(menuItem.checked)
       }
     },
     { type: 'separator' },
     {
       label: '打开主界面',
       click: () => {
-        currentWindow?.show()
-        currentWindow?.focus()
+        showWindowHandler?.()
       }
     },
     {
@@ -183,7 +177,6 @@ function updateContextMenu(): void {
     {
       label: '退出 KunBox',
       click: () => {
-        currentWindow?.webContents.send('tray-quit')
         ;(app as any).isQuitting = true
         app.quit()
       }

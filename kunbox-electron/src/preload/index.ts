@@ -11,6 +11,7 @@ import type {
   CustomRules,
   NodeWithProfile,
   NodeLatencyResult,
+  NodeLatencyUpdate,
   HealthEvent,
   CustomProfileNodeSelection,
   RuleSet
@@ -38,6 +39,13 @@ const api = {
       ipcRenderer.invoke('singbox:enable-system-proxy', port),
     disableSystemProxy: (): Promise<{ success: boolean; error?: string }> =>
       ipcRenderer.invoke('singbox:disable-system-proxy'),
+    getSnapshot: (): Promise<{
+      state: ProxyState
+      traffic: TrafficStats | null
+      logs: LogEntry[]
+      isInitialStartup: boolean
+    }> => ipcRenderer.invoke('singbox:get-snapshot'),
+    clearLogs: (): Promise<void> => ipcRenderer.invoke('singbox:clear-logs'),
     onStateChange: (callback: (state: ProxyState) => void) =>
       onEvent<ProxyState>('singbox:state', callback),
     onTraffic: (callback: (stats: TrafficStats) => void) =>
@@ -105,11 +113,21 @@ const api = {
     setActive: (tag: string): Promise<void> => ipcRenderer.invoke('node:set-active', tag),
     add: (link: string, target?: { type: 'existing'; profileId: string } | { type: 'new'; profileName: string }): Promise<SingBoxOutbound> =>
       ipcRenderer.invoke('node:add', link, target),
-    beginLatencyTests: (_runId: number): Promise<void> => ipcRenderer.invoke('node:begin-latency-tests'),
-    testLatency: (tag: string, runId?: number): Promise<NodeLatencyResult> =>
-      ipcRenderer.invoke('node:test-latency', tag, runId),
-    testAll: (): Promise<Record<string, number>> => ipcRenderer.invoke('node:test-all'),
-    cancelLatencyTests: (_runId?: number): Promise<void> => ipcRenderer.invoke('node:cancel-latency-tests'),
+    testLatency: (tag: string, profileId?: string): Promise<NodeLatencyResult> =>
+      ipcRenderer.invoke(IPC_CHANNELS.NODE_TEST_LATENCY, tag, profileId),
+    testAll: async (runId?: number, profileId?: string, onProgress?: (updates: NodeLatencyUpdate[]) => void): Promise<Record<string, number>> => {
+      const unsubscribe = onProgress && onEvent<{ runId: number; updates: NodeLatencyUpdate[] }>(
+        'node:latency-progress', data => {
+          if (data.runId === runId) onProgress(data.updates)
+        }
+      )
+      try {
+        return await ipcRenderer.invoke(IPC_CHANNELS.NODE_TEST_ALL, runId, profileId)
+      } finally {
+        unsubscribe?.()
+      }
+    },
+    cancelLatencyTests: (): Promise<void> => ipcRenderer.invoke('node:cancel-latency-tests'),
     delete: (tag: string): Promise<void> => ipcRenderer.invoke('node:delete', tag),
     update: (profileId: string, originalTag: string, node: SingBoxOutbound): Promise<SingBoxOutbound> =>
       ipcRenderer.invoke('node:update', profileId, originalTag, node),

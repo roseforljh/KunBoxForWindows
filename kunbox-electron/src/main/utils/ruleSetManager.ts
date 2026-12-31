@@ -152,20 +152,33 @@ function normalizeUrl(url: string): string {
   return url
 }
 
-function downloadFile(url: string, timeout = 30000): Promise<Buffer> {
-  return new Promise((resolve, reject) => {
-    const protocol = url.startsWith('https') ? https : http
+const ruleSetHttpsAgent = new https.Agent({ keepAlive: true, maxSockets: 6 })
+const ruleSetHttpAgent = new http.Agent({ keepAlive: true, maxSockets: 6 })
+const MAX_DOWNLOAD_REDIRECTS = 5
+const RULESET_DOWNLOAD_CONCURRENCY = 4
 
-    const req = protocol.get(url, { timeout }, (res) => {
-      if (res.statusCode === 301 || res.statusCode === 302) {
-        const location = res.headers.location
-        if (location) {
-          downloadFile(location, timeout).then(resolve).catch(reject)
+function downloadFile(url: string, timeout = 30000, redirects = 0): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    const isHttps = url.startsWith('https')
+    const protocol = isHttps ? https : http
+
+    const req = protocol.get(url, {
+      timeout,
+      agent: isHttps ? ruleSetHttpsAgent : ruleSetHttpAgent
+    }, (res) => {
+      if ((res.statusCode === 301 || res.statusCode === 302 || res.statusCode === 307 || res.statusCode === 308) && res.headers.location) {
+        res.resume()
+        if (redirects >= MAX_DOWNLOAD_REDIRECTS) {
+          reject(new Error('Too many redirects'))
           return
         }
+        const nextUrl = new URL(res.headers.location, url).toString()
+        downloadFile(nextUrl, timeout, redirects + 1).then(resolve).catch(reject)
+        return
       }
 
       if (res.statusCode !== 200) {
+        res.resume()
         reject(new Error(`HTTP ${res.statusCode}`))
         return
       }
@@ -229,24 +242,28 @@ export async function downloadAllRuleSets(
   const remoteRuleSets = ruleSets.filter(r => r.enabled && r.type === 'remote')
   let success = 0
   let failed = 0
+  let completed = 0
+  let nextIndex = 0
 
-  for (let i = 0; i < remoteRuleSets.length; i++) {
-    const ruleSet = remoteRuleSets[i]
-    onProgress?.(ruleSet.tag, i + 1, remoteRuleSets.length)
-
-    if (isRuleSetLocal(ruleSet.tag)) {
-      log.info(`[RuleSet] ${ruleSet.tag} already cached locally`)
-      success++
-      continue
-    }
-
-    const ok = await downloadRuleSet(ruleSet)
-    if (ok) {
-      success++
-    } else {
-      failed++
+  // 并发下载规则集（上限 4），显著缩短多规则集首次启动等待耗时
+  const worker = async () => {
+    while (nextIndex < remoteRuleSets.length) {
+      const ruleSet = remoteRuleSets[nextIndex++]
+      if (isRuleSetLocal(ruleSet.tag)) {
+        log.info(`[RuleSet] ${ruleSet.tag} already cached locally`)
+        success++
+      } else {
+        const ok = await downloadRuleSet(ruleSet)
+        if (ok) success++
+        else failed++
+      }
+      completed++
+      onProgress?.(ruleSet.tag, completed, remoteRuleSets.length)
     }
   }
+
+  const concurrency = Math.min(RULESET_DOWNLOAD_CONCURRENCY, remoteRuleSets.length)
+  await Promise.all(Array.from({ length: concurrency }, worker))
 
   return { success, failed }
 }

@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, shell, ipcMain } from 'electron'
+import { app, BrowserWindow, dialog, shell, ipcMain, session } from 'electron'
 import { join } from 'path'
 import { existsSync } from 'fs'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
@@ -8,22 +8,62 @@ import { notifyRunningInstance, requestStartupElevation, startActivationServer, 
 
 // 将 Electron userData 统一指向 D:\KunBoxData（无 D 盘时回退 %APPDATA%\KunBox）
 app.setPath('userData', getDataDir())
+// 限制 Chromium 磁盘缓存与 V8 老生代堆上限，并关闭无用的媒体路由后台扫描与重量级 GPU 合成进程，大幅压低常驻内存
+app.disableHardwareAcceleration()
+app.commandLine.appendSwitch('disable-features', 'MediaRouter,CalculateNativeWinOcclusion')
+app.commandLine.appendSwitch('disk-cache-size', '10485760')
+app.commandLine.appendSwitch('js-flags', '--max-old-space-size=128')
+
 import { initSingBoxHandlers, cleanupBeforeQuit, getServiceInstance } from './ipc/singbox'
-import { initProfileHandlers, stopTempSingbox } from './ipc/profiles'
+import { initProfileHandlers, stopTempSingbox, hasActiveLatencySession } from './ipc/profiles'
 import { applyAutoStartSetting, initSettingsHandlers, settingsStore } from './ipc/settings'
-import { initKernelHandlers } from './ipc/kernel'
+import { initKernelHandlers, getKernelManager } from './ipc/kernel'
 import { initRuleSetsHandlers } from './ipc/rulesets'
 import { initRulesHandlers } from './ipc/rules'
 import { initWindowHandlers, launchCurrentAppAsAdmin } from './ipc/window'
 import { initUpdaterHandlers } from './ipc/updater'
 import { createTray, destroyTray, updateTrayStatus } from './tray'
 
+const HIBERNATE_DELAY_MS = 15_000
+
 let mainWindow: BrowserWindow | null = null
+let hibernationTimer: NodeJS.Timeout | null = null
 let stopActivationServer: (() => void) | null = null
 const activationPortFile = join(getDataDir(), 'instance.port')
 
+function clearHibernationTimer(): void {
+  if (hibernationTimer) {
+    clearTimeout(hibernationTimer)
+    hibernationTimer = null
+  }
+}
+
+// 窗口隐藏到托盘一段时间后销毁渲染进程以释放全部 Chromium Renderer 内存，再次打开时秒级重建
+function scheduleWindowHibernation(): void {
+  clearHibernationTimer()
+  if (is.dev) return
+  hibernationTimer = setTimeout(() => {
+    hibernationTimer = null
+    if (!mainWindow || mainWindow.isDestroyed() || mainWindow.isVisible() || (app as any).isQuitting) return
+    // 有在途测速或内核安装/回滚任务时延后休眠，避免中断前台进度订阅
+    if (hasActiveLatencySession() || getKernelManager().getOperationState()) {
+      scheduleWindowHibernation()
+      return
+    }
+    const target = mainWindow
+    mainWindow = null
+    target.destroy()
+    void session.defaultSession.clearCache().catch(() => {})
+    log.info('Main window hibernated to reclaim renderer memory')
+  }, HIBERNATE_DELAY_MS)
+}
+
 function showMainWindow(): void {
-  if (!mainWindow || mainWindow.isDestroyed()) return
+  clearHibernationTimer()
+  if (!mainWindow || mainWindow.isDestroyed()) {
+    createWindow(true)
+    return
+  }
   if (mainWindow.isMinimized()) mainWindow.restore()
   if (!mainWindow.isVisible()) mainWindow.show()
   mainWindow.focus()
@@ -47,7 +87,8 @@ function getIconPath(): string {
   return devPath
 }
 
-function createWindow(): void {
+function createWindow(forceShow = false): void {
+  clearHibernationTimer()
   const iconPath = getIconPath()
 
   mainWindow = new BrowserWindow({
@@ -64,14 +105,18 @@ function createWindow(): void {
       preload: join(__dirname, '../preload/index.mjs'),
       sandbox: false,
       contextIsolation: true,
-      nodeIntegration: false
+      nodeIntegration: false,
+      spellcheck: false,
+      backgroundThrottling: true
     }
   })
 
-  const shouldStartSilently = Boolean(settingsStore.get('settings').silentStart)
+  const shouldStartSilently = !forceShow && Boolean(settingsStore.get('settings').silentStart)
   mainWindow.on('ready-to-show', () => {
     if (!shouldStartSilently) {
       mainWindow?.show()
+    } else {
+      scheduleWindowHibernation()
     }
   })
 
@@ -82,11 +127,23 @@ function createWindow(): void {
     }
   })
 
-  // 窗口隐藏或最小化时暂停后台流量轮询，恢复可见时立即继续
-  mainWindow.on('hide', () => getServiceInstance()?.pauseTrafficMonitor())
+  // 窗口隐藏或最小化时暂停后台流量流并安排休眠释放渲染进程；恢复可见时立即继续
+  mainWindow.on('hide', () => {
+    getServiceInstance()?.pauseTrafficMonitor()
+    scheduleWindowHibernation()
+  })
   mainWindow.on('minimize', () => getServiceInstance()?.pauseTrafficMonitor())
-  mainWindow.on('show', () => getServiceInstance()?.resumeTrafficMonitor())
-  mainWindow.on('restore', () => getServiceInstance()?.resumeTrafficMonitor())
+  mainWindow.on('show', () => {
+    clearHibernationTimer()
+    getServiceInstance()?.resumeTrafficMonitor()
+  })
+  mainWindow.on('restore', () => {
+    clearHibernationTimer()
+    getServiceInstance()?.resumeTrafficMonitor()
+  })
+  mainWindow.on('closed', () => {
+    mainWindow = null
+  })
 
   mainWindow.webContents.setWindowOpenHandler((details) => {
     shell.openExternal(details.url)
@@ -99,12 +156,7 @@ function createWindow(): void {
     mainWindow.loadFile(join(__dirname, '../renderer/index.html'))
   }
 
-  // Tray status update from renderer
-  ipcMain.on('tray:status-update', (_, data: any) => {
-    updateTrayStatus(data?.connected ?? false)
-  })
-
-  createTray(mainWindow, iconPath)
+  createTray(showMainWindow, iconPath)
 }
 
 try {
@@ -154,10 +206,14 @@ if (!gotTheLock) {
     initWindowHandlers(() => mainWindow)
     initUpdaterHandlers()
 
+    ipcMain.on('tray:status-update', (_, data: any) => {
+      updateTrayStatus(data?.connected ?? false)
+    })
+
     createWindow()
 
     app.on('activate', function () {
-      if (BrowserWindow.getAllWindows().length === 0) createWindow()
+      showMainWindow()
     })
   })
 
@@ -171,6 +227,7 @@ if (!gotTheLock) {
       ;(app as any).isQuitting = true
 
       log.info('App quitting, performing cleanup...')
+      clearHibernationTimer()
       stopActivationServer?.()
       stopActivationServer = null
       stopTempSingbox()

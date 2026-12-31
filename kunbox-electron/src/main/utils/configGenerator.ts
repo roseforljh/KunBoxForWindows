@@ -14,6 +14,7 @@ import {
 } from './ruleSetManager'
 import { existsSync, readFileSync } from 'fs'
 import { join } from 'path'
+import { networkInterfaces } from 'node:os'
 
 import { getDataDir } from './paths'
 
@@ -66,7 +67,7 @@ export function generateConfig(input: GeneratorInput): object {
 
   return {
     log: buildLogConfig(settings),
-    experimental: buildExperimentalConfig(clashApiPort, settings.routingMode),
+    experimental: buildExperimentalConfig(clashApiPort, settings.routingMode, settings.fakeDns),
     dns: buildDnsConfig(settings, ruleSets, domainRules),
     inbounds: buildInbounds(settings),
     outbounds: builtOutbounds,
@@ -113,7 +114,10 @@ export function generateLatencyTestConfig(
       }
     },
     dns: {
-      servers: [{ tag: 'dns-bootstrap', type: 'udp', server: '223.5.5.5', server_port: 53 }],
+      // 已运行的 KunBox TUN 可能拦截另一进程的 53 端口；仍用同一公共解析器。
+      servers: [networkInterfaces()['kunbox-tun']?.length
+        ? { tag: 'dns-bootstrap', type: 'https', server: '223.5.5.5', tls: { enabled: true, server_name: 'dns.alidns.com' } }
+        : { tag: 'dns-bootstrap', type: 'udp', server: '223.5.5.5', server_port: 53 }],
       final: 'dns-bootstrap'
     },
     inbounds,
@@ -136,7 +140,11 @@ function buildLogConfig(settings: AppSettings): object {
   }
 }
 
-function buildExperimentalConfig(clashApiPort?: number, routingMode?: AppSettings['routingMode']): object {
+function buildExperimentalConfig(
+  clashApiPort?: number,
+  routingMode?: AppSettings['routingMode'],
+  fakeDns?: boolean
+): object {
   const controller = clashApiPort ? `127.0.0.1:${clashApiPort}` : new URL(CLASH_API_URL).host
   return {
     clash_api: {
@@ -145,7 +153,9 @@ function buildExperimentalConfig(clashApiPort?: number, routingMode?: AppSetting
     },
     cache_file: {
       enabled: true,
-      path: 'cache.db'
+      path: 'cache.db',
+      store_rdrc: true,
+      ...(fakeDns ? { store_fakeip: true } : {})
     }
   }
 }
@@ -571,17 +581,7 @@ function buildOutboundsWithRules(
     })
   }
 
-  if (proxyTags.length > 1) {
-    outbounds.push({
-      type: 'urltest',
-      tag: 'auto',
-      outbounds: proxyTags,
-      url: testUrl,
-      interval: '300s',
-      tolerance: 50
-    })
-  }
-
+  // 仅当规则实际引用分组时生成对应 urltest，避免未使用的全局 auto 组对全部节点做后台定时探测
   outbounds.push({ type: 'direct', tag: 'direct' })
 
   return { outbounds, resolveRuleOutbound }

@@ -127,7 +127,10 @@ test('E2E: generateConfig handles FakeIP, detour chains, duplicate tags, and dom
     assert.ok(tags.includes('DupNode (2)'))
     assert.ok(tags.includes('FrontHop'))
     assert.ok(tags.includes(`profile::${tempProfileId}`))
+    assert.equal(tags.includes('auto'), false, '不应生成未被引用的后台全量 urltest(auto) 出站')
     assert.equal(tags.includes('block'), false)
+    assert.equal(config.experimental.cache_file.store_rdrc, true)
+    assert.equal(config.experimental.cache_file.store_fakeip, true)
 
     const dup1 = config.outbounds.find((o: any) => o.tag === 'DupNode')
     const dup2 = config.outbounds.find((o: any) => o.tag === 'DupNode (2)')
@@ -225,7 +228,7 @@ test('E2E: real RayBox kernel boots on dynamic Clash API port, serves TrafficMon
     })
     assert.equal(patchStatus, 204)
 
-    // 2. 验证 TrafficMonitor 能收到真实 /connections 流量快照（无系统代理也能工作）
+    // 2. 验证 TrafficMonitor 能收到真实 /traffic 流式流量快照，且 pause/resume 正常
     const gotSnapshot = await new Promise<boolean>((resolve) => {
       const timer = setTimeout(() => resolve(false), 3000)
       monitor.once('traffic', () => {
@@ -235,6 +238,17 @@ test('E2E: real RayBox kernel boots on dynamic Clash API port, serves TrafficMon
       monitor.start()
     })
     assert.equal(gotSnapshot, true, 'TrafficMonitor 未收到真实内核流量事件')
+
+    monitor.pause()
+    monitor.resume()
+    const gotResumedSnapshot = await new Promise<boolean>((resolve) => {
+      const timer = setTimeout(() => resolve(false), 3000)
+      monitor.once('traffic', () => {
+        clearTimeout(timer)
+        resolve(true)
+      })
+    })
+    assert.equal(gotResumedSnapshot, true, 'TrafficMonitor resume 后未恢复流量流')
   } finally {
     monitor.stop()
     if (proc.exitCode === null) {

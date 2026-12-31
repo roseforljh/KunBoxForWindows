@@ -4,58 +4,92 @@ import type { TrafficSnapshot, ConnectionInfo } from './types'
 
 export class TrafficMonitor extends EventEmitter {
   private apiUrl: string
-  private interval: NodeJS.Timeout | null = null
-  private pollInterval = 1000
-  private lastUpload = 0
-  private lastDownload = 0
+  private parsedHost = '127.0.0.1'
+  private parsedPort = 9090
+  private uploadSpeed = 0
+  private downloadSpeed = 0
   private uploadTotal = 0
   private downloadTotal = 0
   private running = false
-  private polling = false
+  private paused = false
+  private streamReq: http.ClientRequest | null = null
+  private reconnectTimer: NodeJS.Timeout | null = null
+  private reconnectDelay = 500
+  private agent = new http.Agent({ keepAlive: true, maxSockets: 4 })
   private logger: (msg: string) => void
 
   constructor(apiUrl: string, logger?: (msg: string) => void) {
     super()
     this.apiUrl = apiUrl
+    this.updateParsedUrl(apiUrl)
     this.logger = logger || console.log
+  }
+
+  private updateParsedUrl(url: string): void {
+    try {
+      const parsed = new URL(url)
+      this.parsedHost = parsed.hostname || '127.0.0.1'
+      this.parsedPort = parseInt(parsed.port, 10) || 9090
+    } catch {
+      this.parsedHost = '127.0.0.1'
+      this.parsedPort = 9090
+    }
   }
 
   setApiUrl(url: string): void {
     this.apiUrl = url
+    this.updateParsedUrl(url)
   }
 
   start(): void {
     if (this.running) return
     this.running = true
-    this.lastUpload = 0
-    this.lastDownload = 0
+    this.paused = false
+    this.uploadSpeed = 0
+    this.downloadSpeed = 0
     this.uploadTotal = 0
     this.downloadTotal = 0
+    this.reconnectDelay = 500
 
-    this.poll()
-    this.interval = setInterval(() => this.poll(), this.pollInterval)
-    this.log('Traffic monitor started')
+    this.connectStream()
+    this.log('Traffic monitor started (streaming /traffic)')
   }
 
   stop(): void {
-    if (this.interval) {
-      clearInterval(this.interval)
-      this.interval = null
-    }
     this.running = false
+    this.paused = false
+    this.teardownStream()
     this.log('Traffic monitor stopped')
   }
 
   pause(): void {
-    if (this.interval) {
-      clearInterval(this.interval)
-      this.interval = null
-    }
+    if (!this.running || this.paused) return
+    this.paused = true
+    this.teardownStream()
   }
 
   resume(): void {
-    if (this.running && !this.interval) {
-      this.interval = setInterval(() => this.poll(), this.pollInterval)
+    if (!this.running || !this.paused) return
+    this.paused = false
+    this.reconnectDelay = 500
+    // 窗口从托盘恢复可见时同步一次内核累计总流量，补齐隐藏期间的流量差额
+    void this.syncTotalsFromKernel()
+    this.connectStream()
+  }
+
+  private async syncTotalsFromKernel(): Promise<void> {
+    try {
+      const connData = await this.httpGet('/connections')
+      if (!connData || !this.running) return
+      const parsed = JSON.parse(connData) as { uploadTotal?: number; downloadTotal?: number }
+      if (typeof parsed.uploadTotal === 'number' && parsed.uploadTotal > this.uploadTotal) {
+        this.uploadTotal = parsed.uploadTotal
+      }
+      if (typeof parsed.downloadTotal === 'number' && parsed.downloadTotal > this.downloadTotal) {
+        this.downloadTotal = parsed.downloadTotal
+      }
+    } catch {
+      // 忽略一次性校准失败，继续按 /traffic 增量累计
     }
   }
 
@@ -65,85 +99,128 @@ export class TrafficMonitor extends EventEmitter {
 
   getSnapshot(): TrafficSnapshot {
     return {
-      uploadSpeed: 0,
-      downloadSpeed: 0,
+      uploadSpeed: this.uploadSpeed,
+      downloadSpeed: this.downloadSpeed,
       uploadTotal: this.uploadTotal,
       downloadTotal: this.downloadTotal,
       connections: 0
     }
   }
 
-  private async poll(): Promise<void> {
-    if (this.polling) return
-    this.polling = true
-    try {
-      let connections = 0
-      let totalUp = 0
-      let totalDown = 0
-      let gotTraffic = false
-      
-      try {
-        const connData = await this.httpGet('/connections')
-        if (connData) {
-          const parsed = JSON.parse(connData)
-          connections = parsed.connections?.length || 0
-          
-          if (typeof parsed.uploadTotal === 'number') {
-            totalUp = parsed.uploadTotal
-          }
-          if (typeof parsed.downloadTotal === 'number') {
-            totalDown = parsed.downloadTotal
-          }
-          gotTraffic = true
-        }
-      } catch {
-        // ignore
-      }
-      
-      if (gotTraffic) {
-        const uploadSpeed = this.lastUpload > 0 ? Math.max(0, totalUp - this.lastUpload) : 0
-        const downloadSpeed = this.lastDownload > 0 ? Math.max(0, totalDown - this.lastDownload) : 0
-        
-        this.lastUpload = totalUp
-        this.lastDownload = totalDown
-        this.uploadTotal = totalUp
-        this.downloadTotal = totalDown
-
-        const snapshot: TrafficSnapshot = {
-          uploadSpeed,
-          downloadSpeed,
-          uploadTotal: totalUp,
-          downloadTotal: totalDown,
-          connections
-        }
-
-        this.emit('traffic', snapshot)
-      }
-    } catch {
-      // ignore
-    } finally {
-      this.polling = false
+  private teardownStream(): void {
+    if (this.reconnectTimer) {
+      clearTimeout(this.reconnectTimer)
+      this.reconnectTimer = null
     }
+    if (this.streamReq) {
+      const req = this.streamReq
+      this.streamReq = null
+      req.removeAllListeners()
+      req.destroy()
+    }
+  }
+
+  private scheduleReconnect(): void {
+    if (!this.running || this.paused || this.reconnectTimer) return
+    const delay = this.reconnectDelay
+    this.reconnectDelay = Math.min(this.reconnectDelay * 2, 5000)
+    this.reconnectTimer = setTimeout(() => {
+      this.reconnectTimer = null
+      if (this.running && !this.paused) {
+        this.connectStream()
+      }
+    }, delay)
+  }
+
+  // 订阅 RayBox 原生 /traffic 增量流（每秒 ~25 字节），避免每秒全量序列化 /connections
+  private connectStream(): void {
+    if (!this.running || this.paused || this.streamReq) return
+
+    let buffer = ''
+    const req = http.request({
+      host: this.parsedHost,
+      port: this.parsedPort,
+      path: '/traffic',
+      method: 'GET'
+    }, (res) => {
+      if (res.statusCode !== 200) {
+        res.resume()
+        if (this.streamReq === req) {
+          this.streamReq = null
+          this.scheduleReconnect()
+        }
+        return
+      }
+
+      this.reconnectDelay = 500
+      res.setEncoding('utf8')
+
+      res.on('data', (chunk: string) => {
+        if (!this.running || this.paused || this.streamReq !== req) return
+        buffer += chunk
+        let newlineIdx: number
+        while ((newlineIdx = buffer.indexOf('\n')) !== -1) {
+          const line = buffer.slice(0, newlineIdx).trim()
+          buffer = buffer.slice(newlineIdx + 1)
+          if (!line) continue
+          try {
+            const parsed = JSON.parse(line) as { up?: number; down?: number }
+            const up = typeof parsed.up === 'number' && parsed.up > 0 ? parsed.up : 0
+            const down = typeof parsed.down === 'number' && parsed.down > 0 ? parsed.down : 0
+            this.uploadSpeed = up
+            this.downloadSpeed = down
+            this.uploadTotal += up
+            this.downloadTotal += down
+            this.emit('traffic', {
+              uploadSpeed: up,
+              downloadSpeed: down,
+              uploadTotal: this.uploadTotal,
+              downloadTotal: this.downloadTotal,
+              connections: 0
+            } satisfies TrafficSnapshot)
+          } catch {
+            // 忽略异常片段
+          }
+        }
+        if (buffer.length > 4096) {
+          buffer = ''
+        }
+      })
+
+      const handleDisconnect = () => {
+        if (this.streamReq === req) {
+          this.streamReq = null
+          this.scheduleReconnect()
+        }
+      }
+      res.on('end', handleDisconnect)
+      res.on('error', handleDisconnect)
+    })
+
+    req.on('error', () => {
+      if (this.streamReq === req) {
+        this.streamReq = null
+        this.scheduleReconnect()
+      }
+    })
+
+    this.streamReq = req
+    req.end()
   }
 
   private httpGet(path: string): Promise<string | null> {
     return new Promise((resolve) => {
-      let parsedUrl: URL
-      try {
-        parsedUrl = new URL(this.apiUrl)
-      } catch {
-        parsedUrl = new URL('http://127.0.0.1:9090')
-      }
-
       const req = http.request({
-        host: parsedUrl.hostname,
-        port: parseInt(parsedUrl.port) || 9090,
+        host: this.parsedHost,
+        port: this.parsedPort,
         path,
         method: 'GET',
+        agent: this.agent,
         timeout: 2000
       }, (res) => {
         let data = ''
-        res.on('data', chunk => data += chunk)
+        res.setEncoding('utf8')
+        res.on('data', chunk => { data += chunk })
         res.on('end', () => resolve(data))
       })
       req.on('error', () => resolve(null))
@@ -159,7 +236,7 @@ export class TrafficMonitor extends EventEmitter {
     try {
       const data = await this.httpGet('/connections')
       if (!data) return []
-      
+
       const parsed = JSON.parse(data)
       return (parsed.connections || []).map((c: any) => ({
         id: c.id,
@@ -181,52 +258,52 @@ export class TrafficMonitor extends EventEmitter {
   }
 
   async closeConnection(id: string): Promise<boolean> {
-    try {
-      const http = await import('http')
-      return new Promise((resolve) => {
-        const url = new URL(this.apiUrl)
-        const req = http.request({
-          host: url.hostname,
-          port: parseInt(url.port) || 9090,
-          path: `/connections/${id}`,
-          method: 'DELETE',
-          timeout: 2000
-        }, (res) => {
-          resolve(res.statusCode === 204)
-        })
-        req.on('error', () => resolve(false))
-        req.end()
+    return new Promise((resolve) => {
+      const req = http.request({
+        host: this.parsedHost,
+        port: this.parsedPort,
+        path: `/connections/${encodeURIComponent(id)}`,
+        method: 'DELETE',
+        agent: this.agent,
+        timeout: 2000
+      }, (res) => {
+        res.resume()
+        resolve(res.statusCode === 204)
       })
-    } catch {
-      return false
-    }
+      req.on('error', () => resolve(false))
+      req.on('timeout', () => {
+        req.destroy()
+        resolve(false)
+      })
+      req.end()
+    })
   }
 
   async closeAllConnections(): Promise<boolean> {
-    try {
-      const http = await import('http')
-      return new Promise((resolve) => {
-        const url = new URL(this.apiUrl)
-        const req = http.request({
-          host: url.hostname,
-          port: parseInt(url.port) || 9090,
-          path: '/connections',
-          method: 'DELETE',
-          timeout: 2000
-        }, (res) => {
-          res.resume()
-          resolve(res.statusCode === 204)
-        })
-        req.on('error', () => resolve(false))
-        req.on('timeout', () => {
-          req.destroy()
-          resolve(false)
-        })
-        req.end()
+    return new Promise((resolve) => {
+      const req = http.request({
+        host: this.parsedHost,
+        port: this.parsedPort,
+        path: '/connections',
+        method: 'DELETE',
+        agent: this.agent,
+        timeout: 2000
+      }, (res) => {
+        res.resume()
+        resolve(res.statusCode === 204)
       })
-    } catch {
-      return false
-    }
+      req.on('error', () => resolve(false))
+      req.on('timeout', () => {
+        req.destroy()
+        resolve(false)
+      })
+      req.end()
+    })
+  }
+
+  destroy(): void {
+    this.stop()
+    this.agent.destroy()
   }
 
   private log(msg: string): void {

@@ -70,6 +70,7 @@ export class SingBoxManager extends EventEmitter {
   private restartAttempts = 0
   private maxRestartAttempts = 3
   private restartDelay = 1000
+  private apiAgent = new http.Agent({ keepAlive: true, maxSockets: 4 })
   private logger: (msg: string) => void
 
   constructor(config: CoreConfig, logger?: (msg: string) => void) {
@@ -123,6 +124,7 @@ export class SingBoxManager extends EventEmitter {
         port: this.config.apiPort,
         path: '/configs',
         method: 'PATCH',
+        agent: this.apiAgent,
         headers: {
           'Content-Type': 'application/json',
           'Content-Length': Buffer.byteLength(payload)
@@ -152,6 +154,7 @@ export class SingBoxManager extends EventEmitter {
         port: this.config.apiPort,
         path: '/cache/dns/flush',
         method: 'POST',
+        agent: this.apiAgent,
         timeout: 3000
       }, (res) => {
         res.resume()
@@ -177,6 +180,7 @@ export class SingBoxManager extends EventEmitter {
         port: this.config.apiPort,
         path: `/proxies/${encodeURIComponent(groupTag)}`,
         method: 'PUT',
+        agent: this.apiAgent,
         headers: {
           'Content-Type': 'application/json',
           'Content-Length': Buffer.byteLength(data)
@@ -210,6 +214,7 @@ export class SingBoxManager extends EventEmitter {
         port: this.config.apiPort,
         path: `/proxies/${encodeURIComponent(groupTag)}`,
         method: 'GET',
+        agent: this.apiAgent,
         timeout: 3000
       }, (res) => {
         let body = ''
@@ -309,10 +314,16 @@ export class SingBoxManager extends EventEmitter {
 
       this.log('info', 'Core', `Starting sing-box process with ${this.config.execPath}...`)
 
+      // 通过 GOGC 与 GOMEMLIMIT 约束 Go 运行时堆内存增长，高吞吐下及时归还空闲内存给系统
       this.process = spawn(this.config.execPath, ['run', '-c', configPath], {
         cwd: this.config.workDir,
         windowsHide: true,
-        stdio: ['ignore', 'pipe', 'pipe']
+        stdio: ['ignore', 'pipe', 'pipe'],
+        env: {
+          ...process.env,
+          GOGC: process.env.GOGC || '50',
+          GOMEMLIMIT: process.env.GOMEMLIMIT || '128MiB'
+        }
       })
 
       this.pid = this.process.pid || null
@@ -419,7 +430,6 @@ export class SingBoxManager extends EventEmitter {
 
   private async waitForStartup(timeout = 3000): Promise<void> {
     const start = Date.now()
-    const http = await import('http')
     // 避开刚 spawn 瞬间的必然 ECONNREFUSED 空转，随后以 40ms 高频探测就绪
     await new Promise(resolve => setTimeout(resolve, 40))
 
@@ -432,6 +442,7 @@ export class SingBoxManager extends EventEmitter {
           port: this.config.apiPort,
           path: '/',
           method: 'GET',
+          agent: this.apiAgent,
           timeout: 500
         }, (res) => {
           res.resume()
@@ -522,6 +533,7 @@ export class SingBoxManager extends EventEmitter {
   destroy(): void {
     ++this.startSequence
     this.removeAllListeners()
+    this.apiAgent.destroy()
     if (this.process && !this.process.killed) {
       this.process.kill('SIGKILL')
     }

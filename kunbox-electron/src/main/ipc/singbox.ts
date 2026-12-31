@@ -1,4 +1,5 @@
 import { ipcMain, BrowserWindow } from 'electron'
+import http from 'http'
 import { mkdirSync } from 'fs'
 import log from 'electron-log'
 import { CLASH_API_PORT, IPC_CHANNELS } from '../../shared/constants'
@@ -11,17 +12,22 @@ import { settingsStore } from './settings'
 import { VpnService, VpnServiceConfig, ServiceState } from '../core'
 import { getKernelManager } from './kernel'
 import { getActiveProfileState, loadProfileNodes, setActiveNodeTag, stopTempSingbox } from './profiles'
+import { updateTrayStatus } from '../tray'
 
 import { getDataDir } from '../utils/paths'
 
 const DATA_DIR = getDataDir()
 const CONFIG_DIR = DATA_DIR
+const MAX_MAIN_LOGS = 500
 
 let vpnService: VpnService | null = null
 let startTime = 0
 let nodeSwitchSeq = 0
 let nodeSwitchChain: Promise<void> = Promise.resolve()
 let lastSyncedNodeTag: string | null = null
+let recentLogs: LogEntry[] = []
+let startupAutoConnectPending = true
+const selectorApiAgent = new http.Agent({ keepAlive: true, maxSockets: 4 })
 
 function enqueueNodeOp<T>(task: () => Promise<T>): Promise<T> {
   const run = nodeSwitchChain.then(task, task)
@@ -98,15 +104,21 @@ export function getVpnService(): VpnService {
 function setupEventHandlers(service: VpnService): void {
   service.on('stateChange', (newState: ServiceState) => {
     const proxyState = mapState(newState)
+    updateTrayStatus(proxyState === 'connected')
     sendToRenderer('singbox:state', proxyState)
   })
 
   service.on('log', (entry: { timestamp: number; level: string; tag: string; message: string }) => {
+    if (!settingsStore.get('settings').enableRuntimeLogs) return
     const logEntry: LogEntry = {
       timestamp: entry.timestamp,
       level: entry.level as LogLevel,
       tag: entry.tag,
       message: entry.message
+    }
+    recentLogs.push(logEntry)
+    if (recentLogs.length > MAX_MAIN_LOGS) {
+      recentLogs.splice(0, recentLogs.length - MAX_MAIN_LOGS)
     }
     sendToRenderer('singbox:log', logEntry)
   })
@@ -153,9 +165,73 @@ function mapState(state: ServiceState): ProxyState {
 }
 
 function sendToRenderer(channel: string, data: unknown): void {
-  BrowserWindow.getAllWindows().forEach(win => {
-    win.webContents.send(channel, data)
-  })
+  for (const win of BrowserWindow.getAllWindows()) {
+    if (!win.isDestroyed()) {
+      win.webContents.send(channel, data)
+    }
+  }
+}
+
+export async function startVpnAction(): Promise<{ success: boolean; error?: string; warning?: string }> {
+  let singboxPath: string
+  try {
+    singboxPath = await getKernelManager().resolveKernelPath()
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    log.error(`RayBox kernel verification failed: ${msg}`)
+    return { success: false, error: msg }
+  }
+
+  const ruleSets = loadRuleSets()
+  const { missing } = checkRuleSetsReady(ruleSets)
+
+  if (missing.length > 0) {
+    log.info(`[RuleSet] ${missing.length} rulesets need download`)
+    await downloadAllRuleSets(missing)
+  }
+
+  return startConfiguredVpn(singboxPath)
+}
+
+export async function stopVpnAction(): Promise<{ success: boolean; error?: string }> {
+  return getVpnService().stop({ clearProxy: true })
+}
+
+export async function restartVpnAction(): Promise<{ success: boolean; error?: string; warning?: string }> {
+  let singboxPath: string
+  try {
+    singboxPath = await getKernelManager().resolveKernelPath()
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    log.error(`RayBox kernel verification failed: ${msg}`)
+    return { success: false, error: msg }
+  }
+
+  return startConfiguredVpn(singboxPath, true)
+}
+
+export async function setSystemProxyAction(enabled: boolean, port?: number): Promise<{ success: boolean }> {
+  const service = getVpnService()
+  const ok = enabled
+    ? await service.enableSystemProxy('127.0.0.1', port)
+    : await service.disableSystemProxy()
+  if (ok) {
+    service.setAutoSystemProxy(enabled)
+    const current = settingsStore.get('settings')
+    if (Boolean(current.systemProxy) !== enabled) {
+      settingsStore.set('settings', { ...current, systemProxy: enabled })
+    }
+  }
+  return { success: ok }
+}
+
+export async function setTunEnabledAction(enabled: boolean): Promise<void> {
+  const current = settingsStore.get('settings')
+  if (Boolean(current.tunEnabled) === enabled) return
+  settingsStore.set('settings', { ...current, tunEnabled: enabled })
+  if (getVpnService().isRunning()) {
+    await restartVpnAction()
+  }
 }
 
 export async function startConfiguredVpn(execPath: string, restart = false): Promise<{
@@ -241,62 +317,38 @@ export async function startConfiguredVpn(execPath: string, restart = false): Pro
 export function initSingBoxHandlers(): void {
   const service = getVpnService()
 
-  ipcMain.handle(IPC_CHANNELS.SINGBOX_START, async () => {
-    let singboxPath: string
-    try {
-      singboxPath = await getKernelManager().resolveKernelPath()
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err)
-      log.error(`RayBox kernel verification failed: ${msg}`)
-      return { success: false, error: msg }
+  ipcMain.handle(IPC_CHANNELS.SINGBOX_START, () => startVpnAction())
+  ipcMain.handle(IPC_CHANNELS.SINGBOX_STOP, () => stopVpnAction())
+  ipcMain.handle(IPC_CHANNELS.SINGBOX_RESTART, () => restartVpnAction())
+  ipcMain.handle('singbox:enable-system-proxy', (_, port?: number) => setSystemProxyAction(true, port))
+  ipcMain.handle('singbox:disable-system-proxy', () => setSystemProxyAction(false))
+
+  // 渲染窗口重建或初始化时一次同步内核状态、流量和历史日志，且仅首次冷启动触发自动连接
+  ipcMain.handle('singbox:get-snapshot', () => {
+    const isInitialStartup = startupAutoConnectPending
+    startupAutoConnectPending = false
+    const status = service.getStatus()
+    const proxyState = mapState(status.state)
+    const snap = service.getTrafficSnapshot()
+    const traffic: TrafficStats | null = proxyState === 'connected'
+      ? {
+          uploadSpeed: snap.uploadSpeed,
+          downloadSpeed: snap.downloadSpeed,
+          uploadTotal: snap.uploadTotal,
+          downloadTotal: snap.downloadTotal,
+          duration: startTime > 0 ? Date.now() - startTime : 0
+        }
+      : null
+    return {
+      state: proxyState,
+      traffic,
+      logs: recentLogs,
+      isInitialStartup
     }
-
-    const ruleSets = loadRuleSets()
-    const { missing } = checkRuleSetsReady(ruleSets)
-
-    if (missing.length > 0) {
-      log.info(`[RuleSet] ${missing.length} rulesets need download`)
-      await downloadAllRuleSets(missing)
-    }
-
-    return startConfiguredVpn(singboxPath)
   })
 
-  ipcMain.handle(IPC_CHANNELS.SINGBOX_STOP, async () => {
-    return service.stop({ clearProxy: true })
-  })
-
-  ipcMain.handle(IPC_CHANNELS.SINGBOX_RESTART, async () => {
-    let singboxPath: string
-    try {
-      singboxPath = await getKernelManager().resolveKernelPath()
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err)
-      log.error(`RayBox kernel verification failed: ${msg}`)
-      return { success: false, error: msg }
-    }
-
-    return startConfiguredVpn(singboxPath, true)
-  })
-
-  ipcMain.handle('singbox:enable-system-proxy', async (_, port?: number) => {
-    const ok = await service.enableSystemProxy('127.0.0.1', port)
-    if (ok) {
-      service.setAutoSystemProxy(true)
-      const current = settingsStore.get('settings')
-      if (!current.systemProxy) settingsStore.set('settings', { ...current, systemProxy: true })
-    }
-    return { success: ok }
-  })
-
-  ipcMain.handle('singbox:disable-system-proxy', async () => {
-    const ok = await service.disableSystemProxy()
-    if (ok) {
-      service.setAutoSystemProxy(false)
-      const current = settingsStore.get('settings')
-      if (current.systemProxy) settingsStore.set('settings', { ...current, systemProxy: false })
-    }
-    return { success: ok }
+  ipcMain.handle('singbox:clear-logs', () => {
+    recentLogs = []
   })
 
   ipcMain.handle(IPC_CHANNELS.SINGBOX_SWITCH_NODE, async (_, nodeTag: string) => {
@@ -337,7 +389,6 @@ export function initSingBoxHandlers(): void {
 
   ipcMain.handle('singbox:test-selector-latency', async (_, selectorTag: string, testUrl?: string) => {
     try {
-      const http = await import('http')
       const targetUrl = testUrl || settingsStore.get('settings').latencyTestUrl || 'http://cp.cloudflare.com/generate_204'
       const encodedSelector = encodeURIComponent(selectorTag || 'PROXY')
       const path = `/group/${encodedSelector}/delay?url=${encodeURIComponent(targetUrl)}&timeout=5000`
@@ -348,6 +399,7 @@ export function initSingBoxHandlers(): void {
           port: service.getApiPort(),
           path,
           method: 'GET',
+          agent: selectorApiAgent,
           timeout: 6000
         }, (res) => {
           let body = ''
@@ -383,6 +435,7 @@ export function initSingBoxHandlers(): void {
 
 export async function cleanupBeforeQuit(): Promise<void> {
   log.info('Performing safe cleanup before quit...')
+  selectorApiAgent.destroy()
   if (vpnService) {
     await vpnService.cleanup()
   }

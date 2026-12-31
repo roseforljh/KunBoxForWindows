@@ -105,17 +105,18 @@ export class SystemProxy {
     await this.notifyProxyChange()
   }
 
-  // Get current proxy status
+  // Get current proxy status（单次 reg query 读取全部键值，减少 2 次子进程开销）
   async getStatus(): Promise<SystemProxyConfig> {
     try {
-      const enableResult = await this.queryReg('ProxyEnable')
-      const serverResult = await this.queryReg('ProxyServer')
-      const bypassResult = await this.queryReg('ProxyOverride')
+      const { stdout } = await execAsync(
+        `reg query "${REGISTRY_PATH}"`,
+        { windowsHide: true }
+      )
+      const enableMatch = stdout.match(/ProxyEnable\s+REG_DWORD\s+(0x[0-9a-f]+)/i)
+      const serverMatch = stdout.match(/ProxyServer\s+REG_SZ\s+([^\r\n]+)/i)
+      const bypassMatch = stdout.match(/ProxyOverride\s+REG_SZ\s+([^\r\n]+)/i)
 
-      const enabled = enableResult.includes('0x1')
-      const serverMatch = serverResult.match(/ProxyServer\s+REG_SZ\s+(.+)/i)
-      const bypassMatch = bypassResult.match(/ProxyOverride\s+REG_SZ\s+(.+)/i)
-
+      const enabled = enableMatch ? parseInt(enableMatch[1], 16) === 1 : false
       let server = '127.0.0.1'
       let port = 7890
 
@@ -148,19 +149,7 @@ export class SystemProxy {
     return this.port
   }
 
-  private async queryReg(name: string): Promise<string> {
-    try {
-      const { stdout } = await execAsync(
-        `reg query "${REGISTRY_PATH}" /v ${name}`,
-        { windowsHide: true }
-      )
-      return stdout
-    } catch {
-      return ''
-    }
-  }
-
-  private async notifyProxyChange(): Promise<void> {
+  private notifyProxyChange(): Promise<void> {
     const ps = `
       Add-Type -TypeDefinition @"
         using System;
@@ -176,11 +165,11 @@ export class SystemProxy {
       [WinInet]::InternetSetOption([IntPtr]::Zero, [WinInet]::INTERNET_OPTION_REFRESH, [IntPtr]::Zero, 0)
     `.replace(/\n/g, '; ')
 
-    try {
-      await execAsync(`powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "${ps}"`, { windowsHide: true })
-    } catch {
-      this.log('Could not notify system of proxy change')
-    }
+    return execAsync(`powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "${ps}"`, { windowsHide: true })
+      .then(() => undefined)
+      .catch(() => {
+        this.log('Could not notify system of proxy change')
+      })
   }
 
   private log(msg: string): void {

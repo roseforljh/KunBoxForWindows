@@ -1,5 +1,7 @@
 // Mock API for browser-only environments (dev/QA testing without Electron)
-import type { AppSettings, Profile, SingBoxOutbound, TrafficStats, LogEntry, DomainRule, CustomRules, NodeWithProfile, NodeLatencyResult, HealthEvent, CustomProfileNodeSelection } from './types'
+import type { AppSettings, Profile, SingBoxOutbound, TrafficStats, LogEntry, DomainRule, CustomRules, NodeWithProfile, NodeLatencyResult, NodeLatencyUpdate, HealthEvent, CustomProfileNodeSelection } from './types'
+
+import { DEFAULT_SETTINGS } from './types'
 
 const noop = () => {}
 const noopUnlisten = () => noop
@@ -18,8 +20,8 @@ const defaultSettings: AppSettings = {
   bypassLan: true,
   routingMode: 'rule',
   defaultRule: 'proxy',
-  latencyTestUrl: 'https://www.gstatic.com/generate_204',
-  latencyTestTimeout: 3000,
+  latencyTestUrl: DEFAULT_SETTINGS.latencyTestUrl,
+  latencyTestTimeout: DEFAULT_SETTINGS.latencyTestTimeout,
   healthMonitorEnabled: true,
   mainNodeAutoFailover: false,
   healthProbeIntervalSec: 15,
@@ -81,6 +83,13 @@ export const mockApi = {
     switchNode: (_nodeTag: string): Promise<{ success: boolean; error?: string; superseded?: boolean }> => Promise.resolve({ success: true }),
     enableSystemProxy: (_port?: number) => Promise.resolve({ success: true }),
     disableSystemProxy: () => Promise.resolve({ success: true }),
+    getSnapshot: () => Promise.resolve({
+      state: 'idle' as const,
+      traffic: null,
+      logs: [] as LogEntry[],
+      isInitialStartup: true,
+    }),
+    clearLogs: () => Promise.resolve(),
     onStateChange: (_callback: (state: any) => void) => noopUnlisten(),
     onTraffic: (_callback: (stats: TrafficStats) => void) => noopUnlisten(),
     onLog: (_callback: (entry: LogEntry) => void) => noopUnlisten(),
@@ -167,13 +176,12 @@ export const mockApi = {
       status: 'success',
       latencyMs: Math.floor(Math.random() * 200) + 50,
     }),
-    testAll: (): Promise<Record<string, number>> => {
-      const result: Record<string, number> = {}
-      mockNodes.forEach((n) => {
-        result[n.tag!] = Math.floor(Math.random() * 300) + 30
-      })
-      return Promise.resolve(result)
+    testAll: async (_runId?: number, _profileId?: string, onProgress?: (updates: NodeLatencyUpdate[]) => void) => {
+      const updates = mockNodes.map(n => ({ tag: n.tag!, status: 'success' as const, latencyMs: Math.floor(Math.random() * 300) + 30 }))
+      onProgress?.(updates)
+      return Object.fromEntries(updates.map(n => [n.tag, n.latencyMs]))
     },
+    cancelLatencyTests: async () => {},
     delete: (_tag: string): Promise<void> => Promise.resolve(),
     update: (_profileId: string, originalTag: string, node: SingBoxOutbound): Promise<SingBoxOutbound> => {
       const index = mockNodes.findIndex((item) => item.tag === originalTag)
