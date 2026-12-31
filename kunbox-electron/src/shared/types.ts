@@ -210,6 +210,10 @@ export interface NodeLatencyResult {
   latencyMs?: number | null
 }
 
+export interface NodeLatencyUpdate extends NodeLatencyResult {
+  tag: string
+}
+
 export interface RuleSet {
   id: string
   tag: string
