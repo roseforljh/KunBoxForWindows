@@ -30,9 +30,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/Dashboard.tsx": {
-    "mtime": 1795601700.3368914,
-    "seen": 1796609042.901567,
-    "ast_hash": "a9da706a4ccc602ff64bd1a2b3e5f255",
+    "mtime": 1798697283.976377,
+    "seen": 1798697435.4608886,
+    "ast_hash": "ad75d2d6ff764269eaf93013de6c5768",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/DomainRules.tsx": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/stores/nodesStore.ts": {
-    "mtime": 1795606648.3855498,
-    "seen": 1796609042.901567,
-    "ast_hash": "76146809f713da531278e87db433acf4",
+    "mtime": 1798697283.975376,
+    "seen": 1798697435.4661684,
+    "ast_hash": "6ad6042e21001965afdaae6979bf85aa",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/types/global.d.ts": {
@@ -180,15 +180,15 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/shared/mock-api.ts": {
-    "mtime": 1796609806.7109427,
-    "seen": 1797032098.5942047,
-    "ast_hash": "66557f636c3db0e055605a52355d75a0",
+    "mtime": 1798697283.976377,
+    "seen": 1798697435.4661684,
+    "ast_hash": "0872a3da76c088e02d141caebe472391",
     "semantic_hash": ""
   },
   "kunbox-electron/src/shared/types.ts": {
-    "mtime": 1795591814.8514102,
-    "seen": 1796609042.901567,
-    "ast_hash": "390836f26f9714f76f62f3610f6548f6",
+    "mtime": 1798696540.7400844,
+    "seen": 1798697435.4661684,
+    "ast_hash": "2eca3b2065296b263599cb06595bef9e",
     "semantic_hash": ""
   },
   "AGENTS.md": {
@@ -300,9 +300,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/stores/nodesStore.concurrent.test.ts": {
-    "mtime": 1795606719.753638,
-    "seen": 1796609042.901567,
-    "ast_hash": "8726dac040138a6bfb9ccba10f75abd7",
+    "mtime": 1798697334.8666975,
+    "seen": 1798697435.4651687,
+    "ast_hash": "30ba15de2644170ff862c0088ffbd4d0",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/stores/nodesStore.health-contract.test.ts": {
@@ -516,9 +516,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/main/ipc/profiles.ts": {
-    "mtime": 1795606613.2903845,
-    "seen": 1796609042.901567,
-    "ast_hash": "7a2c1da00185d79d09fe07dde9ca4b98",
+    "mtime": 1798697283.9723778,
+    "seen": 1798697435.4588897,
+    "ast_hash": "75a92182bfed8d0a34976b44a71401ff",
     "semantic_hash": ""
   },
   "kunbox-electron/src/main/ipc/rules.ts": {
@@ -540,15 +540,15 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/main/ipc/shareLink.test.ts": {
-    "mtime": 1795591840.8709867,
-    "seen": 1796609042.901567,
-    "ast_hash": "bed0953f9ee561ac1f9c1298f5ef4f67",
+    "mtime": 1798696362.0827787,
+    "seen": 1798697435.4588897,
+    "ast_hash": "34b45fe46de8bb370e286053d5480729",
     "semantic_hash": ""
   },
   "kunbox-electron/src/main/ipc/shareLink.ts": {
-    "mtime": 1795591867.8494508,
-    "seen": 1796609042.901567,
-    "ast_hash": "883b01fc5b72652f3c7aefcd4140f17a",
+    "mtime": 1798696362.0817795,
+    "seen": 1798697435.4588897,
+    "ast_hash": "b13ac701f59778c565d261d82e28c379",
     "semantic_hash": ""
   },
   "kunbox-electron/src/main/ipc/singbox.ts": {
@@ -558,15 +558,15 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/main/ipc/subscription.test.ts": {
-    "mtime": 1795606687.900881,
-    "seen": 1796609042.901567,
-    "ast_hash": "f8c21d91e1d17f2eb2abf7ac5ce50e1f",
+    "mtime": 1798696156.2730484,
+    "seen": 1798697435.4588897,
+    "ast_hash": "8d09089cfe2835c332d6005a5172d6bd",
     "semantic_hash": ""
   },
   "kunbox-electron/src/main/ipc/subscription.ts": {
-    "mtime": 1795606613.2903845,
-    "seen": 1796609042.901567,
-    "ast_hash": "b2e14a62ef04dff683b524c55aa86861",
+    "mtime": 1798696362.0827787,
+    "seen": 1798697435.4588897,
+    "ast_hash": "3e753348b6d509af32010d9ad07e3395",
     "semantic_hash": ""
   },
   "kunbox-electron/src/main/ipc/updater.test.ts": {
@@ -606,9 +606,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/main/utils/configGenerator.ts": {
-    "mtime": 1795602090.256703,
-    "seen": 1796609042.901567,
-    "ast_hash": "b5805807326d37277672f7819b4a9c29",
+    "mtime": 1798696435.7277765,
+    "seen": 1798697435.4598892,
+    "ast_hash": "3df0e4c3bfa06f2e8b6e2ef780d8dcd0",
     "semantic_hash": ""
   },
   "kunbox-electron/src/main/utils/paths.ts": {
@@ -648,9 +648,9 @@
     "semantic_hash": ""
   },
   "kunbox-electron/src/preload/index.ts": {
-    "mtime": 1796609796.2041924,
-    "seen": 1797032098.573207,
-    "ast_hash": "550ecdf2234148661a29498c55ad1463",
+    "mtime": 1798697283.9723778,
+    "seen": 1798697435.4608886,
+    "ast_hash": "05d8e4b7a1258302b9c08d527c4b9544",
     "semantic_hash": ""
   },
   "kunbox-electron/src/renderer/components/RestartNotice.tsx": {
@@ -699,6 +699,18 @@
     "mtime": 1795378638.9816556,
     "seen": 1796609042.9058557,
     "ast_hash": "79abb39474fa3a32a80577840d8cabd6",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/core/latency.test.ts": {
+    "mtime": 1798697054.1076193,
+    "seen": 1798697435.4588897,
+    "ast_hash": "6d8b5ed496953d0ccf927f3433b6d06c",
+    "semantic_hash": ""
+  },
+  "kunbox-electron/src/main/core/latency.ts": {
+    "mtime": 1798696963.2823956,
+    "seen": 1798697435.4588897,
+    "ast_hash": "15cb19fe3f8f01697f24524e9e315cac",
     "semantic_hash": ""
   }
 }
