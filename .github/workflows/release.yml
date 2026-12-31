@@ -85,11 +85,11 @@ jobs:
         working-directory: kunbox-electron
         run: npm run typecheck
 
-      - name: Download pinned RayBox kernel
+      - name: Download latest RayBox kernel
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.RAYBOX_READ_TOKEN || github.token }}
-        run: ./scripts/fetch-raybox.ps1
+        run: ./scripts/fetch-raybox.ps1 -Latest
 
       - name: Update version in package.json
         shell: pwsh
