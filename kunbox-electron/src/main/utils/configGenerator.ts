@@ -842,18 +842,20 @@ export function buildNativeXrayOutbound(node: SingBoxOutbound): Record<string, u
     }
   } else {
     if (!node.uuid) throw new Error(`节点 ${tag} 缺少 UUID`)
-    const user: Record<string, unknown> = { id: node.uuid }
+    // RayBox v0.0.7+ 移除旧 vnext 兼容，VLESS/VMess 出站统一使用扁平配置格式
+    settings = {
+      address: node.server,
+      port: node.server_port,
+      id: node.uuid
+    }
     if (protocol === 'vless') {
-      user.encryption = vlessEncryption(node)
-      if (node.flow) user.flow = node.flow
+      settings.encryption = vlessEncryption(node)
+      if (node.flow) settings.flow = node.flow
     } else {
       if ((node.alter_id ?? 0) !== 0) {
         throw new Error(`节点 ${tag} 的 VMess alter_id 不受原生 Xray 支持`)
       }
-      if (node.security) user.security = node.security
-    }
-    settings = {
-      vnext: [{ address: node.server, port: node.server_port, users: [user] }]
+      if (node.security) settings.security = node.security
     }
   }
 

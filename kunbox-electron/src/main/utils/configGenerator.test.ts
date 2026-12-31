@@ -290,11 +290,14 @@ test('E2E: VLESS XHTTP + REALITY + Encryption converts to native xray outbound a
   const xrayOutbound = fullConfig.outbounds.find((o: any) => o.tag === 'node-dbeea602')
   assert.equal(xrayOutbound?.type, 'xray')
   assert.equal(xrayOutbound?.outbound?.protocol, 'vless')
+  assert.equal(xrayOutbound?.outbound?.settings?.address, '35.212.174.125')
+  assert.equal(xrayOutbound?.outbound?.settings?.port, 34079)
+  assert.equal(xrayOutbound?.outbound?.settings?.id, '8b062f90-a96e-424c-9fb5-af08f0357947')
   assert.equal(
-    xrayOutbound?.outbound?.settings?.vnext?.[0]?.users?.[0]?.encryption,
+    xrayOutbound?.outbound?.settings?.encryption,
     'mlkem768x25519plus.native.0rtt.Z9xJHXwCD22Z_0xiwNhzOEZrRX6GRYDBP6d7CHPGoRU'
   )
-  assert.equal(xrayOutbound?.outbound?.settings?.vnext?.[0]?.users?.[0]?.flow, 'xtls-rprx-vision')
+  assert.equal(xrayOutbound?.outbound?.settings?.flow, 'xtls-rprx-vision')
   assert.equal(xrayOutbound?.outbound?.streamSettings?.network, 'xhttp')
   assert.equal(xrayOutbound?.outbound?.streamSettings?.security, 'reality')
   assert.equal(xrayOutbound?.outbound?.streamSettings?.xhttpSettings?.host, 'swdist.apple.com')

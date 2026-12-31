@@ -171,9 +171,11 @@ describe('KernelManager', () => {
 
     const manifestRaw = readFileSync(join(BUNDLED_RAYBOX_DIR, RAYBOX_MANIFEST_FILENAME))
     const manifestObj = JSON.parse(manifestRaw.toString('utf-8'))
-    const assetBuffers = new Map<string, Buffer>([['manifest.json', manifestRaw]])
+    const remoteName = (name: string) =>
+      String(manifestObj.tag).startsWith('windows-') || name === RAYBOX_ASSET_NAME ? name : `windows-${name}`
+    const assetBuffers = new Map<string, Buffer>([[remoteName('manifest.json'), manifestRaw]])
     for (const name of [RAYBOX_ASSET_NAME, 'LICENSE', 'RayBox-Protocol-LICENSE', 'SOURCE.txt']) {
-      assetBuffers.set(name, readFileSync(join(BUNDLED_RAYBOX_DIR, name)))
+      assetBuffers.set(remoteName(name), readFileSync(join(BUNDLED_RAYBOX_DIR, name)))
     }
 
     const releasePayload = {
@@ -243,7 +245,7 @@ describe('KernelManager', () => {
 
     try {
       const localBefore = await km.getLocalVersion()
-      assert.equal(localBefore?.version, '0.0.1')
+      assert.equal(localBefore?.version, manifestObj.version)
       const caps = await km.getCapabilities()
       assert.equal(caps.supportsNaive, false)
       assert.equal(caps.supportsIcmpProxy, true)
@@ -277,7 +279,7 @@ describe('KernelManager', () => {
 
       // Rollback succeeds when stopped
       assert.equal(await km.rollback(), true)
-      assert.equal((await km.getLocalVersion())?.version, '0.0.1')
+      assert.equal((await km.getLocalVersion())?.version, manifestObj.version)
 
       // Tampering source receipt causes runtime verification failure
       const receiptPath = join(dataDir, RAYBOX_INSTALL_DIR, RAYBOX_RECEIPT_FILENAME)
@@ -304,9 +306,11 @@ describe('KernelManager', () => {
 
     const manifestRaw = readFileSync(join(BUNDLED_RAYBOX_DIR, RAYBOX_MANIFEST_FILENAME))
     const manifestObj = JSON.parse(manifestRaw.toString('utf-8'))
-    const assetBuffers = new Map<string, Buffer>([['manifest.json', manifestRaw]])
+    const remoteName = (name: string) =>
+      String(manifestObj.tag).startsWith('windows-') || name === RAYBOX_ASSET_NAME ? name : `windows-${name}`
+    const assetBuffers = new Map<string, Buffer>([[remoteName('manifest.json'), manifestRaw]])
     for (const name of [RAYBOX_ASSET_NAME, 'LICENSE', 'RayBox-Protocol-LICENSE', 'SOURCE.txt']) {
-      assetBuffers.set(name, readFileSync(join(BUNDLED_RAYBOX_DIR, name)))
+      assetBuffers.set(remoteName(name), readFileSync(join(BUNDLED_RAYBOX_DIR, name)))
     }
 
     const releasePayload = {
@@ -367,7 +371,7 @@ describe('KernelManager', () => {
       assert.equal(stopCalled, 1)
       // Verify restored installation works and does not carry the failed receipt
       assert.equal(existsSync(join(dataDir, RAYBOX_INSTALL_DIR, RAYBOX_RECEIPT_FILENAME)), false)
-      assert.equal((await km.getLocalVersion())?.version, '0.0.1')
+      assert.equal((await km.getLocalVersion())?.version, manifestObj.version)
     } finally {
       await srv.close()
       rmSync(tmp, { recursive: true, force: true })

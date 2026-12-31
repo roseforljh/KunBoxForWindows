@@ -572,18 +572,10 @@ function buildCompatibilityConfig(): object {
         outbound: {
           protocol: 'vless',
           settings: {
-            vnext: [
-              {
-                address: '127.0.0.1',
-                port: 443,
-                users: [
-                  {
-                    id: '00000000-0000-0000-0000-000000000001',
-                    encryption: 'none'
-                  }
-                ]
-              }
-            ]
+            address: '127.0.0.1',
+            port: 443,
+            id: '00000000-0000-0000-0000-000000000001',
+            encryption: 'none'
           },
           streamSettings: {
             network: 'xhttp',
